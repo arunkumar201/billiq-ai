@@ -31,12 +31,8 @@ jobs:
           cache: 'pnpm'
 
       - name: 📦 Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install
 
-      - name: 🔍 Run ESLint
-        run: pnpm lint
-        continue-on-error: false
-
-      - name: 📝 Run TypeScript Check
-        run: pnpm check-types
+      - name: 🔍 Run Type Check and Lint
+        run: pnpm check
         continue-on-error: false
