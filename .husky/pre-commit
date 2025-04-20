@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Remove the default command below if it exists
+# npm test 
+
+# Add lint-staged command
+pnpm exec lint-staged
