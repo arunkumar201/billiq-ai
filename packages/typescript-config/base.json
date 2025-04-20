@@ -20,7 +20,6 @@
       "@billiq/ui/*": ["../../packages/ui/src/*"],
       "@billiq/ai/*": ["../../packages/ai/src/*"],
       "@billiq/database/*": ["../../packages/database/src/*"],
-      "@billiq/eslint-config/*": ["../../packages/eslint-config/*"],
       "@billiq/tailwind-config/*": ["../../packages/tailwind-config/*"],
       "@billiq/typescript-config/*": ["../../packages/typescript-config/*"]
     }
