@@ -1,8 +1,9 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-# Remove the default command below if it exists
-# npm test 
-
-# Add lint-staged command
-pnpm exec lint-staged
+# Lint and format only the staged files
+echo "Running lint-staged with Biome..."
+pnpm exec lint-staged --concurrent false || (
+  echo "🔴 Biome check failed. Please fix the errors above and try again."
+  false
+)

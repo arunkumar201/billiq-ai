@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Run full checks before pushing
+echo "Running full checks before pushing..."
+pnpm check || (
+  echo "🔴 Checks failed. Please fix the errors above and try again."
+  false
+) 

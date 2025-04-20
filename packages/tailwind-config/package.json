@@ -1,12 +1,13 @@
 {
-  "name": "@repo/tailwind-config",
+  "name": "@billiq/tailwind-config",
   "version": "0.0.0",
+  "description": "Shared Tailwind CSS configuration for Billiq projects - ensures consistent styling and design system",
   "private": true,
   "exports": {
     ".": "./tailwind.config.ts"
   },
   "devDependencies": {
-    "@repo/typescript-config": "workspace:*",
+    "@billiq/typescript-config": "workspace:*",
     "tailwindcss": "^3.4.17"
   }
 }

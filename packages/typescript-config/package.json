@@ -1,6 +1,7 @@
 {
-  "name": "@repo/typescript-config",
+  "name": "@billiq/typescript-config",
   "version": "0.0.0",
+  "description": "Shared TypeScript configuration for Billiq projects - ensures consistent type checking and compiler options",
   "private": true,
   "license": "MIT",
   "publishConfig": {
