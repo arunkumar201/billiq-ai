@@ -7,7 +7,16 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "ignore": ["node_modules", ".next", "dist", ".turbo"]
+    "ignore": [
+      "node_modules",
+      ".next",
+      "dist",
+      ".turbo",
+      "public",
+      "**/*.min.js",
+      "coverage",
+      "pnpm-lock.yaml"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -23,15 +32,37 @@
     "rules": {
       "recommended": true,
       "correctness": {
-        "recommended": true
+        "recommended": true,
+        "noUnusedVariables": "error",
+        "useExhaustiveDependencies": "error"
       },
       "suspicious": {
-        "recommended": true
+        "recommended": true,
+        "noExplicitAny": "warn",
+        "noConsoleLog": "warn"
       },
       "style": {
-        "recommended": true
+        "recommended": true,
+        "useConst": "error",
+        "useDefaultParameterLast": "error",
+        "noUselessElse": "error"
+      },
+      "performance": {
+        "recommended": true,
+        "noDelete": "error"
       },
       "a11y": {
+        "recommended": true,
+        "useAltText": "error",
+        "useButtonType": "error",
+        "useKeyWithClickEvents": "error",
+        "useValidAnchor": "error"
+      },
+      "complexity": {
+        "recommended": true,
+        "useLiteralKeys": "error"
+      },
+      "nursery": {
         "recommended": true
       }
     }
@@ -41,6 +72,18 @@
       "quoteStyle": "single",
       "trailingCommas": "all",
       "semicolons": "always"
+    }
+  },
+  "json": {
+    "parser": {
+      "allowComments": true,
+      "allowTrailingCommas": true
+    },
+    "formatter": {
+      "enabled": true,
+      "indentStyle": "space",
+      "indentWidth": 2,
+      "lineWidth": 100
     }
   }
 }

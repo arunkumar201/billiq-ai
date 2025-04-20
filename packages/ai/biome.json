@@ -3,5 +3,15 @@
   "extends": ["../../biome.json"],
   "files": {
     "ignore": ["node_modules", "dist", ".turbo"]
+  },
+  "linter": {
+    "rules": {
+      "style": {
+        "noDefaultExport": "off"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "warn"
+      }
+    }
   }
 }
