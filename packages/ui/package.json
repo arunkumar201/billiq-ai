@@ -42,7 +42,8 @@
     "./tabs": "./components/ui/tabs.tsx",
     "./toast": "./components/ui/toast.tsx",
     "./toggle": "./components/ui/toggle.tsx",
-    "./toggle-group": "./components/ui/toggle-group.tsx"
+    "./toggle-group": "./components/ui/toggle-group.tsx",
+    "./utils": "./lib/utils.ts"
   },
   "scripts": {
     "check-types": "tsc --noEmit",

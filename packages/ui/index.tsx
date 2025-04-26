@@ -1,15 +1,13 @@
-import type { ThemeProviderProps } from 'next-themes';
 import { Toaster } from 'react-hot-toast';
-import { ThemeProvider } from './providers/theme';
+import type { ThemeProviderWithProps } from './providers/theme-provider';
+import { ThemeProvider } from './providers/theme-provider';
 
-type DesignSystemProviderProperties = ThemeProviderProps;
-
-export const DesignSystemProvider = ({
-  children,
-  ...properties
-}: DesignSystemProviderProperties) => (
+export const DesignSystemProvider = ({ children, ...properties }: ThemeProviderWithProps) => (
   <ThemeProvider {...properties}>
     {children}
     <Toaster />
   </ThemeProvider>
 );
+
+export { useTheme } from 'next-themes';
+export * from './providers/theme-provider';

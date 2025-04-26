@@ -1,0 +1,22 @@
+'use client';
+
+import { ThemeProvider as NextThemesProvider, type ThemeProviderProps } from 'next-themes';
+import type * as React from 'react';
+
+export interface ThemeProviderWithProps extends ThemeProviderProps {
+  children: React.ReactNode;
+}
+
+export function ThemeProvider({ children, ...props }: ThemeProviderWithProps) {
+  return (
+    <NextThemesProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+      {...props}
+    >
+      {children}
+    </NextThemesProvider>
+  );
+}

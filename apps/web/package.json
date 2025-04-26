@@ -14,14 +14,20 @@
   "dependencies": {
     "@billiq/ai": "workspace:*",
     "@billiq/database": "workspace:*",
-    "@billiq/env": "workspace:*",
     "@billiq/ui": "workspace:*",
+    "@hookform/resolvers": "^5.0.1",
     "@prisma/client": "^5.10.0",
+    "@t3-oss/env-nextjs": "^0.13.0",
     "better-auth": "^1.2.7",
+    "framer-motion": "^12.9.2",
     "lucide-react": "^0.503.0",
     "next": "^15.3.0",
+    "next-themes": "^0.4.6",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.55.0",
+    "react-hot-toast": "^2.5.2",
+    "zod": "^3.24.3"
   },
   "devDependencies": {
     "@billiq/typescript-config": "workspace:*",

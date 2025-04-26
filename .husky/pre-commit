@@ -1,9 +1,26 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-# Lint and format only the staged files
-echo "Running lint-staged with Biome..."
-pnpm exec lint-staged --concurrent false || (
-  echo "🔴 Biome check failed. Please fix the errors above and try again."
+# Get the root directory of the project
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+
+# Change to the root directory
+cd "$ROOT_DIR"
+
+echo "🔍 Running pre-commit checks..."
+echo "⌛ Running formatting and linting on staged files..."
+
+# Ensure node_modules/.bin is in PATH
+export PATH="$ROOT_DIR/node_modules/.bin:$PATH"
+
+# Run lint-staged
+pnpm exec lint-staged --relative || (
+  echo "❌ Pre-commit checks failed!"
+  echo "💡 To fix formatting issues: pnpm dlx biome format --write ."
+  echo "💡 To fix linting issues: pnpm lint:fix"
   false
 )
+
+# If we made it here, everything passed
+echo "✅ Pre-commit checks passed!"
+echo "🎉 Code is properly formatted and linted!"

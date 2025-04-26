@@ -12,7 +12,6 @@
     "check-types": "tsc --noEmit",
     "build": "prisma generate --no-hints --schema=./prisma/schema.prisma",
     "preinstall": "pnpm dlx prisma generate",
-    "postinstall": "pnpm dlx prisma db push --skip-generate",
     "db:generate": "pnpm dlx prisma generate",
     "db:push": "pnpm dlx prisma db push --skip-generate",
     "db:migrate": "pnpm dlx prisma migrate dev",
@@ -20,11 +19,14 @@
   },
   "devDependencies": {
     "@billiq/typescript-config": "workspace:*",
-    "prisma": "^5.10.0",
+    "prisma": "^6.3.0",
     "typescript": "5.8.2"
   },
   "dependencies": {
-    "@prisma/client": "^5.10.0"
+    "@prisma/client": "^6.3.0"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
   },
   "exports": {
     ".": "./src/index.ts"
