@@ -1,3 +1,4 @@
+import { cn } from '@billiq/ui/lib/utils';
 import type React from 'react';
 
 function Skeleton({ className, ...props }: React.ComponentProps<'div'>) {

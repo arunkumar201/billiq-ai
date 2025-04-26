@@ -16,7 +16,7 @@ import {
 import { Label } from '@billiq/ui/components/ui/label';
 import { cn } from '@billiq/ui/lib/utils';
 
-const Form = FormProvider;
+const Form: typeof FormProvider = FormProvider;
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,
