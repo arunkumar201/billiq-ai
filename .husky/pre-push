@@ -6,7 +6,7 @@ echo "Running full checks before pushing..."
 
 # Run type checking
 echo "Running type check..."
-pnpm exec tsc --noEmit || (
+pnpm check-types || (
   echo "🔴 Type check failed. Please fix the type errors above and try again."
   false
 )
