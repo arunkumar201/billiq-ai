@@ -41,6 +41,14 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "dev:web": {
+      "dependsOn": ["^dev"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+    },
+    "start:web": {
+      "dependsOn": ["^start"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
     }
   }
 }

@@ -3,6 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
+    "./globals.css": "./styles/globals.css",
+    "./postcss.config.mjs": "./postcss.config.mjs",
     "./lib/utils": "./lib/utils.ts",
     "./components/*": "./components/*.tsx",
     "./hooks/*": "./hooks/*.ts",
