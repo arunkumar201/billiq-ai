@@ -6,12 +6,16 @@
   "scripts": {
     "build": "turbo run build",
     "format": "biome check --apply .",
+    "format:write": "biome format --write .",
     "lint": "turbo run lint",
+    "lint:fix": "biome lint --apply .",
     "dev": "turbo run dev",
     "dev:web": "turbo run dev --filter=web",
     "start:web": "cd apps/web && pnpm start",
     "test": "turbo run test",
     "check-types": "turbo run check-types",
+    "setup-env": "npx tsx scripts/initialize.ts",
+    "preinstall": "pnpm setup-env",
     "prepare": "husky install"
   },
   "devDependencies": {
@@ -28,13 +32,9 @@
   },
   "packageManager": "pnpm@8.15.3",
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "pnpm dlx biome format --write",
-      "pnpm dlx biome lint --apply",
-      "pnpm lint"
-    ],
-    "*.{json,md}": ["pnpm dlx biome format --write"],
-    "*.css": ["pnpm dlx biome format --write"]
+    "*.{js,jsx,ts,tsx}": ["biome format --write", "biome lint --apply"],
+    "*.{json,md}": ["biome format --write"],
+    "*.css": ["biome format --write"]
   },
   "dependencies": {
     "next-themes": "^0.4.6"
