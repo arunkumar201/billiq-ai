@@ -31,15 +31,15 @@ const exec = (command: string): void => {
 const setupEnvironmentVariables = async (): Promise<void> => {
   const files = [
     {
-      source: '.env.production',
+      source: '.env',
       target: '.env.local',
     },
     {
-      source: '..env.production',
+      source: '.env',
       target: join('apps', 'web', '.env.local'),
     },
     {
-      source: '.env.production',
+      source: '.env',
       target: join('packages', 'database', '.env'),
     },
   ];
