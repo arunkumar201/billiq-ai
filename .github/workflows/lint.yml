@@ -34,5 +34,5 @@ jobs:
         run: pnpm install
 
       - name: 🔍 Run Type Check and Lint
-        run: pnpm check
+        run: pnpm check-types
         continue-on-error: false
