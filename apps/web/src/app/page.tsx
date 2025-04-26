@@ -1,4 +1,4 @@
-import { Button } from '@billiq/ui/button';
+import Link from 'next/link';
 export default async function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background to-muted">
@@ -13,8 +13,11 @@ export default async function Home() {
         </div>
 
         <div className="grid w-full max-w-md gap-6">
-          <Button>Hello</Button>
-          <h1>Hello</h1>
+          {/* navbar */}
+          <div className="flex items-center justify-between">
+            <Link href="/auth/sign-in">Sign in</Link>
+            <Link href="auth/sign-up">Sign up</Link>
+          </div>
         </div>
       </div>
     </main>

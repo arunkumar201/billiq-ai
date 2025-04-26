@@ -39,7 +39,7 @@
       "suspicious": {
         "recommended": true,
         "noExplicitAny": "warn",
-        "noConsoleLog": "warn",
+        "noConsoleLog": "off",
         "noEmptyInterface": "error",
         "noRedundantUseStrict": "error",
         "noArrayIndexKey": "warn"

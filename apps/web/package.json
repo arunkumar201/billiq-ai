@@ -14,14 +14,16 @@
   "dependencies": {
     "@billiq/ai": "workspace:*",
     "@billiq/database": "workspace:*",
-    "@billiq/env": "workspace:*",
     "@billiq/ui": "workspace:*",
     "@prisma/client": "^5.10.0",
+    "@t3-oss/env-nextjs": "^0.13.0",
     "better-auth": "^1.2.7",
     "lucide-react": "^0.503.0",
     "next": "^15.3.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-hot-toast": "^2.5.2",
+    "zod": "^3.24.2"
   },
   "devDependencies": {
     "@billiq/typescript-config": "workspace:*",
