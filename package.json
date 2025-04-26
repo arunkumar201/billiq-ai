@@ -8,15 +8,15 @@
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "test": "turbo run test",
-    "format": "biome format --write .",
-    "lint:fix": "biome check --write .",
-    "check": "biome check .",
+    "format": "turbo run format",
+    "check-types": "turbo run check-types",
     "prepare": "husky install"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
     "@commitlint/cli": "^18.4.3",
     "@commitlint/config-conventional": "^18.4.3",
+    "@types/node": "^22.14.1",
     "husky": "^8.0.3",
     "lint-staged": "^15.2.0",
     "turbo": "^1.11.2"

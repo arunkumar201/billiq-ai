@@ -1,0 +1,101 @@
+{
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignore": [
+      "node_modules",
+      ".next",
+      "dist",
+      ".turbo",
+      "public",
+      "**/*.min.js",
+      "coverage",
+      "pnpm-lock.yaml"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "organizeImports": {
+    "enabled": true
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "correctness": {
+        "recommended": true,
+        "noUnusedVariables": "error",
+        "useExhaustiveDependencies": "warn",
+        "noUndeclaredVariables": "warn"
+      },
+      "suspicious": {
+        "recommended": true,
+        "noExplicitAny": "warn",
+        "noConsoleLog": "warn",
+        "noEmptyInterface": "error",
+        "noRedundantUseStrict": "error",
+        "noArrayIndexKey": "warn"
+      },
+      "style": {
+        "recommended": true,
+        "useConst": "error",
+        "useDefaultParameterLast": "error",
+        "noUselessElse": "error",
+        "noNonNullAssertion": "error"
+      },
+      "performance": {
+        "recommended": true,
+        "noDelete": "error"
+      },
+      "a11y": {
+        "recommended": true,
+        "useAltText": "error",
+        "useButtonType": "error",
+        "useKeyWithClickEvents": "error",
+        "useValidAnchor": "error",
+        "noRedundantRoles": "warn",
+        "useSemanticElements": "warn",
+        "useFocusableInteractive": "warn"
+      },
+      "complexity": {
+        "recommended": true,
+        "useLiteralKeys": "error",
+        "noBannedTypes": "error",
+        "noForEach": "info"
+      },
+      "nursery": {
+        "recommended": true
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "warn"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "trailingCommas": "all",
+      "semicolons": "always"
+    }
+  },
+  "json": {
+    "parser": {
+      "allowComments": true,
+      "allowTrailingCommas": true
+    },
+    "formatter": {
+      "enabled": true,
+      "indentStyle": "space",
+      "indentWidth": 2,
+      "lineWidth": 100
+    }
+  }
+}

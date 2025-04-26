@@ -8,13 +8,29 @@
     },
     "format": {
       "outputs": [],
+      "cache": false,
+      "inputs": ["**/*.{js,jsx,ts,tsx,json,md}"]
+    },
+    "format:fix": {
+      "outputs": [],
       "cache": false
     },
     "check": {
       "outputs": [],
       "cache": false
     },
+    "check:fix": {
+      "outputs": [],
+      "cache": false
+    },
     "lint": {
+      "dependsOn": ["^lint"],
+      "outputs": [],
+      "cache": false,
+      "inputs": ["**/*.{js,jsx,ts,tsx}"]
+    },
+    "lint:fix": {
+      "dependsOn": ["^lint:fix"],
       "outputs": [],
       "cache": false
     },

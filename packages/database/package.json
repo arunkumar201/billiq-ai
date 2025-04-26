@@ -10,8 +10,10 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "check-types": "tsc --noEmit",
-    "db:generate": "prisma generate",
-    "db:push": "prisma db push --skip-generate"
+    "db:generate": "pnpm dlx prisma generate",
+    "db:push": "pnpm dlx prisma db push --skip-generate",
+    "db:migrate": "pnpm dlx prisma migrate dev",
+    "db:studio": "pnpm dlx prisma studio"
   },
   "devDependencies": {
     "@billiq/typescript-config": "workspace:*",
@@ -20,5 +22,8 @@
   },
   "dependencies": {
     "@prisma/client": "^5.10.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
   }
 }

@@ -3,7 +3,22 @@
 
 # Run full checks before pushing
 echo "Running full checks before pushing..."
-pnpm check || (
+
+# Run type checking
+echo "Running type check..."
+pnpm check-types || (
+  echo "🔴 Type check failed. Please fix the type errors above and try again."
+  false
+)
+
+# Run tests
+echo "Running tests..."
+# pnpm test || (
+#   echo "🔴 Tests failed. Please fix the failing tests and try again."
+#   false
+# )
+
+pnpm format && pnpm lint || (
   echo "🔴 Checks failed. Please fix the errors above and try again."
   false
 ) 

@@ -12,22 +12,25 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@billiq/ui": "workspace:*",
     "@billiq/ai": "workspace:*",
     "@billiq/database": "workspace:*",
+    "@billiq/env": "workspace:*",
+    "@billiq/ui": "workspace:*",
+    "@prisma/client": "^5.10.0",
+    "better-auth": "^1.2.7",
+    "lucide-react": "^0.503.0",
     "next": "^15.3.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
-    "@billiq/tailwind-config": "workspace:*",
     "@billiq/typescript-config": "workspace:*",
     "@types/node": "^22.14.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.1",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.5.3",
-    "tailwindcss": "^3.4.17",
+    "tailwindcss": "^4.1.4",
     "typescript": "5.8.2"
   }
 }

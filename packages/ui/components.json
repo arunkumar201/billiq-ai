@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": true,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "aliases": {
+    "components": "@billiq/ui/components",
+    "utils": "@billiq/ui/lib/utils",
+    "hooks": "@billiq/ui/hooks",
+    "lib": "@billiq/ui/lib",
+    "ui": "@billiq/ui/components/ui"
+  },
+  "iconLibrary": "lucide"
+}

@@ -13,7 +13,7 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
 ## Repository Structure
 
 ```
-billiq-ai/
+/
 ├── apps/                  # Application packages
 │   ├── web/               # Next.js frontend application
 │   ├── api/               # Main API service
