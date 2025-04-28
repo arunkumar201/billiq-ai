@@ -154,7 +154,7 @@ export function Header() {
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center space-x-2">
             <motion.div
-              variants={logoPulse}
+              variants={logoPulse as any}
               initial="initial"
               animate="animate"
               whileHover={{ scale: 1.05 }}
@@ -177,7 +177,7 @@ export function Header() {
                 <NavMenuItem
                   trigger={
                     <motion.span
-                      variants={floatingAnimation}
+                      variants={floatingAnimation as any}
                       initial="initial"
                       whileHover="animate"
                       className="flex items-center gap-2"
@@ -224,7 +224,7 @@ export function Header() {
                 <NavMenuItem
                   trigger={
                     <motion.span
-                      variants={floatingAnimation}
+                      variants={floatingAnimation as any}
                       initial="initial"
                       whileHover="animate"
                       className="flex items-center gap-2"
