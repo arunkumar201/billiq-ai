@@ -43,7 +43,7 @@ function generateSparkle(colors: string[], minSize: number, maxSize: number): Sp
   return {
     id: String(random(10000, 99999)),
     createdAt: Date.now(),
-    color: colors[random(0, colors.length)],
+    color: colors[random(0, colors.length)] ?? 'var(--primary)',
     size: random(minSize, maxSize),
     style: {
       top: `${random(0, 100)}%`,
