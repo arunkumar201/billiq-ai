@@ -32,9 +32,9 @@
   },
   "packageManager": "pnpm@8.15.3",
   "lint-staged": {
-    "*": ["pnpm format:write"],
-    "*.{json,md}": ["pnpm format:write"],
-    "*.css": ["pnpm format:write"]
+    "*.{js,jsx,ts,tsx}": ["biome format --write", "biome lint --apply"],
+    "*.{json,md}": ["biome format --write"],
+    "*.css": ["biome format --write"]
   },
   "dependencies": {
     "next-themes": "^0.4.6"
