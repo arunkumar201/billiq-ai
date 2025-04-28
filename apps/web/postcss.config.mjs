@@ -1,1 +1,1 @@
-export { default } from '@billiq/ui/postcss.config.mjs';
+export { default } from "@billiq/ui/postcss.config.mjs";

@@ -1,7 +1,6 @@
 import { Sparkles } from '@billiq/ui/components/ui/colorful-theme';
 import dynamic from 'next/dynamic';
 import { Suspense } from 'react';
-import { Cta } from './components/cta/cta';
 import { type Feature, Features } from './components/features/features';
 import { BackgroundMaze } from './components/hero/background-maze';
 import { Hero } from './components/hero/hero';
@@ -254,20 +253,21 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Cta
-            title="Ready to build intelligent chatbots?"
-            subtitle="Join thousands of developers using BilliqAI to create engaging document chatbots and custom AI solutions."
-            primaryCta={{
-              text: 'Get Started',
-              href: '/auth/sign-up',
-            }}
-            secondaryCta={{
-              text: 'Contact Sales',
-              href: '/contact-sales',
-            }}
-          />
-        </div>
+        {/* <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+					<Cta
+						title="Ready to build intelligent chatbots?"
+						subtitle="Join thousands of developers using BilliqAI to create engaging document chatbots and custom AI solutions."
+						primaryCta={{
+							text: "Get Started",
+							href: "/auth/sign-up",
+						}}
+						secondaryCta={{
+							text: "Contact Sales",
+							href: "/contact-sales",
+						}}
+					/>
+				</div>
+           */}
       </div>
     </div>
   );
