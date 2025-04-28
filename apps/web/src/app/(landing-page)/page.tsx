@@ -1,64 +1,87 @@
-'use client';
-
-import { BarChart3, Clock, CreditCard, Globe2, LayoutTemplate, Shield } from 'lucide-react';
+import { Sparkles } from '@billiq/ui/components/ui/colorful-theme';
+import dynamic from 'next/dynamic';
+import { Suspense } from 'react';
 import { Cta } from './components/cta/cta';
 import { type Feature, Features } from './components/features/features';
+import { BackgroundMaze } from './components/hero/background-maze';
 import { Hero } from './components/hero/hero';
 import { Pricing, type PricingTier } from './components/pricing/pricing';
 import { type Testimonial, Testimonials } from './components/testimonials/testimonials';
 
+const LazyIntegrations = dynamic(
+  () => import('./components/integrations').then((mod) => mod.Integrations),
+  {
+    ssr: true,
+    loading: () => <div className="h-[400px] w-full rounded-xl bg-accent/20 animate-pulse" />,
+  },
+);
+
+const LazyAnimatedStats = dynamic(
+  () => import('./components/stats').then((mod) => mod.AnimatedStats),
+  {
+    ssr: true,
+  },
+);
+
+// Metadata for the page - this improves SEO
+export const metadata = {
+  title: 'BilliqAI - Intelligent Document Chat & Custom Chatbot Platform',
+  description:
+    'Create powerful AI chatbots for your documents and build custom chatbot implementations with our scalable, multi-model platform.',
+};
+
 const features: Feature[] = [
   {
-    title: 'Smart Invoice Generation',
+    title: 'Interactive Document Chat',
     description:
-      'Automatically generate professional invoices with our AI-powered system that learns from your business patterns.',
-    icon: BarChart3,
+      'Turn your documents into intelligent chatbots. Upload PDFs and let users interact with your content through natural language conversations.',
+    iconName: 'BarChart3',
   },
   {
-    title: 'Automated Payment Tracking',
+    title: 'Multi-Model AI Support',
     description:
-      'Track payments in real-time with automated reconciliation and instant notifications for successful transactions.',
-    icon: Clock,
+      'Choose from various LLM providers based on your needs. Start with OpenAI and easily switch or extend to other models as required.',
+    iconName: 'Clock',
   },
   {
-    title: 'Multi-Currency Support',
+    title: 'Vector Database Integration',
     description:
-      'Handle international transactions with ease. Support for over 135+ currencies with real-time exchange rates.',
-    icon: Globe2,
+      'Advanced document understanding with Pinecone vector database integration for semantic search and retrieval across your entire content library.',
+    iconName: 'Globe',
   },
   {
-    title: 'Customizable Templates',
+    title: 'Custom Chatbot Framework',
     description:
-      'Choose from a variety of professional templates or create your own to match your brand identity.',
-    icon: LayoutTemplate,
+      'Build specialized chatbots with custom logic using our MCP server framework and flexible architecture tailored to your specific use case.',
+    iconName: 'LayoutTemplate',
   },
   {
-    title: 'Secure Payments',
+    title: 'Enterprise-Grade Security',
     description:
-      'Enterprise-grade security with end-to-end encryption and compliance with global payment standards.',
-    icon: Shield,
+      'Bank-level security with end-to-end encryption, rigorous authentication, and comprehensive compliance with global data protection standards.',
+    iconName: 'Shield',
   },
   {
-    title: 'Flexible Payment Options',
+    title: 'Flexible Deployment',
     description:
-      'Accept payments through multiple gateways including credit cards, bank transfers, and digital wallets.',
-    icon: CreditCard,
+      'Deploy on AWS with containerized infrastructure using Docker and Kubernetes for scalable, resilient chatbot services that grow with your needs.',
+    iconName: 'CreditCard',
   },
 ];
 
 const pricingTiers: PricingTier[] = [
   {
     name: 'Starter',
-    description: 'Perfect for small businesses just getting started',
+    description: 'Perfect for small projects and individual users',
     price: {
       monthly: 29,
       yearly: 290,
     },
     features: [
-      'Up to 100 invoices/month',
-      'Basic invoice templates',
+      'Up to 100 document pages',
+      'Basic chatbot templates',
       'Email support',
-      'Basic analytics',
+      'OpenAI integration',
       'Single user',
     ],
     cta: {
@@ -74,10 +97,10 @@ const pricingTiers: PricingTier[] = [
       yearly: 790,
     },
     features: [
-      'Up to 1000 invoices/month',
-      'Custom invoice templates',
+      'Up to 1,000 document pages',
+      'Custom chatbot templates',
       'Priority support',
-      'Advanced analytics',
+      'Multiple LLM options',
       'Up to 5 users',
       'API access',
     ],
@@ -95,13 +118,13 @@ const pricingTiers: PricingTier[] = [
       yearly: 2990,
     },
     features: [
-      'Unlimited invoices',
+      'Unlimited document pages',
       'Custom integration support',
       '24/7 dedicated support',
-      'Custom analytics',
+      'Advanced analytics',
       'Unlimited users',
-      'Advanced API access',
-      'Custom contract terms',
+      'MCP server framework',
+      'Custom deployment options',
     ],
     cta: {
       text: 'Contact Sales',
@@ -113,118 +136,139 @@ const pricingTiers: PricingTier[] = [
 const testimonials: Testimonial[] = [
   {
     content:
-      'Billiq has transformed how we handle our invoicing. The automated features have saved us countless hours every month.',
+      'BilliqAI has transformed how we handle our documentation. The AI chatbot makes it incredibly easy for our customers to find the information they need without navigating through endless pages.',
     author: {
       name: 'Sarah Johnson',
-      title: 'CFO at TechCorp',
-      avatar: 'https://i.pravatar.cc/150?u=sarah',
+      title: 'CTO at TechCorp',
+      avatar:
+        'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&h=150&auto=format&fit=crop',
     },
   },
   {
     content:
-      "The multi-currency support is a game-changer for our international business. It's made billing our global clients so much easier.",
+      'The multi-model support is a game-changer for our organization. We started with OpenAI but can easily experiment with different models to find the perfect balance of capabilities and cost.',
     author: {
       name: 'Michael Chen',
       title: 'CEO at GlobalTrade',
-      avatar: 'https://i.pravatar.cc/150?u=michael',
+      avatar:
+        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&h=150&auto=format&fit=crop',
     },
   },
   {
     content:
-      "Their customer support is exceptional. Any questions we've had have been answered quickly and professionally.",
+      "The MCP server framework allowed us to build a completely custom chatbot solution for our Minecraft community. The flexibility and scalability of BilliqAI's platform are unmatched.",
     author: {
       name: 'Emily Brown',
-      title: 'Operations Manager',
-      avatar: 'https://i.pravatar.cc/150?u=emily',
+      title: 'Community Manager',
+      avatar:
+        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&h=150&auto=format&fit=crop',
     },
   },
 ];
 
-export const footerLinks = [
-  {
-    title: 'Product',
-    items: [
-      { title: 'Features', href: '/features' },
-      { title: 'Pricing', href: '/pricing' },
-      { title: 'Security', href: '/security' },
-      { title: 'Roadmap', href: '/roadmap' },
-    ],
-  },
-  {
-    title: 'Company',
-    items: [
-      { title: 'About', href: '/about' },
-      { title: 'Blog', href: '/blog' },
-      { title: 'Careers', href: '/careers' },
-      { title: 'Contact', href: '/contact' },
-    ],
-  },
-  {
-    title: 'Resources',
-    items: [
-      { title: 'Documentation', href: '/docs' },
-      { title: 'API Reference', href: '/api' },
-      { title: 'Status', href: '/status' },
-      { title: 'Support', href: '/support' },
-    ],
-  },
-  {
-    title: 'Legal',
-    items: [
-      { title: 'Privacy', href: '/privacy' },
-      { title: 'Terms', href: '/terms' },
-      { title: 'Cookie Policy', href: '/cookies' },
-      { title: 'Licenses', href: '/licenses' },
-    ],
-  },
+// Analytics stats data
+const stats = [
+  { id: 'documents', label: 'Documents Processed', value: '500,000+' },
+  { id: 'queries', label: 'AI Queries Answered', value: '25M+' },
+  { id: 'developers', label: 'Active Developers', value: '15,000+' },
+  { id: 'accuracy', label: 'Response Accuracy', value: '96.5%' },
 ];
 
 export default function LandingPage() {
   return (
-    <>
-      <Hero
-        title="Streamline Your Billing Process"
-        subtitle="Transform your billing and invoicing workflow with our powerful platform. Save time, reduce errors, and get paid faster."
-        primaryCta={{
-          text: 'Start Free Trial',
-          href: '/auth/sign-up',
-        }}
-        secondaryCta={{
-          text: 'View Demo',
-          href: '/demo',
-        }}
-      />
+    <div className="relative overflow-hidden">
+      {/* Background Maze Pattern for entire page */}
+      <div className="fixed inset-0 z-0 opacity-5 pointer-events-none">
+        <BackgroundMaze />
+      </div>
 
-      <Features
-        title="Everything you need to manage billing"
-        subtitle="Powerful features to help you streamline your billing process and focus on growing your business."
-        features={features}
-      />
+      <div className="relative z-10 flex flex-col items-center">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Hero
+            title="AI-Powered Document Chat Platform"
+            subtitle="Transform your documents into intelligent chatbots. Create powerful AI conversations with your content and build custom chatbot solutions for any use case."
+            primaryCta={{
+              text: 'Start Free Trial',
+              href: '/auth/sign-up',
+            }}
+            secondaryCta={{
+              text: 'View Demo',
+              href: '/demo',
+            }}
+          />
+        </div>
 
-      <Pricing
-        title="Simple, transparent pricing"
-        subtitle="Choose the plan that best fits your business needs. All plans include our core features."
-        tiers={pricingTiers}
-      />
+        {/* Analytics Stats Section */}
+        <section className="w-full py-24 bg-gradient-to-b from-background to-accent/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Suspense fallback={<div className="h-24 animate-pulse bg-accent/20 rounded-lg" />}>
+              <LazyAnimatedStats stats={stats} />
+            </Suspense>
+          </div>
+        </section>
 
-      <Testimonials
-        title="Trusted by businesses worldwide"
-        subtitle="See what our customers have to say about their experience with Billiq."
-        testimonials={testimonials}
-      />
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Features
+            title="Everything you need for intelligent chatbots"
+            subtitle="Powerful AI features to help you create engaging, interactive experiences with your documents and build custom chatbot solutions."
+            features={features}
+          />
+        </div>
 
-      <Cta
-        title="Ready to streamline your billing?"
-        subtitle="Join thousands of businesses that use Billiq to manage their invoicing and get paid faster."
-        primaryCta={{
-          text: 'Get Started',
-          href: '/auth/sign-up',
-        }}
-        secondaryCta={{
-          text: 'Contact Sales',
-          href: '/contact-sales',
-        }}
-      />
-    </>
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Pricing
+            title="Simple, transparent pricing"
+            subtitle="Choose the plan that best fits your project needs. All plans include our core AI features and chatbot capabilities."
+            tiers={pricingTiers}
+          />
+        </div>
+
+        <div className="w-full">
+          <Testimonials
+            title="Trusted by businesses and developers"
+            subtitle="See what our users have to say about their experience with BilliqAI."
+            testimonials={testimonials}
+          />
+        </div>
+
+        {/* Integrations Section */}
+        <section className="w-full py-24 bg-gradient-to-b from-background to-accent/10">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-12">
+              <Sparkles className="inline-block">
+                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
+                  Seamless{' '}
+                  <span className="bg-gradient-to-r from-primary via-accent to-chart-1 bg-clip-text text-transparent">
+                    integrations
+                  </span>
+                </h2>
+              </Sparkles>
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                BilliqAI connects with all your favorite tools and platforms, making your AI chatbot
+                development smoother than ever
+              </p>
+            </div>
+            <Suspense>
+              <LazyIntegrations />
+            </Suspense>
+          </div>
+        </section>
+
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Cta
+            title="Ready to build intelligent chatbots?"
+            subtitle="Join thousands of developers using BilliqAI to create engaging document chatbots and custom AI solutions."
+            primaryCta={{
+              text: 'Get Started',
+              href: '/auth/sign-up',
+            }}
+            secondaryCta={{
+              text: 'Contact Sales',
+              href: '/contact-sales',
+            }}
+          />
+        </div>
+      </div>
+    </div>
   );
 }

@@ -69,6 +69,54 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
    - Web UI: http://localhost:3000
    - API: http://localhost:4000
 
+## Git Workflow
+
+We follow a standardized Git workflow to ensure code quality and consistent commits:
+
+### Commit Process
+
+When you commit changes, the following automated steps happen:
+
+1. **Pre-commit Hook**: 
+   - Stashes any unstaged changes temporarily
+   - Formats staged files using Biome
+   - Lints staged files using Biome
+   - Adds the freshly formatted files to staging
+   - Restores any previously unstaged changes
+
+2. **Commit Message Validation**:
+   - Enforces conventional commit format (e.g., `feat: add new feature`)
+   - Valid types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build`, `revert`
+
+### Commit Format
+
+All commits must follow the [Conventional Commits](https://www.conventionalcommits.org/) specification:
+
+```
+<type>[optional scope]: <description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+Examples:
+- `feat: add user authentication`
+- `fix(api): resolve rate limiting issue`
+- `docs: update README with new instructions`
+
+### Handling Pre-commit Issues
+
+If the pre-commit hook fails:
+
+1. Review the error messages
+2. Fix the issues manually:
+   ```bash
+   pnpm format:write   # Fix formatting
+   pnpm lint:fix       # Fix linting
+   ```
+3. Stage your changes and try committing again
+
 ## Code Quality and Standards
 
 We use Biome for code formatting and linting across the codebase. Biome provides a unified tool for both operations, resulting in faster and more consistent code.
