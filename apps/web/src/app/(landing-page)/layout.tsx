@@ -1,46 +1,75 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type React from 'react';
 import { Footer } from './components/footer/footer';
 import { Header } from './components/header/header';
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 2,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#111111' },
+  ],
+  colorScheme: 'light dark',
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL('https://billiq.ai'),
   title: {
-    default: 'Billiq - Modern Billing Solution for Businesses',
+    default: 'Billiq - AI-Powered Billing Solution for Modern Businesses',
     template: '%s | Billiq',
   },
   description:
-    'Transform your billing and invoicing workflow with our powerful platform. Save time, reduce errors, and get paid faster.',
+    'Transform your billing and invoicing workflow with our AI-powered platform. Save time, reduce errors, and get paid faster with intelligent automation.',
   keywords: [
-    'billing',
-    'invoicing',
-    'payment processing',
+    'ai billing',
+    'intelligent invoicing',
+    'automated payment processing',
     'business automation',
     'financial management',
+    'invoice ai',
+    'billing automation',
+    'business finance',
   ],
   authors: [
     {
       name: 'Billiq Team',
+      url: 'https://billiq.ai',
     },
   ],
-  creator: 'Billiq',
+  creator: 'Billiq AI',
+  publisher: 'Billiq Technologies Inc.',
+  applicationName: 'Billiq',
+  alternates: {
+    canonical: '/',
+    languages: {
+      'en-US': '/',
+      'es-ES': '/es',
+    },
+  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://billiq.com',
-    title: 'Billiq - Modern Billing Solution for Businesses',
-    description: 'Transform your billing and invoicing workflow with our powerful platform',
+    url: 'https://billiq.ai',
+    title: 'Billiq - AI-Powered Billing Solution for Modern Businesses',
+    description: 'Transform your billing and invoicing workflow with our AI-powered platform',
     siteName: 'Billiq',
+    images: [
+      {
+        url: '/images/og-image.webp',
+        width: 1200,
+        height: 630,
+        alt: 'Billiq - AI-Powered Billing Solution',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Billiq - Modern Billing Solution for Businesses',
-    description: 'Transform your billing and invoicing workflow with our powerful platform',
+    title: 'Billiq - AI-Powered Billing Solution for Modern Businesses',
+    description: 'Transform your billing and invoicing workflow with our AI-powered platform',
     creator: '@billiq',
-  },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 1,
+    images: ['/images/twitter-image.webp'],
   },
   robots: {
     index: true,
@@ -52,6 +81,11 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
+  },
+  manifest: '/manifest.json',
+  verification: {
+    google: 'verification_token',
+    yandex: 'verification_token',
   },
 };
 
@@ -94,16 +128,12 @@ const footerLinks = [
   },
 ];
 
-export default function LandingLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function LandingLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-1">
-        <div className="mx-auto w-full max-w-screen-xl px-6 py-8 md:px-8 lg:px-12">{children}</div>
+        <div className="mx-auto w-full">{children}</div>
       </main>
       <Footer
         companyName="Billiq"
@@ -111,7 +141,7 @@ export default function LandingLayout({
           twitter: 'https://twitter.com/billiq',
           github: 'https://github.com/billiq',
           linkedin: 'https://linkedin.com/company/billiq',
-          email: 'contact@billiq.com',
+          email: 'contact@billiq.ai',
         }}
         links={footerLinks}
       />
