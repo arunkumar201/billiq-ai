@@ -1,10 +1,12 @@
 'use client';
 
 import { Button } from '@billiq/ui/button';
+import { DotPattern, Sparkles } from '@billiq/ui/components/ui/colorful-theme';
 import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { HeroAnimation } from './hero-animation';
+
 interface HeroProps {
   title: string;
   subtitle: string;
@@ -30,6 +32,15 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
 
   return (
     <section className="relative overflow-hidden py-24 sm:py-32">
+      {/* Dot pattern background */}
+      <DotPattern
+        dotColor="var(--primary)"
+        dotSize={1.2}
+        spacing={35}
+        dotOpacity={0.3}
+        className="opacity-50"
+      />
+
       {/* Animated highlight overlay for section */}
       <div className="absolute inset-0 w-full h-full">
         <div className="absolute top-20 left-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl" />
@@ -39,40 +50,42 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
       <div className="mx-auto container px-4 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-3xl">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                ease: 'easeOut',
-              }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
-            >
-              {titleWords.map((word, i) => (
-                <motion.span
-                  key={`word-${i}`}
-                  className={i === 0 || i === 3 ? 'inline-block relative' : 'inline-block'}
-                >
-                  {i === 0 || i === 3 ? (
-                    <span className="relative">
-                      {word}{' '}
-                      <motion.span
-                        initial={{ width: '0%' }}
-                        animate={{ width: '100%' }}
-                        transition={{
-                          delay: 0.5 + i * 0.1,
-                          duration: 0.8,
-                          ease: 'easeInOut',
-                        }}
-                        className="absolute bottom-2 left-0 h-3 bg-primary/20 -z-10 rounded-sm"
-                      />
-                    </span>
-                  ) : (
-                    <span>{word} </span>
-                  )}
-                </motion.span>
-              ))}
-            </motion.h1>
+            <Sparkles particleCount={8} className="inline-block">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  ease: 'easeOut',
+                }}
+                className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
+              >
+                {titleWords.map((word, i) => (
+                  <motion.span
+                    key={`word-${i}`}
+                    className={i === 0 || i === 3 ? 'inline-block relative' : 'inline-block'}
+                  >
+                    {i === 0 || i === 3 ? (
+                      <span className="relative">
+                        {word}{' '}
+                        <motion.span
+                          initial={{ width: '0%' }}
+                          animate={{ width: '100%' }}
+                          transition={{
+                            delay: 0.5 + i * 0.1,
+                            duration: 0.8,
+                            ease: 'easeInOut',
+                          }}
+                          className="absolute bottom-2 left-0 h-3 bg-primary/20 -z-10 rounded-sm"
+                        />
+                      </span>
+                    ) : (
+                      <span>{word} </span>
+                    )}
+                  </motion.span>
+                ))}
+              </motion.h1>
+            </Sparkles>
 
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -101,7 +114,7 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
                 <Link href={primaryCta.href}>
                   <span className="relative z-10">{primaryCta.text}</span>
                   <motion.span
-                    className="absolute inset-0 bg-primary-gradient opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-chart-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                     initial={{ x: '-100%' }}
                     whileHover={{ x: '0%' }}
                     transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -113,7 +126,7 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
                   <Link href={secondaryCta.href}>
                     <span className="relative z-10">{secondaryCta.text}</span>
                     <motion.span
-                      className="absolute inset-0 bg-accent/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                      className="absolute inset-0 bg-gradient-to-tl from-accent/20 via-transparent to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                       initial={{ y: '100%' }}
                       whileHover={{ y: '0%' }}
                       transition={{ duration: 0.4, ease: 'easeInOut' }}

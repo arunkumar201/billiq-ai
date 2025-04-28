@@ -1,128 +1,51 @@
 'use client';
 
+import { GradientCard } from '@billiq/ui/components/ui/colorful-theme';
 import { motion } from 'framer-motion';
-import { useTheme } from 'next-themes';
 import Image from 'next/image';
 
 // Type definitions for integration logos
 interface IntegrationLogo {
   name: string;
-  logo: {
-    light: string;
-    dark: string;
-  };
+  logo: string;
   href: string;
+  bgColor: string;
+  darkBgColor: string;
 }
 
-// List of integration partners with logos for both light and dark themes
+// List of integration partners with available images from public directory
 const INTEGRATIONS: IntegrationLogo[] = [
   {
     name: 'Stripe',
-    logo: {
-      light: '/images/integrations/stripe-light.svg',
-      dark: '/images/integrations/stripe-dark.svg',
-    },
+    logo: '/stripe.png',
     href: 'https://stripe.com',
-  },
-  {
-    name: 'QuickBooks',
-    logo: {
-      light: '/images/integrations/quickbooks-light.svg',
-      dark: '/images/integrations/quickbooks-dark.svg',
-    },
-    href: 'https://quickbooks.intuit.com',
+    bgColor: 'from-purple-500/20 to-violet-500/10',
+    darkBgColor: 'from-purple-300/30 to-violet-200/25',
   },
   {
     name: 'PayPal',
-    logo: {
-      light: '/images/integrations/paypal-light.svg',
-      dark: '/images/integrations/paypal-dark.svg',
-    },
+    logo: '/paypal.png',
     href: 'https://paypal.com',
-  },
-  {
-    name: 'Xero',
-    logo: {
-      light: '/images/integrations/xero-light.svg',
-      dark: '/images/integrations/xero-dark.svg',
-    },
-    href: 'https://xero.com',
-  },
-  {
-    name: 'Shopify',
-    logo: {
-      light: '/images/integrations/shopify-light.svg',
-      dark: '/images/integrations/shopify-dark.svg',
-    },
-    href: 'https://shopify.com',
-  },
-  {
-    name: 'Square',
-    logo: {
-      light: '/images/integrations/square-light.svg',
-      dark: '/images/integrations/square-dark.svg',
-    },
-    href: 'https://squareup.com',
-  },
-  {
-    name: 'Slack',
-    logo: {
-      light: '/images/integrations/slack-light.svg',
-      dark: '/images/integrations/slack-dark.svg',
-    },
-    href: 'https://slack.com',
-  },
-  {
-    name: 'HubSpot',
-    logo: {
-      light: '/images/integrations/hubspot-light.svg',
-      dark: '/images/integrations/hubspot-dark.svg',
-    },
-    href: 'https://hubspot.com',
-  },
-  {
-    name: 'Salesforce',
-    logo: {
-      light: '/images/integrations/salesforce-light.svg',
-      dark: '/images/integrations/salesforce-dark.svg',
-    },
-    href: 'https://salesforce.com',
+    bgColor: 'from-blue-500/20 to-cyan-500/10',
+    darkBgColor: 'from-blue-300/30 to-cyan-200/25',
   },
   {
     name: 'Google Workspace',
-    logo: {
-      light: '/images/integrations/google-light.svg',
-      dark: '/images/integrations/google-dark.svg',
-    },
+    logo: '/google-workspace.png',
     href: 'https://workspace.google.com',
+    bgColor: 'from-green-500/20 to-emerald-500/10',
+    darkBgColor: 'from-green-300/30 to-emerald-200/25',
   },
   {
-    name: 'Microsoft 365',
-    logo: {
-      light: '/images/integrations/microsoft-light.svg',
-      dark: '/images/integrations/microsoft-dark.svg',
-    },
-    href: 'https://microsoft365.com',
-  },
-  {
-    name: 'Zapier',
-    logo: {
-      light: '/images/integrations/zapier-light.svg',
-      dark: '/images/integrations/zapier-dark.svg',
-    },
-    href: 'https://zapier.com',
+    name: 'Notion',
+    logo: '/notion.png',
+    href: 'https://notion.so',
+    bgColor: 'from-rose-500/20 to-pink-500/10',
+    darkBgColor: 'from-rose-300/30 to-pink-200/25',
   },
 ];
 
 export function Integrations() {
-  const { theme } = useTheme();
-  const isDarkTheme = theme === 'dark';
-
-  // For demo purposes, using placeholders instead of actual SVGs
-  // In a real implementation, you'd use the actual logo files
-  const placeholderUrl =
-    'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjUwIiB2aWV3Qm94PSIwIDAgMTAwIDUwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iNTAiIGZpbGw9IiMxMTEiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PHRleHQgeD0iNTAiIHk9IjI1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9ImN1cnJlbnRDb2xvciIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZG9taW5hbnQtYmFzZWxpbmU9Im1pZGRsZSI+UExBQ0VIT0xERVI8L3RleHQ+PC9zdmc+';
-
   return (
     <div className="relative">
       {/* Background gradient for decoration */}
@@ -133,7 +56,7 @@ export function Integrations() {
 
       {/* Grid layout for integration logos */}
       <motion.div
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 relative"
+        className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-8 relative"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7 }}
@@ -144,30 +67,37 @@ export function Integrations() {
             href={integration.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-center rounded-xl border border-border/30 bg-background/60 backdrop-blur-sm p-6 hover:border-primary/30 hover:shadow-md hover:shadow-primary/5 transition-all duration-300"
+            className="group"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 * (index % 4), duration: 0.5 }}
             whileHover={{
               y: -5,
-              boxShadow: '0 10px 30px -15px rgba(var(--primary) / 0.3)',
-              backgroundColor: isDarkTheme
-                ? 'rgba(255, 255, 255, 0.03)'
-                : 'rgba(255, 255, 255, 0.8)',
+              transition: { duration: 0.3 },
             }}
           >
-            <div className="relative h-12 w-32">
-              {/* Since actual SVGs might be missing, using placeholders for demo */}
-              <Image
-                src={placeholderUrl}
-                alt={integration.name}
-                fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-contain saturate-0 opacity-70 group-hover:saturate-100 group-hover:opacity-100 transition-all duration-300"
-              />
-              <span className="text-sm font-medium text-center block mt-2 opacity-80 group-hover:opacity-100">
-                {integration.name}
-              </span>
+            <div
+              className={`h-full rounded-lg border shadow-lg bg-gradient-to-br 
+                            ${integration.bgColor} 
+                            dark:bg-gray-200/30 dark:backdrop-blur-md dark:border-white/20 
+                            dark:bg-gradient-to-br dark:${integration.darkBgColor}`}
+            >
+              <GradientCard className="h-full flex items-center justify-center py-8 bg-transparent dark:bg-transparent">
+                <div className="flex flex-col items-center justify-center gap-4 p-4">
+                  <div className="relative h-16 w-44 bg-white/80 dark:bg-white/90 rounded-lg p-2 backdrop-blur-sm">
+                    <Image
+                      src={integration.logo}
+                      alt={integration.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-contain opacity-90 group-hover:opacity-100 transition-all duration-300 drop-shadow-md p-2"
+                    />
+                  </div>
+                  <span className="text-sm font-medium text-center block text-foreground/90 group-hover:text-foreground transition-colors duration-300 dark:text-gray-900 dark:font-semibold">
+                    {integration.name}
+                  </span>
+                </div>
+              </GradientCard>
             </div>
           </motion.a>
         ))}
@@ -178,7 +108,7 @@ export function Integrations() {
         {Array.from({ length: 5 }).map((_, i) => (
           <motion.div
             key={`particle-${i}`}
-            className="absolute w-2 h-2 rounded-full bg-primary/30"
+            className="absolute w-2 h-2 rounded-full bg-primary/50"
             style={{
               top: `${Math.random() * 100}%`,
               left: `${Math.random() * 100}%`,
