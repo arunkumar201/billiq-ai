@@ -3,6 +3,9 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@billiq/ui', '@billiq/ai', '@billiq/database'],
+  images: {
+    domains: ['images.unsplash.com'],
+  },
   experimental: {
     // typedRoutes: true,
   },
