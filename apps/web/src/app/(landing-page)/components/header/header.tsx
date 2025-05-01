@@ -59,13 +59,13 @@ const productLinks = [
 const resourceLinks = [
   {
     title: 'Documentation',
-    href: '/docs',
+    href: '/documentation',
     description: 'Detailed guides and API references',
     icon: BookOpen,
   },
   {
     title: 'API Reference',
-    href: '/api',
+    href: '/api-reference',
     description: 'Complete API documentation',
     icon: FileText,
   },

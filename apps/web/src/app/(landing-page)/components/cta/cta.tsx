@@ -1,10 +1,50 @@
 'use client';
 
 import { Button } from '@billiq/ui/button';
-import { AuroraBackground, DotPattern, Sparkles } from '@billiq/ui/components/ui/colorful-theme';
+import { DotPattern, Sparkles } from '@billiq/ui/components/ui/colorful-theme';
+import { cn } from '@billiq/ui/lib/utils';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+
+// Aceternity UI inspired Aurora Background component
+function AuroraBackground({
+  className,
+  children,
+  showRadialGradient = true,
+}: {
+  className?: string;
+  children: ReactNode;
+  showRadialGradient?: boolean;
+}) {
+  return (
+    <div className={cn('relative overflow-hidden rounded-3xl', className)}>
+      <div
+        className="absolute inset-0 overflow-hidden"
+        style={
+          {
+            '--aurora':
+              'repeating-linear-gradient(100deg,var(--primary) 10%,var(--accent) 15%,var(--secondary) 20%,var(--chart-1) 25%,var(--chart-4) 30%)',
+            '--dark-gradient':
+              'repeating-linear-gradient(100deg,#000 0%,#000 7%,transparent 10%,transparent 12%,#000 16%)',
+            '--white-gradient':
+              'repeating-linear-gradient(100deg,#fff 0%,#fff 7%,transparent 10%,transparent 12%,#fff 16%)',
+          } as React.CSSProperties
+        }
+      >
+        <div
+          className={cn(
+            "after:animate-aurora pointer-events-none absolute -inset-[10px] [background-image:var(--white-gradient),var(--aurora)] [background-size:300%,_200%] [background-position:50%_50%,50%_50%] opacity-50 blur-[10px] filter will-change-transform after:absolute after:inset-0 after:[background-image:var(--white-gradient),var(--aurora)] after:[background-size:200%,_100%] after:[background-attachment:fixed] after:mix-blend-difference after:content-[''] dark:[background-image:var(--dark-gradient),var(--aurora)] after:dark:[background-image:var(--dark-gradient),var(--aurora)]",
+            showRadialGradient &&
+              '[mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,transparent_70%)]',
+          )}
+        />
+      </div>
+      {children}
+    </div>
+  );
+}
 
 interface CtaProps {
   title: string;
@@ -25,16 +65,7 @@ export function Cta({ title, subtitle, primaryCta, secondaryCta }: CtaProps) {
       <div className="container mx-auto py-24">
         {/* Constrain width to a reasonable size */}
         <div className="max-w-4xl mx-auto">
-          <div className="relative rounded-3xl shadow-xl overflow-hidden min-h-[400px]">
-            {/* Aurora background directly in the main container */}
-            <AuroraBackground
-              className="absolute inset-0 rounded-3xl"
-              backgroundClassName="opacity-80"
-            >
-              {/* Empty div to ensure proper rendering */}
-              <div />
-            </AuroraBackground>
-
+          <AuroraBackground className="shadow-xl min-h-[400px]">
             {/* Dot pattern for more texture */}
             <DotPattern
               dotColor="var(--accent)"
@@ -44,7 +75,7 @@ export function Cta({ title, subtitle, primaryCta, secondaryCta }: CtaProps) {
               className="absolute inset-0 z-0"
             />
 
-            {/* Content container positioned on top of the background */}
+            {/* Content container */}
             <div className="relative z-10 px-6 py-16 sm:py-20 flex flex-col justify-center min-h-[400px]">
               {/* Background Pattern */}
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -151,7 +182,7 @@ export function Cta({ title, subtitle, primaryCta, secondaryCta }: CtaProps) {
                 </motion.div>
               </div>
             </div>
-          </div>
+          </AuroraBackground>
         </div>
       </div>
     </section>

@@ -111,8 +111,8 @@ const footerLinks = [
   {
     title: 'Resources',
     items: [
-      { title: 'Documentation', href: '/docs' },
-      { title: 'API Reference', href: '/api' },
+      { title: 'Documentation', href: '/documentation' },
+      { title: 'API Reference', href: '/api-reference' },
       { title: 'Status', href: '/status' },
       { title: 'Support', href: '/support' },
     ],
@@ -128,7 +128,11 @@ const footerLinks = [
   },
 ];
 
-export default function LandingLayout({ children }: { children: React.ReactNode }) {
+export default function LandingLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <div className="relative flex min-h-screen flex-col bg-background">
       <Header />
