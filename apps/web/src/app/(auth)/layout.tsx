@@ -1,9 +1,17 @@
-import type React from 'react';
+import { AuthLayout } from '@/components/auth/auth-layout';
+import type { ReactNode } from 'react';
 
-export default async function AuthMainLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <>{children}</>;
+type AuthRootLayoutProps = {
+  children: ReactNode;
+};
+
+export default function AuthRootLayout({ children }: AuthRootLayoutProps) {
+  return (
+    <AuthLayout
+      title="Welcome to BillIQ AI"
+      description="Sign in or create an account to get started"
+    >
+      {children}
+    </AuthLayout>
+  );
 }

@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ['@billiq/ui', '@billiq/ai', '@billiq/database'],
   images: {
-    domains: ['images.unsplash.com'],
+    domains: ['images.unsplash.com', 'randomuser.me'],
   },
   experimental: {
     // typedRoutes: true,
