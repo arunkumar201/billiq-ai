@@ -46,7 +46,7 @@ export function MeshGradient() {
           vx: Math.random() * 0.5 - 0.25,
           vy: Math.random() * 0.5 - 0.25,
           radius,
-          color: colors[i % colors.length],
+          color: colors[i % colors.length] || { r: 0, g: 0, b: 0 }, // Default color to avoid undefined
         });
       }
     };
@@ -99,7 +99,8 @@ export function MeshGradient() {
     // Add noise effect
     const addNoise = (opacity: number) => {
       const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imageData.data;
+      // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+      const data = imageData.data as any;
 
       for (let i = 0; i < data.length; i += 4) {
         const noise = Math.random() * 255;
@@ -135,13 +136,15 @@ export function MeshGradient() {
         }
 
         // Slightly move the closest ball toward mouse
-        if (closestDistance < 200) {
+        if (closestBall && closestDistance < 200) {
           const dirX = mouseX - closestBall.x;
           const dirY = mouseY - closestBall.y;
           const length = Math.sqrt(dirX * dirX + dirY * dirY);
 
-          closestBall.vx += (dirX / length) * 0.05;
-          closestBall.vy += (dirY / length) * 0.05;
+          if (length !== 0) {
+            closestBall.vx += (dirX / length) * 0.05;
+            closestBall.vy += (dirY / length) * 0.05;
+          }
 
           // Limit velocity
           const maxSpeed = 2;
