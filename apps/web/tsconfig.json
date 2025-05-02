@@ -4,7 +4,7 @@
     "strict": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./*"],
+      "@/*": ["./src/*"],
       "@billiq/*": ["../../packages/*"],
       "@/lib/*": ["./src/lib/*"],
       "@/components/*": ["./src/components/*"],
@@ -14,7 +14,9 @@
       "@/types/*": ["./src/types/*"],
       "@/styles/*": ["./src/styles/*"],
       "@/public/*": ["./public/*"],
-      "@/env": ["./src/env.ts"]
+      "@/env": ["./src/env.ts"],
+      "@/contracts/*": ["./src/contracts/*"],
+      "@/auth/*": ["./src/auth/*"]
     }
   },
   "include": ["next-env.d.ts", "next.config.mjs", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
