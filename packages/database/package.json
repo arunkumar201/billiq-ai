@@ -10,7 +10,7 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "check-types": "tsc --noEmit",
-    "build": "prisma generate --no-hints --schema=./prisma/schema.prisma",
+    "build": "npx prisma generate --no-hints --schema=./prisma/schema.prisma",
     "preinstall": "npx prisma generate",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push --skip-generate",
