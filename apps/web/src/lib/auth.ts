@@ -1,32 +1,70 @@
-import 'server-only';
-
 import { env } from '@/env';
-import { db } from '@billiq/database/src';
-import { betterAuth } from 'better-auth';
+import { db } from '@billiq/database';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
+import { nextCookies } from 'better-auth/next-js';
+import type { BetterAuthOptions } from 'better-auth/types';
 
-export const auth = betterAuth({
+import { betterAuth } from 'better-auth';
+
+const options = {
   database: prismaAdapter(db, {
     provider: 'postgresql',
   }),
+  user: {
+    additionalFields: {
+      termsAccepted: {
+        type: 'boolean',
+        required: false,
+        input: true,
+        defaultValue: false,
+      },
+    },
+  },
+  rateLimit: {
+    enabled: true,
+  },
   emailAndPassword: {
     enabled: true,
-    async sendResetPassword(data, request) {
-      console.debug(data, request);
-      // Send an email to the user with a link to reset their password
+    maxPasswordLength: 50,
+    minPasswordLength: 4,
+    sendResetPassword: async ({ user, url }) => {
+      console.log('sendResetPassword', user, url);
     },
+    resetPasswordTokenExpiresIn: 3600, // 1 hour
   },
   socialProviders: {
-    google: {
-      clientId: env.GOOGLE_CLIENT_ID,
-      clientSecret: env.GOOGLE_CLIENT_SECRET,
-    },
     github: {
-      clientId: env.GITHUB_CLIENT_ID,
-      clientSecret: env.GITHUB_CLIENT_SECRET,
+      clientId: env.GITHUB_CLIENT_ID as string,
+      clientSecret: env.GITHUB_CLIENT_SECRET as string,
+    },
+    google: {
+      clientId: env.GOOGLE_CLIENT_ID as string,
+      clientSecret: env.GOOGLE_CLIENT_SECRET as string,
     },
   },
-  logger: {
-    level: env.NEXT_PUBLIC_NODE_ENV === 'development' ? 'debug' : 'info',
+  plugins: [nextCookies()],
+} satisfies BetterAuthOptions;
+
+export const auth = betterAuth({
+  ...options,
+  appName: 'Billiq',
+  session: {
+    additionalFields: {
+      termsAccepted: {
+        type: 'boolean',
+        required: true,
+        input: true,
+        defaultValue: false,
+      },
+    },
   },
+  account: {
+    accountLinking: {
+      enabled: true,
+    },
+  },
+  plugins: [...(options.plugins ?? [])],
 });
+
+export type AuthUser = typeof auth.$Infer.Session.user;
+export type AuthSession = typeof auth.$Infer.Session;

@@ -1,6 +1,7 @@
 'use client';
 
 import { type TSignInSchema, ZSignInSchema } from '@/contracts/auth';
+import { authClient } from '@/lib/auth-client';
 import { Button, Checkbox, Input, Label } from '@billiq/ui/components/index';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
@@ -12,7 +13,6 @@ export function SignInForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-
   const {
     register,
     handleSubmit,
@@ -31,10 +31,7 @@ export function SignInForm() {
     setServerError(null);
 
     try {
-      // Simulate API call
-      console.log('Sign in data:', data);
-      // Add your sign-in logic here
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await authClient.signIn.email(data);
     } catch (error) {
       console.error('Sign in failed:', error);
       setServerError('Invalid email or password. Please try again.');

@@ -1,11 +1,25 @@
 import { env } from '@/env';
+import { inferAdditionalFields } from 'better-auth/client/plugins';
 import { createAuthClient } from 'better-auth/react';
+import type { auth } from './auth';
 
-export const authClient: ReturnType<typeof createAuthClient> = createAuthClient({
+export const authClient = createAuthClient({
   baseURL: env.NEXT_PUBLIC_WEB_URL,
+  plugins: [
+    inferAdditionalFields<typeof auth>(),
+    inferAdditionalFields({
+      user: {
+        termsAccepted: {
+          type: 'boolean',
+          required: true,
+          input: true,
+        },
+      },
+    }),
+  ],
 });
 
-export const signIn: typeof authClient.signIn = authClient.signIn;
-export const signOut: typeof authClient.signOut = authClient.signOut;
-export const signUp: typeof authClient.signUp = authClient.signUp;
-export const useSession: typeof authClient.useSession = authClient.useSession;
+export const signIn = authClient.signIn;
+export const signOut = authClient.signOut;
+export const signUp = authClient.signUp;
+export const useSession = authClient.useSession;

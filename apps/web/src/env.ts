@@ -14,6 +14,7 @@ const client = {
   NEXT_PUBLIC_WEB_URL: z.string().min(1).url(),
   NEXT_PUBLIC_NODE_ENV: z.enum(['development', 'production', 'test']),
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string().min(1),
+  NEXT_PUBLIC_API_URL: z.string().min(1).url(),
 } as const;
 
 export const env = createEnv({
@@ -31,5 +32,6 @@ export const env = createEnv({
       ? process.env.NEXT_PUBLIC_NODE_ENV
       : 'development',
     NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
+    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },
 });
