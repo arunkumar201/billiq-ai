@@ -1,49 +1,50 @@
 'use client';
 
 import { Button } from '@billiq/ui/components/index';
-import { FaGithub } from 'react-icons/fa';
-import { FcGoogle } from 'react-icons/fc';
+import { Github } from 'lucide-react';
 
-interface AuthProvidersProps {
+export interface AuthProvidersProps {
   onProviderClick: (providerId: string) => void;
+  disabled?: boolean;
 }
 
-const providers = [
-  {
-    id: 'google',
-    name: 'Google',
-    icon: FcGoogle,
-    className:
-      'bg-white hover:bg-gray-50 text-gray-800 border border-gray-300 hover:shadow-md dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-white dark:border-gray-700',
-  },
-  {
-    id: 'github',
-    name: 'GitHub',
-    icon: FaGithub,
-    className: 'bg-[#24292e] hover:bg-[#2c3136] text-white hover:shadow-md',
-  },
-];
-
-export function AuthProviders({ onProviderClick }: AuthProvidersProps) {
+export function AuthProviders({ onProviderClick, disabled = false }: AuthProvidersProps) {
   return (
-    <div>
-      <div className="grid grid-cols-2 gap-3">
-        {providers.map((provider) => {
-          const Icon = provider.icon;
-          return (
-            <Button
-              key={provider.id}
-              type="button"
-              variant="outline"
-              className={`h-10 space-x-2  rounded-lg ${provider.className} transition-all duration-200 backdrop-blur-sm border-2 border-gray-200 dark:border-gray-800`}
-              onClick={() => onProviderClick(provider.id)}
-            >
-              <Icon className="h-5 w-5" />
-              <span className="text-sm font-medium">{provider.name}</span>
-            </Button>
-          );
-        })}
-      </div>
+    <div className="grid grid-cols-2 gap-4">
+      <Button
+        type="button"
+        variant="outline"
+        className="flex h-11 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+        onClick={() => onProviderClick('github')}
+        disabled={disabled}
+      >
+        <Github className="mr-2 h-5 w-5" />
+        GitHub
+      </Button>
+      <Button
+        type="button"
+        variant="outline"
+        className="flex h-11 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+        onClick={() => onProviderClick('google')}
+        disabled={disabled}
+      >
+        <svg
+          className="mr-2 h-5 w-5"
+          aria-hidden="true"
+          focusable="false"
+          data-prefix="fab"
+          data-icon="google"
+          role="img"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 488 512"
+        >
+          <path
+            fill="currentColor"
+            d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"
+          />
+        </svg>
+        Google
+      </Button>
     </div>
   );
 }

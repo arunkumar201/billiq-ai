@@ -6,6 +6,7 @@ import { Button, Checkbox, Input, Label } from '@billiq/ui/components/index';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { AuthProviders } from './auth-providers';
@@ -14,6 +15,7 @@ export function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const router = useRouter();
 
   const { mutateAsync: signUpMutation, isPending } = useSignUpMutation();
 
@@ -21,6 +23,7 @@ export function SignUpForm() {
     setValue,
     register,
     handleSubmit,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<TSignUpSchema>({
     resolver: zodResolver(ZSignUpSchema),
@@ -41,6 +44,8 @@ export function SignUpForm() {
 
     try {
       await signUpMutation(data);
+      reset(); // Reset form fields on success
+      router.push('/dashboard'); // Redirect to dashboard
     } catch (error) {
       setServerError(
         error instanceof Error ? error.message : 'Failed to create account. Please try again.',
@@ -62,6 +67,7 @@ export function SignUpForm() {
         onProviderClick={(providerId) => {
           console.log(`Sign up with ${providerId}`);
         }}
+        disabled={isLoading}
       />
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

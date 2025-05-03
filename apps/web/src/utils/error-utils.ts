@@ -19,7 +19,7 @@ export const handleErrorResponse = (error: APIError): ErrorResponse => {
     UNAUTHORIZED: {
       status: 401,
       code: 'UNAUTHORIZED',
-      message: 'User Not Found.',
+      message: 'Invalid email or password. Please try again.',
     },
     BAD_REQUEST: {
       status: 400,
@@ -62,7 +62,7 @@ export const handleErrorResponse = (error: APIError): ErrorResponse => {
       message: 'Bad Gateway.',
     },
   };
-
+  console.log(error);
   return (
     errorMap[error.status] || {
       status: 500,

@@ -42,6 +42,7 @@ export async function POST(req: NextRequest) {
       { status: 201 },
     );
   } catch (error) {
+    console.log(error);
     if (error instanceof APIError) {
       const errorResponse = handleErrorResponse(error);
       return NextResponse.json(

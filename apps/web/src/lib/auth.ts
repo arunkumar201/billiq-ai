@@ -22,6 +22,8 @@ const options = {
   },
   rateLimit: {
     enabled: true,
+    window: 5,
+    max: 4,
   },
   emailAndPassword: {
     enabled: true,

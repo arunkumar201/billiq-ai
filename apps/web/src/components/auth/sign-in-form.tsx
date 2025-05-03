@@ -1,44 +1,54 @@
 'use client';
 
 import { type TSignInSchema, ZSignInSchema } from '@/contracts/auth';
-import { authClient } from '@/lib/auth-client';
+import { useSignInMutation } from '@/hooks/mutations/auth';
 import { Button, Checkbox, Input, Label } from '@billiq/ui/components/index';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { AuthProviders } from './auth-providers';
 
 export function SignInForm() {
-  const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [rememberMe, setRememberMe] = useState(false);
+  const router = useRouter();
+
+  const { mutateAsync: signInMutation, isPending } = useSignInMutation();
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
+    reset,
   } = useForm<TSignInSchema>({
     resolver: zodResolver(ZSignInSchema),
     defaultValues: {
       email: '',
       password: '',
-      rememberMe: false,
     },
   });
 
+  const isLoading = isPending || isSubmitting;
+
   const onSubmit = async (data: TSignInSchema) => {
-    setIsLoading(true);
     setServerError(null);
 
     try {
-      await authClient.signIn.email(data);
+      await signInMutation({ ...data, rememberMe });
+      reset();
+      router.push('/dashboard');
     } catch (error) {
-      console.error('Sign in failed:', error);
-      setServerError('Invalid email or password. Please try again.');
-    } finally {
-      setIsLoading(false);
+      setServerError(
+        error instanceof Error ? error.message : 'Failed to sign in. Please try again.',
+      );
     }
   };
+
+  const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
   return (
     <div className="space-y-5">
@@ -47,21 +57,12 @@ export function SignInForm() {
           {serverError}
         </div>
       )}
-
       <AuthProviders
         onProviderClick={(providerId) => {
           console.log(`Sign in with ${providerId}`);
         }}
+        disabled={isLoading}
       />
-
-      <div className="relative flex items-center my-6">
-        <div className="flex-grow border-t border-gray-200 dark:border-gray-800" />
-        <span className="mx-4 flex-shrink text-sm text-gray-500 dark:text-gray-400">
-          or continue with email
-        </span>
-        <div className="flex-grow border-t border-gray-200 dark:border-gray-800" />
-      </div>
-
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="space-y-2">
           <Label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -74,7 +75,7 @@ export function SignInForm() {
             autoComplete="email"
             disabled={isLoading}
             {...register('email')}
-            className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
+            className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
               errors.email ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
             }`}
           />
@@ -84,20 +85,12 @@ export function SignInForm() {
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <Label
-              htmlFor="password"
-              className="text-sm font-medium text-gray-700 dark:text-gray-300"
-            >
-              Password
-            </Label>
-            <a
-              href="/auth/forgot-password"
-              className="text-sm font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
-            >
-              Forgot password?
-            </a>
-          </div>
+          <Label
+            htmlFor="password"
+            className="text-sm font-medium text-gray-700 dark:text-gray-300"
+          >
+            Password
+          </Label>
           <div className="relative">
             <Input
               id="password"
@@ -106,37 +99,44 @@ export function SignInForm() {
               autoComplete="current-password"
               disabled={isLoading}
               {...register('password')}
-              className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
+              className={`h-11 w-full rounded-lg pr-10 border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
                 errors.password ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
               }`}
             />
-            <button
+            <Button
               type="button"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 transition-colors"
-              onClick={() => setShowPassword(!showPassword)}
+              variant="outline"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
+              onClick={togglePasswordVisibility}
               disabled={isLoading}
             >
               {showPassword ? <EyeOffIcon className="h-5 w-5" /> : <EyeIcon className="h-5 w-5" />}
-            </button>
+            </Button>
           </div>
           {errors.password && (
             <p className="text-xs text-red-500 dark:text-red-400">{errors.password.message}</p>
           )}
         </div>
 
-        <div className="flex items-center space-x-2 pt-2">
-          <Checkbox
-            id="remember"
-            {...register('rememberMe')}
-            disabled={isLoading}
-            className="h-4 w-4 dark:border-gray-500"
-          />
-          <Label
-            htmlFor="remember"
-            className="text-sm font-medium leading-none text-gray-600 dark:text-gray-400"
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <Checkbox
+              id="rememberMe"
+              checked={rememberMe}
+              onCheckedChange={(checked) => setRememberMe(checked === true)}
+              className="h-4 w-4 dark:border-gray-500"
+              disabled={isLoading}
+            />
+            <Label htmlFor="rememberMe" className="text-sm text-gray-600 dark:text-gray-400">
+              Remember me
+            </Label>
+          </div>
+          <Link
+            href="/forgot-password"
+            className="text-sm font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
           >
-            Remember me
-          </Label>
+            Forgot password?
+          </Link>
         </div>
 
         <Button
