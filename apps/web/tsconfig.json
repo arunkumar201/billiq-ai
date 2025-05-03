@@ -2,6 +2,7 @@
   "extends": ["@billiq/typescript-config/nextjs.json"],
   "compilerOptions": {
     "strict": true,
+    "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],

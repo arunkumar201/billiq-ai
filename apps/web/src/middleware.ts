@@ -1,38 +1,29 @@
+import type { auth } from '@/lib/auth';
+import { betterFetch } from '@better-fetch/fetch';
 import { type NextRequest, NextResponse } from 'next/server';
 
-// Define allowed origins (add your frontend and any other trusted domains)
-const allowedOrigins = [process.env.NEXT_PUBLIC_WEB_URL || 'http://localhost:3000'];
+type Session = typeof auth.$Infer.Session;
 
-export function middleware(request: NextRequest) {
-  const origin = request.headers.get('origin');
-  const isApiRoute = request.nextUrl.pathname.startsWith('/api/');
+export async function middleware(request: NextRequest) {
+  const apiUrl = new URL('/api/auth/get-session', request.nextUrl.origin);
 
-  if (isApiRoute) {
-    const response = NextResponse.next();
+  const { data: session } = await betterFetch<Session>(apiUrl.toString(), {
+    headers: {
+      cookie: request.headers.get('cookie') || '',
+    },
+  });
 
-    if (origin) {
-      if (allowedOrigins.includes(origin)) {
-        response.headers.set('Access-Control-Allow-Origin', origin);
-      } else {
-        if (process.env.NODE_ENV === 'development') {
-          response.headers.set('Access-Control-Allow-Origin', origin);
-        }
-      }
-    }
+  const isProtectedRoute = ['/protected', '/dashboard'].some((route) =>
+    request.nextUrl.pathname.startsWith(route),
+  );
 
-    response.headers.set('Access-Control-Allow-Credentials', 'true');
-    response.headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    response.headers.set(
-      'Access-Control-Allow-Headers',
-      'Content-Type, Authorization, X-CSRF-Token',
-    );
-
-    return response;
+  if (isProtectedRoute && !session) {
+    return NextResponse.redirect(new URL('/auth/sign-in', request.url));
   }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ['/api/:path*'],
+  matcher: ['/protected', '/dashboard', '/api/v1/:path*'],
 };
