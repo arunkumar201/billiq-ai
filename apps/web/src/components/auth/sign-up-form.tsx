@@ -2,6 +2,7 @@
 
 import { type TSignUpSchema, ZSignUpSchema } from '@/contracts/auth';
 import { useSignUpMutation } from '@/hooks/mutations/auth';
+import { authClient } from '@/lib/auth-client';
 import { Button, Checkbox, Input, Label } from '@billiq/ui/components/index';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
@@ -16,7 +17,7 @@ export function SignUpForm() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const router = useRouter();
-
+  const [isSocialLoading, setIsSocialLoading] = useState(false);
   const { mutateAsync: signUpMutation, isPending } = useSignUpMutation();
 
   const {
@@ -37,19 +38,36 @@ export function SignUpForm() {
     },
   });
 
-  const isLoading = isPending || isSubmitting;
+  const isLoading = isPending || isSubmitting || isSocialLoading;
 
   const onSubmit = async (data: TSignUpSchema) => {
     setServerError(null);
 
     try {
       await signUpMutation(data);
-      reset(); // Reset form fields on success
-      router.push('/dashboard'); // Redirect to dashboard
+      reset();
+      router.push('/dashboard');
     } catch (error) {
       setServerError(
         error instanceof Error ? error.message : 'Failed to create account. Please try again.',
       );
+    }
+  };
+
+  const handleProviderClick = async (providerId: string) => {
+    setServerError(null);
+    setIsSocialLoading(true);
+    try {
+      await authClient.signIn.social({
+        provider: providerId as 'github' | 'google',
+        callbackURL: '/dashboard',
+        requestSignUp: true,
+        scopes: ['email', 'profile'],
+      });
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSocialLoading(false);
     }
   };
 
@@ -63,12 +81,7 @@ export function SignUpForm() {
           {serverError}
         </div>
       )}
-      <AuthProviders
-        onProviderClick={(providerId) => {
-          console.log(`Sign up with ${providerId}`);
-        }}
-        disabled={isLoading}
-      />
+      <AuthProviders onProviderClick={handleProviderClick} disabled={isLoading} />
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">

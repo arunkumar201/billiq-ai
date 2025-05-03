@@ -16,7 +16,7 @@ model User {
   image         String?
   createdAt     DateTime
   updatedAt     DateTime
-  termsAccepted Boolean
+  termsAccepted Boolean?
   sessions      Session[]
   accounts      Account[]
 
@@ -34,7 +34,7 @@ model Session {
   userAgent     String?
   userId        String
   user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  termsAccepted Boolean  @default(false)
+  termsAccepted Boolean? @default(false)
 
   @@unique([token])
   @@map("session")

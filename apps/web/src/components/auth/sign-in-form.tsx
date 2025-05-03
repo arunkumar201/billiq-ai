@@ -2,6 +2,7 @@
 
 import { type TSignInSchema, ZSignInSchema } from '@/contracts/auth';
 import { useSignInMutation } from '@/hooks/mutations/auth';
+import { authClient } from '@/lib/auth-client';
 import { Button, Checkbox, Input, Label } from '@billiq/ui/components/index';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
@@ -15,6 +16,7 @@ export function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [rememberMe, setRememberMe] = useState(false);
+  const [isSocialLoading, setIsSocialLoading] = useState(false);
   const router = useRouter();
 
   const { mutateAsync: signInMutation, isPending } = useSignInMutation();
@@ -32,7 +34,7 @@ export function SignInForm() {
     },
   });
 
-  const isLoading = isPending || isSubmitting;
+  const isLoading = isPending || isSubmitting || isSocialLoading;
 
   const onSubmit = async (data: TSignInSchema) => {
     setServerError(null);
@@ -48,6 +50,21 @@ export function SignInForm() {
     }
   };
 
+  const handleProviderClick = async (providerId: string) => {
+    setServerError(null);
+    setIsSocialLoading(true);
+    try {
+      await authClient.signIn.social({
+        provider: providerId as 'github' | 'google',
+        callbackURL: '/dashboard',
+      });
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSocialLoading(false);
+    }
+  };
+
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
   return (
@@ -59,7 +76,7 @@ export function SignInForm() {
       )}
       <AuthProviders
         onProviderClick={(providerId) => {
-          console.log(`Sign in with ${providerId}`);
+          handleProviderClick(providerId);
         }}
         disabled={isLoading}
       />
