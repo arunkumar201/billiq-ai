@@ -21,10 +21,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await auth.api.forgotPassword({
+    await auth.api.sendVerificationEmail({
       body: {
         email: result.data.email,
-        callbackURL: `${process.env.NEXT_PUBLIC_APP_URL}/reset-password`,
+        callbackURL: `${process.env.NEXT_PUBLIC_APP_URL}/auth/reset-password`,
       },
     });
 
