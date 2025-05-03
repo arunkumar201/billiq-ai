@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     // typedRoutes: true,
+    optimizePackageImports: ['@prisma/client'],
   },
 };
 
