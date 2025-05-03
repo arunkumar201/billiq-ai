@@ -29,6 +29,9 @@
       "outputs": [],
       "cache": false
     },
+    "copy:prisma": {
+      "cache": false
+    },
     "lint": {
       "dependsOn": ["^lint"],
       "outputs": [],
