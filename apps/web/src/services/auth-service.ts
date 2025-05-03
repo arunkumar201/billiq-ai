@@ -24,6 +24,16 @@ export type SignInResponse = {
   errors?: Record<string, string[]>;
 };
 
+export type ForgotPasswordResponse = {
+  success: boolean;
+  message: string;
+};
+
+export type ResetPasswordResponse = {
+  success: boolean;
+  message: string;
+};
+
 export type SignUpData = z.infer<typeof ZSignUpSchema>;
 export type SignInData = z.infer<typeof ZSignInSchema> & {
   rememberMe?: boolean;
@@ -49,6 +59,35 @@ export const authService = {
   signIn: async (data: SignInData) => {
     try {
       const response = await axiosClient.post<SignInResponse>('/auth/login', data);
+      return response.data;
+    } catch (error) {
+      const errorMessage = handleAxiosError(error);
+      throw new Error(errorMessage);
+    }
+  },
+
+  /**
+   * Request a password reset link for a user
+   */
+  forgotPassword: async (data: { email: string }) => {
+    try {
+      const response = await axiosClient.post<ForgotPasswordResponse>(
+        '/auth/forgot-password',
+        data,
+      );
+      return response.data;
+    } catch (error) {
+      const errorMessage = handleAxiosError(error);
+      throw new Error(errorMessage);
+    }
+  },
+
+  /**
+   * Reset password using token from email
+   */
+  resetPassword: async (data: { token: string; password: string }) => {
+    try {
+      const response = await axiosClient.post<ResetPasswordResponse>('/auth/reset-password', data);
       return response.data;
     } catch (error) {
       const errorMessage = handleAxiosError(error);

@@ -132,7 +132,7 @@ export function SignInForm() {
             </Label>
           </div>
           <Link
-            href="/forgot-password"
+            href="/auth/forgot-password"
             className="text-sm font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
           >
             Forgot password?
