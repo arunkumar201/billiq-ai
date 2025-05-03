@@ -1,28 +1,36 @@
 'use client';
 
 import { type TSignUpSchema, ZSignUpSchema } from '@/contracts/auth';
+import { useSignUpMutation } from '@/hooks/mutations/auth';
+import { authClient } from '@/lib/auth-client';
 import { Button, Checkbox, Input, Label } from '@billiq/ui/components/index';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { AuthProviders } from './auth-providers';
 
 export function SignUpForm() {
-  const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const router = useRouter();
+  const [isSocialLoading, setIsSocialLoading] = useState(false);
+  const { mutateAsync: signUpMutation, isPending } = useSignUpMutation();
 
   const {
+    setValue,
     register,
     handleSubmit,
-    formState: { errors },
+    reset,
+    formState: { errors, isSubmitting },
   } = useForm<TSignUpSchema>({
     resolver: zodResolver(ZSignUpSchema),
     defaultValues: {
-      name: '',
+      firstName: '',
+      lastName: '',
       email: '',
       password: '',
       confirmPassword: '',
@@ -30,22 +38,41 @@ export function SignUpForm() {
     },
   });
 
+  const isLoading = isPending || isSubmitting || isSocialLoading;
+
   const onSubmit = async (data: TSignUpSchema) => {
-    setIsLoading(true);
     setServerError(null);
 
     try {
-      // Simulate API call
-      console.log('Sign up data:', data);
-      // Add your sign-up logic here
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      await signUpMutation(data);
+      reset();
+      router.push('/dashboard');
     } catch (error) {
-      console.error('Sign up failed:', error);
-      setServerError('Failed to create account. Please try again.');
-    } finally {
-      setIsLoading(false);
+      setServerError(
+        error instanceof Error ? error.message : 'Failed to create account. Please try again.',
+      );
     }
   };
+
+  const handleProviderClick = async (providerId: string) => {
+    setServerError(null);
+    setIsSocialLoading(true);
+    try {
+      await authClient.signIn.social({
+        provider: providerId as 'github' | 'google',
+        callbackURL: '/dashboard',
+        requestSignUp: true,
+        scopes: ['email', 'profile'],
+      });
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSocialLoading(false);
+    }
+  };
+
+  const togglePasswordVisibility = () => setShowPassword(!showPassword);
+  const toggleConfirmPasswordVisibility = () => setShowConfirmPassword(!showConfirmPassword);
 
   return (
     <div className="space-y-5">
@@ -54,40 +81,54 @@ export function SignUpForm() {
           {serverError}
         </div>
       )}
-
-      <AuthProviders
-        onProviderClick={(providerId) => {
-          console.log(`Sign up with ${providerId}`);
-        }}
-      />
-
-      <div className="relative flex items-center my-6">
-        <div className="flex-grow border-t border-gray-200 dark:border-gray-800" />
-        <span className="mx-4 flex-shrink text-sm text-gray-500 dark:text-gray-400">
-          or continue with email
-        </span>
-        <div className="flex-grow border-t border-gray-200 dark:border-gray-800" />
-      </div>
-
+      <AuthProviders onProviderClick={handleProviderClick} disabled={isLoading} />
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Full Name
-          </Label>
-          <Input
-            id="name"
-            type="text"
-            placeholder="John Doe"
-            autoComplete="name"
-            disabled={isLoading}
-            {...register('name')}
-            className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
-              errors.name ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
-            }`}
-          />
-          {errors.name && (
-            <p className="text-xs text-red-500 dark:text-red-400">{errors.name.message}</p>
-          )}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <Label
+              htmlFor="firstName"
+              className="text-sm font-medium text-gray-700 dark:text-gray-300"
+            >
+              First Name
+            </Label>
+            <Input
+              id="firstName"
+              type="text"
+              placeholder="John"
+              autoComplete="given-name"
+              disabled={isLoading}
+              {...register('firstName')}
+              className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
+                errors.firstName ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+              }`}
+            />
+            {errors.firstName && (
+              <p className="text-xs text-red-500 dark:text-red-400">{errors.firstName.message}</p>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <Label
+              htmlFor="lastName"
+              className="text-sm font-medium text-gray-700 dark:text-gray-300"
+            >
+              Last Name
+            </Label>
+            <Input
+              id="lastName"
+              type="text"
+              placeholder="Doe"
+              autoComplete="family-name"
+              disabled={isLoading}
+              {...register('lastName')}
+              className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
+                errors.lastName ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+              }`}
+            />
+            {errors.lastName && (
+              <p className="text-xs text-red-500 dark:text-red-400">{errors.lastName.message}</p>
+            )}
+          </div>
         </div>
 
         <div className="space-y-2">
@@ -131,9 +172,9 @@ export function SignUpForm() {
             />
             <Button
               type="button"
-              variant={'outline'}
+              variant="outline"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
-              onClick={() => setShowPassword(!showPassword)}
+              onClick={togglePasswordVisibility}
               disabled={isLoading}
             >
               {showPassword ? <EyeOffIcon className="h-5 w-5" /> : <EyeIcon className="h-5 w-5" />}
@@ -165,9 +206,9 @@ export function SignUpForm() {
             />
             <Button
               type="button"
-              variant={'outline'}
+              variant="outline"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
-              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              onClick={toggleConfirmPasswordVisibility}
               disabled={isLoading}
             >
               {showConfirmPassword ? (
@@ -184,15 +225,18 @@ export function SignUpForm() {
           )}
         </div>
 
-        <div className="flex  items-center justify-start space-x-2 pt-2">
+        <div className="flex items-center justify-start space-x-2 pt-2">
           <Checkbox
-            id="terms"
+            id="termsAccepted"
             {...register('termsAccepted')}
             className="mt-1 h-4 w-4 dark:border-gray-500"
             disabled={isLoading}
+            onCheckedChange={(checked) => {
+              setValue('termsAccepted', checked === true);
+            }}
           />
           <Label
-            htmlFor="terms"
+            htmlFor="termsAccepted"
             className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400"
           >
             I agree to the{' '}

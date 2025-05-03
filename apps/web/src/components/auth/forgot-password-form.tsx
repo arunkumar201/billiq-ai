@@ -1,90 +1,83 @@
 'use client';
 
+import { type TForgotPasswordSchema, ZForgotPasswordSchema } from '@/contracts/auth';
+import { useForgotPasswordMutation } from '@/hooks/mutations/auth';
 import { Button, Input, Label } from '@billiq/ui/components/index';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-
-// Form schema
-const ForgotPasswordSchema = z.object({
-  email: z.string().email('Please enter a valid email address.'),
-});
-
-type TForgotPasswordSchema = z.infer<typeof ForgotPasswordSchema>;
 
 export function ForgotPasswordForm() {
-  const router = useRouter();
-  const [isLoading, setIsLoading] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [isSubmitSuccess, setIsSubmitSuccess] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const { mutateAsync: forgotPasswordMutation, isPending } = useForgotPasswordMutation();
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
+    reset,
   } = useForm<TForgotPasswordSchema>({
-    resolver: zodResolver(ForgotPasswordSchema),
+    resolver: zodResolver(ZForgotPasswordSchema),
     defaultValues: {
       email: '',
     },
   });
 
+  const isLoading = isPending || isSubmitting;
+
   const onSubmit = async (data: TForgotPasswordSchema) => {
-    setIsLoading(true);
     setServerError(null);
+    setIsSuccess(false);
 
     try {
-      // Simulate API call
-      console.log('Forgot password data:', data);
-      // Add your password reset logic here
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setIsSubmitSuccess(true);
+      await forgotPasswordMutation(data);
+      reset();
+      setIsSuccess(true);
     } catch (error) {
-      console.error('Password reset request failed:', error);
-      setServerError('Failed to process your request. Please try again.');
-    } finally {
-      setIsLoading(false);
+      setServerError(
+        error instanceof Error ? error.message : 'Failed to send reset link. Please try again.',
+      );
     }
   };
 
-  const handleReturnToSignIn = () => {
-    router.push('/auth/sign-in');
-  };
-
-  if (isSubmitSuccess) {
+  if (isSuccess) {
     return (
-      <div className="space-y-6">
+      <div className="space-y-4">
         <div className="rounded-md bg-green-50 p-4 text-sm text-green-600 dark:bg-green-950/50 dark:text-green-400">
-          <p className="font-medium">Password reset link sent!</p>
+          <p>Password reset link has been sent to your email address.</p>
           <p className="mt-2">
-            If an account exists with that email address, we've sent instructions on how to reset
-            your password. Please check your inbox.
+            Please check your inbox and follow the instructions to reset your password.
           </p>
         </div>
-        <Button
-          type="button"
-          className="mt-6 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
-          onClick={handleReturnToSignIn}
+        <Link
+          href="/auth/sign-in"
+          className="mt-4 inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
         >
-          Return to Sign In
-        </Button>
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to sign in
+        </Link>
       </div>
     );
   }
 
   return (
     <div className="space-y-5">
+      <div>
+        <h1 className="text-xl font-semibold text-gray-900 dark:text-white">Forgot password?</h1>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+          Enter your email address and we'll send you a link to reset your password.
+        </p>
+      </div>
+
       {serverError && (
         <div className="rounded-md bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
           {serverError}
         </div>
       )}
-
-      <div className="rounded-md border border-blue-100 dark:border-blue-900/30 bg-blue-50/50 dark:bg-blue-900/10 p-4 text-sm text-blue-600 dark:text-blue-400">
-        <p>Enter your email address and we'll send you a link to reset your password.</p>
-      </div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
         <div className="space-y-2">
@@ -98,7 +91,7 @@ export function ForgotPasswordForm() {
             autoComplete="email"
             disabled={isLoading}
             {...register('email')}
-            className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
+            className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
               errors.email ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
             }`}
           />
@@ -107,22 +100,25 @@ export function ForgotPasswordForm() {
           )}
         </div>
 
-        <Button
-          type="submit"
-          className="mt-8 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
-          disabled={isLoading}
-        >
-          {isLoading ? 'Sending...' : 'Send Reset Link'}
-        </Button>
+        <div className="pt-2">
+          <Button
+            type="submit"
+            className="mt-2 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
+            disabled={isLoading}
+          >
+            {isLoading ? 'Sending reset link...' : 'Send reset link'}
+          </Button>
+        </div>
       </form>
 
-      <div className="mt-6 text-center">
-        <a
+      <div className="mt-5 text-center text-sm text-gray-600 dark:text-gray-400">
+        <Link
           href="/auth/sign-in"
-          className="text-sm font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+          className="inline-flex items-center font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
         >
-          Back to Sign In
-        </a>
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to sign in
+        </Link>
       </div>
     </div>
   );
