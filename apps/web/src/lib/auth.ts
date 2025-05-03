@@ -82,7 +82,6 @@ export const auth = betterAuth({
   },
   advanced: {
     cookiePrefix: 'billiq_secure',
-    useSecureCookies: process.env.NODE_ENV === 'production',
     cookies: {
       session: {
         attributes: {
@@ -93,25 +92,6 @@ export const auth = betterAuth({
           partitioned: true,
         },
       },
-      refreshToken: {
-        attributes: {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'Strict',
-          maxAge: CookiesExpiresIn,
-          partitioned: true,
-        },
-      },
-      csrfToken: {
-        attributes: {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'Strict',
-        },
-      },
-    },
-    ipAddress: {
-      ipAddressHeaders: ['x-forwarded-for', 'x-real-ip'],
     },
     defaultCookieAttributes: {
       httpOnly: true,
