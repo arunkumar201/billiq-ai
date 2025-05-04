@@ -1,14 +1,14 @@
 'use client';
 
-import { type TSignUpSchema, ZSignUpSchema } from '@/contracts/auth';
+import { type TSignUpSchema, ZSignUpSchema } from "@/contracts/auth";
 import { useSignUpMutation } from '@/hooks/mutations/auth';
 import { authClient } from '@/lib/auth-client';
-import { Button, Checkbox, Input, Label } from '@billiq/ui/components/index';
+import { Button, Checkbox, Input, Label } from "@billiq/ui/components/index";
 import { zodResolver } from '@hookform/resolvers/zod';
-import { EyeIcon, EyeOffIcon } from 'lucide-react';
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { AuthProviders } from './auth-providers';
 
@@ -18,35 +18,38 @@ export function SignUpForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const router = useRouter();
   const [isSocialLoading, setIsSocialLoading] = useState(false);
-  const { mutateAsync: signUpMutation, isPending } = useSignUpMutation();
+  const [isPending, startTransition] = useTransition();
+  const { mutateAsync: signUpMutation, isPending: isMutationPending } = useSignUpMutation();
 
-  const {
-    setValue,
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors, isSubmitting },
-  } = useForm<TSignUpSchema>({
-    resolver: zodResolver(ZSignUpSchema),
-    defaultValues: {
-      firstName: '',
-      lastName: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
-      termsAccepted: false,
-    },
-  });
+	const {
+		setValue,
+		register,
+		handleSubmit,
+		reset,
+		formState: { errors, isSubmitting },
+	} = useForm<TSignUpSchema>({
+		resolver: zodResolver(ZSignUpSchema),
+		defaultValues: {
+			firstName: "",
+			lastName: "",
+			email: "",
+			password: "",
+			confirmPassword: "",
+			termsAccepted: false,
+		},
+	});
 
-  const isLoading = isPending || isSubmitting || isSocialLoading;
+  const isLoading = isMutationPending || isSubmitting || isSocialLoading || isPending;
 
   const onSubmit = async (data: TSignUpSchema) => {
-    setServerError(null);
+		setServerError(null);
 
     try {
       await signUpMutation(data);
       reset();
-      router.push('/dashboard');
+      startTransition(() => {
+        router.push('/dashboard');
+      });
     } catch (error) {
       setServerError(
         error instanceof Error ? error.message : 'Failed to create account. Please try again.',
@@ -61,12 +64,19 @@ export function SignUpForm() {
       await authClient.signIn.social({
         provider: providerId as 'github' | 'google',
         callbackURL: '/dashboard',
-        requestSignUp: true,
-        scopes: ['email', 'profile'],
+        fetchOptions: {
+          onSuccess: () => {
+            reset();
+            startTransition(() => {
+              router.push('/dashboard');
+            });
+            setIsSocialLoading(false);
+          },
+        },
       });
     } catch (error) {
       console.error(error);
-    } finally {
+      setServerError('Failed to sign in with provider. Please try again.');
       setIsSocialLoading(false);
     }
   };

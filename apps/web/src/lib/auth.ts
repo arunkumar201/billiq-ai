@@ -1,48 +1,48 @@
 import { env } from '@/env';
-import { db } from '@billiq/database';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
 import { nextCookies } from 'better-auth/next-js';
 import type { BetterAuthOptions } from 'better-auth/types';
 
+import { db } from '@billiq/database/db';
 import { betterAuth } from 'better-auth';
 
 export const CookiesExpiresIn = 60 * 60 * 24 * 30; // 30 days
 const options = {
-  database: prismaAdapter(db, {
-    provider: 'postgresql',
-  }),
-  user: {
-    additionalFields: {
-      termsAccepted: {
-        type: 'boolean',
-        required: false,
-        input: true,
-        defaultValue: false,
-      },
-    },
-  },
-  emailAndPassword: {
-    enabled: true,
-    autoSignIn: true,
-    maxPasswordLength: 50,
-    minPasswordLength: 4,
-    sendResetPassword: async ({ user, url }) => {
-      console.log('sendResetPassword', user, url);
-    },
-    resetPasswordTokenExpiresIn: 3600, // 1 hour
-  },
+	database: prismaAdapter(db, {
+		provider: "postgresql",
+	}),
+	user: {
+		additionalFields: {
+			termsAccepted: {
+				type: "boolean",
+				required: false,
+				input: true,
+				defaultValue: false,
+			},
+		},
+	},
+	emailAndPassword: {
+		enabled: true,
+		autoSignIn: true,
+		maxPasswordLength: 50,
+		minPasswordLength: 4,
+		sendResetPassword: async ({ user, url }) => {
+			console.log("sendResetPassword", user, url);
+		},
+		resetPasswordTokenExpiresIn: 3600, // 1 hour
+	},
 
-  socialProviders: {
-    github: {
-      clientId: env.GITHUB_CLIENT_ID,
-      clientSecret: env.GITHUB_CLIENT_SECRET,
-    },
-    google: {
-      clientId: env.GOOGLE_CLIENT_ID,
-      clientSecret: env.GOOGLE_CLIENT_SECRET,
-    },
-  },
-  plugins: [nextCookies()],
+	socialProviders: {
+		github: {
+			clientId: env.GITHUB_CLIENT_ID,
+			clientSecret: env.GITHUB_CLIENT_SECRET,
+		},
+		google: {
+			clientId: env.GOOGLE_CLIENT_ID,
+			clientSecret: env.GOOGLE_CLIENT_SECRET,
+		},
+	},
+	plugins: [nextCookies()],
 } satisfies BetterAuthOptions;
 
 export const auth = betterAuth({
@@ -80,6 +80,7 @@ export const auth = betterAuth({
       },
     },
   },
+
   advanced: {
     cookiePrefix: 'billiq_secure',
     cookies: {
@@ -87,18 +88,16 @@ export const auth = betterAuth({
         attributes: {
           httpOnly: true,
           secure: process.env.NODE_ENV === 'production',
-          sameSite: 'Strict',
+          sameSite: 'Lax',
           maxAge: CookiesExpiresIn,
-          partitioned: true,
         },
       },
     },
     defaultCookieAttributes: {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
-      sameSite: 'Strict',
+      sameSite: 'Lax',
       maxAge: CookiesExpiresIn,
-      partitioned: true,
     },
   },
   plugins: [...(options.plugins ?? [])],

@@ -1,14 +1,14 @@
 'use client';
 
-import { type TSignInSchema, ZSignInSchema } from '@/contracts/auth';
+import { type TSignInSchema, ZSignInSchema } from "@/contracts/auth";
 import { useSignInMutation } from '@/hooks/mutations/auth';
 import { authClient } from '@/lib/auth-client';
-import { Button, Checkbox, Input, Label } from '@billiq/ui/components/index';
+import { Button, Checkbox, Input, Label } from "@billiq/ui/components/index";
 import { zodResolver } from '@hookform/resolvers/zod';
-import { EyeIcon, EyeOffIcon } from 'lucide-react';
+import { EyeIcon, EyeOffIcon } from "lucide-react";
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
 import { useForm } from 'react-hook-form';
 import { AuthProviders } from './auth-providers';
 
@@ -18,31 +18,34 @@ export function SignInForm() {
   const [rememberMe, setRememberMe] = useState(false);
   const [isSocialLoading, setIsSocialLoading] = useState(false);
   const router = useRouter();
+  const [isPending, startTransition] = useTransition();
 
-  const { mutateAsync: signInMutation, isPending } = useSignInMutation();
+  const { mutateAsync: signInMutation, isPending: isMutationPending } = useSignInMutation();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<TSignInSchema>({
-    resolver: zodResolver(ZSignInSchema),
-    defaultValues: {
-      email: '',
-      password: '',
-    },
-  });
+	const {
+		register,
+		handleSubmit,
+		formState: { errors, isSubmitting },
+		reset,
+	} = useForm<TSignInSchema>({
+		resolver: zodResolver(ZSignInSchema),
+		defaultValues: {
+			email: "",
+			password: "",
+		},
+	});
 
-  const isLoading = isPending || isSubmitting || isSocialLoading;
+  const isLoading = isMutationPending || isSubmitting || isSocialLoading || isPending;
 
-  const onSubmit = async (data: TSignInSchema) => {
-    setServerError(null);
+	const onSubmit = async (data: TSignInSchema) => {
+		setServerError(null);
 
     try {
       await signInMutation({ ...data, rememberMe });
       reset();
-      router.push('/dashboard');
+      startTransition(() => {
+        router.push('/dashboard');
+      });
     } catch (error) {
       setServerError(
         error instanceof Error ? error.message : 'Failed to sign in. Please try again.',
@@ -57,10 +60,19 @@ export function SignInForm() {
       await authClient.signIn.social({
         provider: providerId as 'github' | 'google',
         callbackURL: '/dashboard',
+        fetchOptions: {
+          onSuccess: () => {
+            reset();
+            startTransition(() => {
+              router.push('/dashboard');
+            });
+            setIsSocialLoading(false);
+          },
+        },
       });
     } catch (error) {
       console.error(error);
-    } finally {
+      setServerError('Failed to sign in with provider. Please try again.');
       setIsSocialLoading(false);
     }
   };

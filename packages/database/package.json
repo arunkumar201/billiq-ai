@@ -31,6 +31,7 @@
     "schema": "prisma/schema.prisma"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./db": "./src/index.ts"
   }
 }
