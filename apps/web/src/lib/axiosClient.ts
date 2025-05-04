@@ -1,12 +1,12 @@
-import { env } from '@/env';
-import axios, { type AxiosError, type AxiosResponse } from 'axios';
+import { env } from "@/env";
+import axios, { type AxiosError, type AxiosResponse } from "axios";
 
-const baseURL = env.NEXT_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
+const baseURL = env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api/v1";
 
 export const axiosClient = axios.create({
   baseURL,
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
 });
 
@@ -24,7 +24,7 @@ axiosClient.interceptors.response.use(
   (error: AxiosError) => {
     const customError = {
       // @ts-ignore
-      message: error.response?.data?.message || 'Something went wrong',
+      message: error.response?.data?.message || "Something went wrong",
       status: error.response?.status || 500,
       data: error.response?.data || null,
     };

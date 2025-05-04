@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { AnimatePresence, motion } from 'framer-motion';
-import Image from 'next/image';
-import { useState } from 'react';
+import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+import { useState } from "react";
 
 type Person = {
   id: number;
@@ -14,11 +14,11 @@ type Person = {
 export const AnimatedTooltip = ({
   items,
   classNames = {
-    container: 'flex gap-1',
-    avatarContainer: 'cursor-pointer transition-transform transform hover:scale-105',
-    avatar: 'rounded-full object-cover w-10 h-10 border-2 border-white',
+    container: "flex gap-1",
+    avatarContainer: "cursor-pointer transition-transform transform hover:scale-105",
+    avatar: "rounded-full object-cover w-10 h-10 border-2 border-white",
     tooltip:
-      'absolute z-20 bottom-full left-1/2 -translate-x-1/2 mb-3 p-2 rounded-md bg-black text-white text-sm shadow-lg',
+      "absolute z-20 bottom-full left-1/2 -translate-x-1/2 mb-3 p-2 rounded-md bg-black text-white text-sm shadow-lg",
   },
 }: {
   items: Person[];

@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { type TResetPasswordSchema, ZResetPasswordSchema } from '@/contracts/auth';
-import { useResetPasswordMutation } from '@/hooks/mutations/auth';
-import { Button, Input, Label } from '@billiq/ui/components/index';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { EyeIcon, EyeOffIcon } from 'lucide-react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { type TResetPasswordSchema, ZResetPasswordSchema } from "@/contracts/auth";
+import { useResetPasswordMutation } from "@/hooks/mutations/auth";
+import { Button, Input, Label } from "@billiq/ui/components/index";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 interface ResetPasswordFormProps {
   token: string; // Token from the URL
@@ -31,8 +31,8 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   } = useForm<TResetPasswordSchema>({
     resolver: zodResolver(ZResetPasswordSchema),
     defaultValues: {
-      password: '',
-      confirmPassword: '',
+      password: "",
+      confirmPassword: "",
     },
   });
 
@@ -50,13 +50,13 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
       setIsSuccess(true);
       // Redirect to sign-in page after 3 seconds
       setTimeout(() => {
-        router.push('/auth/sign-in');
+        router.push("/auth/sign-in");
       }, 3000);
     } catch (error) {
       setServerError(
         error instanceof Error
           ? error.message
-          : 'Failed to reset password. Please try again or request a new reset link.',
+          : "Failed to reset password. Please try again or request a new reset link.",
       );
     }
   };
@@ -100,13 +100,13 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           <div className="relative">
             <Input
               id="password"
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               autoComplete="new-password"
               disabled={isLoading}
-              {...register('password')}
+              {...register("password")}
               className={`h-11 w-full rounded-lg pr-10 border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
-                errors.password ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+                errors.password ? "border-red-500 ring-red-500 dark:border-red-800" : ""
               }`}
             />
             <Button
@@ -134,13 +134,13 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           <div className="relative">
             <Input
               id="confirmPassword"
-              type={showConfirmPassword ? 'text' : 'password'}
+              type={showConfirmPassword ? "text" : "password"}
               placeholder="••••••••"
               autoComplete="new-password"
               disabled={isLoading}
-              {...register('confirmPassword')}
+              {...register("confirmPassword")}
               className={`h-11 w-full rounded-lg pr-10 border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
-                errors.confirmPassword ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+                errors.confirmPassword ? "border-red-500 ring-red-500 dark:border-red-800" : ""
               }`}
             />
             <Button
@@ -169,7 +169,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           className="mt-8 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
           disabled={isLoading}
         >
-          {isLoading ? 'Resetting password...' : 'Reset password'}
+          {isLoading ? "Resetting password..." : "Reset password"}
         </Button>
       </form>
     </div>

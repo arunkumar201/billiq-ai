@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { cn } from '@billiq/ui/lib/utils';
-import { usePathname } from 'next/navigation';
+import { cn } from "@billiq/ui/lib/utils";
+import { usePathname } from "next/navigation";
 
 interface Step {
   id: string;
@@ -10,10 +10,10 @@ interface Step {
 }
 
 const steps: Step[] = [
-  { id: 'sign-in', label: 'Sign In', path: '/auth/sign-in' },
-  { id: 'sign-up', label: 'Create Account', path: '/auth/sign-up' },
-  { id: 'verification', label: 'Verify Email', path: '/auth/verification' },
-  { id: 'workspace', label: 'Setup Workspace', path: '/auth/workspace' },
+  { id: "sign-in", label: "Sign In", path: "/auth/sign-in" },
+  { id: "sign-up", label: "Create Account", path: "/auth/sign-up" },
+  { id: "verification", label: "Verify Email", path: "/auth/verification" },
+  { id: "workspace", label: "Setup Workspace", path: "/auth/workspace" },
 ];
 
 export function AuthProgress() {
@@ -36,10 +36,10 @@ export function AuthProgress() {
               {/* Step indicator */}
               <div
                 className={cn(
-                  'flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium',
-                  isActive && 'bg-blue-600 text-white ring-4 ring-blue-100 dark:ring-blue-900/30',
-                  isCompleted && 'bg-green-600 text-white',
-                  isUpcoming && 'bg-gray-200 text-gray-400 dark:bg-gray-800',
+                  "flex h-8 w-8 items-center justify-center rounded-full text-xs font-medium",
+                  isActive && "bg-blue-600 text-white ring-4 ring-blue-100 dark:ring-blue-900/30",
+                  isCompleted && "bg-green-600 text-white",
+                  isUpcoming && "bg-gray-200 text-gray-400 dark:bg-gray-800",
                 )}
               >
                 {isCompleted ? (
@@ -66,10 +66,10 @@ export function AuthProgress() {
               {/* Step label */}
               <span
                 className={cn(
-                  'mt-2 text-xs font-medium',
-                  isActive && 'text-blue-600 dark:text-blue-400',
-                  isCompleted && 'text-green-600 dark:text-green-400',
-                  isUpcoming && 'text-gray-400 dark:text-gray-500',
+                  "mt-2 text-xs font-medium",
+                  isActive && "text-blue-600 dark:text-blue-400",
+                  isCompleted && "text-green-600 dark:text-green-400",
+                  isUpcoming && "text-gray-400 dark:text-gray-500",
                 )}
               >
                 {step.label}

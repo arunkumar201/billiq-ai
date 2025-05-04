@@ -1,14 +1,14 @@
-'use client';
+"use client";
 import {
   ChartBarStackedIcon,
   MessageSquareDiff,
   MoveDiagonal2Icon,
   SparklesIcon,
-} from 'lucide-react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
-import { ThemeToggle } from '../ui/theme-toggle';
+} from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { ThemeToggle } from "../ui/theme-toggle";
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -18,24 +18,24 @@ interface AuthLayoutProps {
 
 export function AuthLayout({ children, title, description }: AuthLayoutProps) {
   const pathname = usePathname();
-  const isAuthFormPage = pathname === '/auth/sign-in' || pathname === '/auth/sign-up';
+  const isAuthFormPage = pathname === "/auth/sign-in" || pathname === "/auth/sign-up";
 
   const features = [
     {
       icon: <ChartBarStackedIcon />,
-      title: 'chatDocs',
-      description: 'Create chat interfaces for your PDFs, web pages, and other document content.',
+      title: "chatDocs",
+      description: "Create chat interfaces for your PDFs, web pages, and other document content.",
     },
     {
       icon: <MessageSquareDiff />,
-      title: 'Custom Chatbots',
-      description: 'Build specialized chatbots with custom logic using our MCP server framework.',
+      title: "Custom Chatbots",
+      description: "Build specialized chatbots with custom logic using our MCP server framework.",
     },
     {
       icon: <MoveDiagonal2Icon />,
-      title: 'Multi-Model Support',
+      title: "Multi-Model Support",
       description:
-        'Leverage different LLM providers based on your specific needs and requirements.',
+        "Leverage different LLM providers based on your specific needs and requirements.",
     },
   ];
 
@@ -73,7 +73,7 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
             {/* Hero section with enhanced typography */}
             <div className="space-y-4">
               <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-gray-900 dark:text-white">
-                AI chatbots{' '}
+                AI chatbots{" "}
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 dark:from-blue-400 dark:via-purple-400 dark:to-indigo-400">
                   reimagined
                 </span>
@@ -170,7 +170,7 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
             </div>
 
             {/* Account links */}
-            {pathname === '/auth/sign-in' && (
+            {pathname === "/auth/sign-in" && (
               <div className="mt-2 text-center">
                 <span className="text-gray-600 dark:text-gray-400">Don't have an account? </span>
                 <Link
@@ -182,7 +182,7 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
               </div>
             )}
 
-            {pathname === '/auth/sign-up' && (
+            {pathname === "/auth/sign-up" && (
               <div className="mt-2 text-center">
                 <span className="text-gray-600 dark:text-gray-400">Already have an account? </span>
                 <Link

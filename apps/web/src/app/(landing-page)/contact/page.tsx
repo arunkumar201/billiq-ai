@@ -1,13 +1,13 @@
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import type { Metadata } from 'next';
-import { ContactForm } from './components/contact-form';
-import { ContactInfo } from './components/contact-info';
-import { MapSection } from './components/map-section';
-import { PageHeader } from './components/page-header';
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import type { Metadata } from "next";
+import { ContactForm } from "./components/contact-form";
+import { ContactInfo } from "./components/contact-info";
+import { MapSection } from "./components/map-section";
+import { PageHeader } from "./components/page-header";
 
 export const metadata: Metadata = {
-  title: 'Contact Us',
-  description: 'Get in touch with the Billiq team for questions, support, or partnership inquiries',
+  title: "Contact Us",
+  description: "Get in touch with the Billiq team for questions, support, or partnership inquiries",
 };
 
 export default async function ContactPage() {

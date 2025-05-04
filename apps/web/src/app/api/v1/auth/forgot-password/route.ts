@@ -1,8 +1,8 @@
-import { ZForgotPasswordSchema } from '@/contracts/auth';
-import { auth } from '@/lib/auth';
-import { handleErrorResponse } from '@/utils/error-utils';
-import { APIError } from 'better-auth/api';
-import { type NextRequest, NextResponse } from 'next/server';
+import { ZForgotPasswordSchema } from "@/contracts/auth";
+import { auth } from "@/lib/auth";
+import { handleErrorResponse } from "@/utils/error-utils";
+import { APIError } from "better-auth/api";
+import { type NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   try {
@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          message: 'Validation failed',
+          message: "Validation failed",
           errors: result.error.flatten().fieldErrors,
         },
         { status: 400 },
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: 'Password reset instructions sent to your email',
+        message: "Password reset instructions sent to your email",
       },
       { status: 200 },
     );
@@ -46,11 +46,11 @@ export async function POST(req: NextRequest) {
         { status: 400 },
       );
     }
-    console.error('Password reset request failed:', error);
+    console.error("Password reset request failed:", error);
     return NextResponse.json(
       {
         success: false,
-        message: 'Something went wrong.',
+        message: "Something went wrong.",
       },
       { status: 500 },
     );
@@ -61,9 +61,9 @@ export async function OPTIONS() {
   return new NextResponse(null, {
     status: 204,
     headers: {
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-      'Access-Control-Max-Age': '86400',
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+      "Access-Control-Max-Age": "86400",
     },
   });
 }

@@ -1,5 +1,5 @@
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@billiq/ui/tabs';
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@billiq/ui/tabs";
 import {
   ArrowRight,
   Briefcase,
@@ -16,25 +16,25 @@ import {
   School,
   Sparkles,
   Users,
-} from 'lucide-react';
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+} from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Careers | Billiq',
+  title: "Careers | Billiq",
   description:
-    'Join the Billiq team and help transform how businesses manage their invoicing and payments. Explore our open positions and company culture.',
+    "Join the Billiq team and help transform how businesses manage their invoicing and payments. Explore our open positions and company culture.",
   openGraph: {
-    title: 'Careers at Billiq | Join Our Team',
+    title: "Careers at Billiq | Join Our Team",
     description:
-      'Build your career at Billiq and help transform the future of business finance. Discover our open positions, benefits, and company culture.',
+      "Build your career at Billiq and help transform the future of business finance. Discover our open positions, benefits, and company culture.",
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80',
+        url: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: 'Careers at Billiq',
+        alt: "Careers at Billiq",
       },
     ],
   },
@@ -43,53 +43,53 @@ export const metadata: Metadata = {
 export default function CareersPage() {
   // Job departments
   const departments = [
-    { name: 'All', slug: 'all' },
-    { name: 'Engineering', slug: 'engineering' },
-    { name: 'Product', slug: 'product' },
-    { name: 'Design', slug: 'design' },
-    { name: 'Marketing', slug: 'marketing' },
-    { name: 'Sales', slug: 'sales' },
-    { name: 'Customer Success', slug: 'customer-success' },
-    { name: 'Operations', slug: 'operations' },
+    { name: "All", slug: "all" },
+    { name: "Engineering", slug: "engineering" },
+    { name: "Product", slug: "product" },
+    { name: "Design", slug: "design" },
+    { name: "Marketing", slug: "marketing" },
+    { name: "Sales", slug: "sales" },
+    { name: "Customer Success", slug: "customer-success" },
+    { name: "Operations", slug: "operations" },
   ];
 
   // Company values
   const values = [
     {
       icon: <Gem className="h-6 w-6" />,
-      title: 'Customer First',
+      title: "Customer First",
       description:
-        'We put our customers at the center of everything we do, solving their problems with empathy and care.',
+        "We put our customers at the center of everything we do, solving their problems with empathy and care.",
     },
     {
       icon: <Sparkles className="h-6 w-6" />,
-      title: 'Innovation',
+      title: "Innovation",
       description:
-        'We embrace new ideas and technologies to continuously improve our products and solve complex problems.',
+        "We embrace new ideas and technologies to continuously improve our products and solve complex problems.",
     },
     {
       icon: <LightbulbIcon className="h-6 w-6" />,
-      title: 'Transparency',
+      title: "Transparency",
       description:
-        'We communicate openly and honestly, sharing both successes and challenges with each other and our customers.',
+        "We communicate openly and honestly, sharing both successes and challenges with each other and our customers.",
     },
     {
       icon: <Heart className="h-6 w-6" />,
-      title: 'Diversity & Inclusion',
+      title: "Diversity & Inclusion",
       description:
-        'We celebrate diverse perspectives and create an environment where everyone feels welcome and valued.',
+        "We celebrate diverse perspectives and create an environment where everyone feels welcome and valued.",
     },
     {
       icon: <CheckCircle2 className="h-6 w-6" />,
-      title: 'Excellence',
+      title: "Excellence",
       description:
-        'We set high standards and take pride in delivering quality work that exceeds expectations.',
+        "We set high standards and take pride in delivering quality work that exceeds expectations.",
     },
     {
       icon: <Users className="h-6 w-6" />,
-      title: 'Collaboration',
+      title: "Collaboration",
       description:
-        'We work together across teams and functions, leveraging our collective strengths to achieve common goals.',
+        "We work together across teams and functions, leveraging our collective strengths to achieve common goals.",
     },
   ];
 
@@ -97,129 +97,129 @@ export default function CareersPage() {
   const benefits = [
     {
       icon: <Laptop className="h-5 w-5" />,
-      title: 'Flexible Work',
+      title: "Flexible Work",
       description:
-        'Enjoy flexible working hours and remote options that suit your lifestyle and productivity.',
+        "Enjoy flexible working hours and remote options that suit your lifestyle and productivity.",
     },
     {
       icon: <Building className="h-5 w-5" />,
-      title: 'Top-tier Benefits',
+      title: "Top-tier Benefits",
       description:
-        'Comprehensive health, dental, and vision insurance for you and your dependents.',
+        "Comprehensive health, dental, and vision insurance for you and your dependents.",
     },
     {
       icon: <Coffee className="h-5 w-5" />,
-      title: 'Work-Life Balance',
-      description: 'Unlimited PTO, parental leave, and wellness programs to keep you at your best.',
+      title: "Work-Life Balance",
+      description: "Unlimited PTO, parental leave, and wellness programs to keep you at your best.",
     },
     {
       icon: <School className="h-5 w-5" />,
-      title: 'Learning & Development',
+      title: "Learning & Development",
       description:
-        'Professional growth budget, mentorship programs, and ongoing learning opportunities.',
+        "Professional growth budget, mentorship programs, and ongoing learning opportunities.",
     },
     {
       icon: <Users className="h-5 w-5" />,
-      title: 'Inclusive Culture',
-      description: 'A diverse and supportive environment where every voice is heard and valued.',
+      title: "Inclusive Culture",
+      description: "A diverse and supportive environment where every voice is heard and valued.",
     },
     {
       icon: <Globe className="h-5 w-5" />,
-      title: 'Global Impact',
+      title: "Global Impact",
       description:
-        'Make a meaningful difference in how businesses around the world manage their finances.',
+        "Make a meaningful difference in how businesses around the world manage their finances.",
     },
   ];
 
   // Job openings
   const jobOpenings = [
     {
-      id: 'senior-frontend-engineer',
-      title: 'Senior Frontend Engineer',
-      department: 'Engineering',
-      location: 'Ahmedabad, India (Remote Option)',
-      type: 'Full-time',
-      posted: 'May 1, 2025',
+      id: "senior-frontend-engineer",
+      title: "Senior Frontend Engineer",
+      department: "Engineering",
+      location: "Ahmedabad, India (Remote Option)",
+      type: "Full-time",
+      posted: "May 1, 2025",
       description:
         "We're looking for a Senior Frontend Engineer to help build and improve our user interfaces and experiences. You'll work closely with our design and product teams to create beautiful, responsive, and accessible interfaces.",
-      slug: '/careers/senior-frontend-engineer',
+      slug: "/careers/senior-frontend-engineer",
     },
     {
-      id: 'product-manager',
-      title: 'Product Manager',
-      department: 'Product',
-      location: 'Remote (India)',
-      type: 'Full-time',
-      posted: 'April 28, 2025',
+      id: "product-manager",
+      title: "Product Manager",
+      department: "Product",
+      location: "Remote (India)",
+      type: "Full-time",
+      posted: "April 28, 2025",
       description:
         "Join our product team to drive the vision, strategy, and execution of new features and improvements. You'll collaborate with engineering, design, and customer-facing teams to deliver exceptional user experiences.",
-      slug: '/careers/product-manager',
+      slug: "/careers/product-manager",
     },
     {
-      id: 'ux-designer',
-      title: 'UX Designer',
-      department: 'Design',
-      location: 'Ahmedabad, India (Remote Option)',
-      type: 'Full-time',
-      posted: 'April 25, 2025',
+      id: "ux-designer",
+      title: "UX Designer",
+      department: "Design",
+      location: "Ahmedabad, India (Remote Option)",
+      type: "Full-time",
+      posted: "April 25, 2025",
       description:
         "We're seeking a talented UX Designer to create intuitive and delightful user experiences for our product. You'll conduct user research, create wireframes, prototypes, and work closely with the engineering team.",
-      slug: '/careers/ux-designer',
+      slug: "/careers/ux-designer",
     },
     {
-      id: 'backend-engineer',
-      title: 'Backend Engineer',
-      department: 'Engineering',
-      location: 'Remote (India)',
-      type: 'Full-time',
-      posted: 'April 22, 2025',
+      id: "backend-engineer",
+      title: "Backend Engineer",
+      department: "Engineering",
+      location: "Remote (India)",
+      type: "Full-time",
+      posted: "April 22, 2025",
       description:
         "Help us build robust, scalable, and efficient backend systems. You'll work with modern technologies to solve complex problems and ensure our platform is reliable, secure, and performant.",
-      slug: '/careers/backend-engineer',
+      slug: "/careers/backend-engineer",
     },
     {
-      id: 'customer-success-manager',
-      title: 'Customer Success Manager',
-      department: 'Customer Success',
-      location: 'Ahmedabad, India',
-      type: 'Full-time',
-      posted: 'April 20, 2025',
+      id: "customer-success-manager",
+      title: "Customer Success Manager",
+      department: "Customer Success",
+      location: "Ahmedabad, India",
+      type: "Full-time",
+      posted: "April 20, 2025",
       description:
         "Join our customer success team to help our clients maximize value from our platform. You'll onboard new customers, provide training, and build strong relationships to ensure customer satisfaction and retention.",
-      slug: '/careers/customer-success-manager',
+      slug: "/careers/customer-success-manager",
     },
     {
-      id: 'sales-representative',
-      title: 'Sales Representative',
-      department: 'Sales',
-      location: 'Remote (India)',
-      type: 'Full-time',
-      posted: 'April 18, 2025',
+      id: "sales-representative",
+      title: "Sales Representative",
+      department: "Sales",
+      location: "Remote (India)",
+      type: "Full-time",
+      posted: "April 18, 2025",
       description:
         "We're looking for sales professionals to help grow our customer base. You'll identify and engage with potential clients, understand their needs, and demonstrate how our platform can solve their invoicing and payment challenges.",
-      slug: '/careers/sales-representative',
+      slug: "/careers/sales-representative",
     },
     {
-      id: 'content-marketing-specialist',
-      title: 'Content Marketing Specialist',
-      department: 'Marketing',
-      location: 'Remote (India)',
-      type: 'Full-time',
-      posted: 'April 15, 2025',
+      id: "content-marketing-specialist",
+      title: "Content Marketing Specialist",
+      department: "Marketing",
+      location: "Remote (India)",
+      type: "Full-time",
+      posted: "April 15, 2025",
       description:
         "Create compelling content that educates and engages our audience. You'll develop blog posts, case studies, social media content, and other materials to support our marketing efforts and drive growth.",
-      slug: '/careers/content-marketing-specialist',
+      slug: "/careers/content-marketing-specialist",
     },
     {
-      id: 'data-analyst',
-      title: 'Data Analyst',
-      department: 'Operations',
-      location: 'Ahmedabad, India (Remote Option)',
-      type: 'Full-time',
-      posted: 'April 10, 2025',
+      id: "data-analyst",
+      title: "Data Analyst",
+      department: "Operations",
+      location: "Ahmedabad, India (Remote Option)",
+      type: "Full-time",
+      posted: "April 10, 2025",
       description:
         "Join our team to analyze and interpret complex data sets. You'll create reports, dashboards, and insights that help drive business decisions and improve our product and operations.",
-      slug: '/careers/data-analyst',
+      slug: "/careers/data-analyst",
     },
   ];
 
@@ -287,10 +287,10 @@ export default function CareersPage() {
               <div className="flex items-center gap-4">
                 <div className="flex -space-x-2">
                   {[
-                    'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=60&h=60',
-                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=60&h=60',
-                    'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=60&h=60',
-                    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=60&h=60',
+                    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=60&h=60",
+                    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=60&h=60",
+                    "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=60&h=60",
+                    "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=60&h=60",
                   ].map((img, i) => (
                     <div
                       key={i}
@@ -307,7 +307,7 @@ export default function CareersPage() {
                   ))}
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Join our team of{' '}
+                  Join our team of{" "}
                   <span className="font-medium text-foreground">45+ professionals</span> from around
                   the world
                 </p>

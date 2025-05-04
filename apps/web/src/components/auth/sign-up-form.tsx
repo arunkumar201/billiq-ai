@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
 import { type TSignUpSchema, ZSignUpSchema } from "@/contracts/auth";
-import { useSignUpMutation } from '@/hooks/mutations/auth';
-import { authClient } from '@/lib/auth-client';
+import { useSignUpMutation } from "@/hooks/mutations/auth";
+import { authClient } from "@/lib/auth-client";
 import { Button, Checkbox, Input, Label } from "@billiq/ui/components/index";
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
-import { AuthProviders } from './auth-providers';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { useForm } from "react-hook-form";
+import { AuthProviders } from "./auth-providers";
 
 export function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -21,38 +21,38 @@ export function SignUpForm() {
   const [isPending, startTransition] = useTransition();
   const { mutateAsync: signUpMutation, isPending: isMutationPending } = useSignUpMutation();
 
-	const {
-		setValue,
-		register,
-		handleSubmit,
-		reset,
-		formState: { errors, isSubmitting },
-	} = useForm<TSignUpSchema>({
-		resolver: zodResolver(ZSignUpSchema),
-		defaultValues: {
-			firstName: "",
-			lastName: "",
-			email: "",
-			password: "",
-			confirmPassword: "",
-			termsAccepted: false,
-		},
-	});
+  const {
+    setValue,
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm<TSignUpSchema>({
+    resolver: zodResolver(ZSignUpSchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+      termsAccepted: false,
+    },
+  });
 
   const isLoading = isMutationPending || isSubmitting || isSocialLoading || isPending;
 
   const onSubmit = async (data: TSignUpSchema) => {
-		setServerError(null);
+    setServerError(null);
 
     try {
       await signUpMutation(data);
       reset();
       startTransition(() => {
-        router.push('/dashboard');
+        router.push("/dashboard");
       });
     } catch (error) {
       setServerError(
-        error instanceof Error ? error.message : 'Failed to create account. Please try again.',
+        error instanceof Error ? error.message : "Failed to create account. Please try again.",
       );
     }
   };
@@ -62,13 +62,13 @@ export function SignUpForm() {
     setIsSocialLoading(true);
     try {
       await authClient.signIn.social({
-        provider: providerId as 'github' | 'google',
-        callbackURL: '/dashboard',
+        provider: providerId as "github" | "google",
+        callbackURL: "/dashboard",
         fetchOptions: {
           onSuccess: () => {
             reset();
             startTransition(() => {
-              router.push('/dashboard');
+              router.push("/dashboard");
             });
             setIsSocialLoading(false);
           },
@@ -76,7 +76,7 @@ export function SignUpForm() {
       });
     } catch (error) {
       console.error(error);
-      setServerError('Failed to sign in with provider. Please try again.');
+      setServerError("Failed to sign in with provider. Please try again.");
       setIsSocialLoading(false);
     }
   };
@@ -107,9 +107,9 @@ export function SignUpForm() {
               placeholder="John"
               autoComplete="given-name"
               disabled={isLoading}
-              {...register('firstName')}
+              {...register("firstName")}
               className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
-                errors.firstName ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+                errors.firstName ? "border-red-500 ring-red-500 dark:border-red-800" : ""
               }`}
             />
             {errors.firstName && (
@@ -130,9 +130,9 @@ export function SignUpForm() {
               placeholder="Doe"
               autoComplete="family-name"
               disabled={isLoading}
-              {...register('lastName')}
+              {...register("lastName")}
               className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
-                errors.lastName ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+                errors.lastName ? "border-red-500 ring-red-500 dark:border-red-800" : ""
               }`}
             />
             {errors.lastName && (
@@ -151,9 +151,9 @@ export function SignUpForm() {
             placeholder="name@example.com"
             autoComplete="email"
             disabled={isLoading}
-            {...register('email')}
+            {...register("email")}
             className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
-              errors.email ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+              errors.email ? "border-red-500 ring-red-500 dark:border-red-800" : ""
             }`}
           />
           {errors.email && (
@@ -171,13 +171,13 @@ export function SignUpForm() {
           <div className="relative">
             <Input
               id="password"
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               autoComplete="new-password"
               disabled={isLoading}
-              {...register('password')}
+              {...register("password")}
               className={`h-11 w-full rounded-lg pr-10 border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
-                errors.password ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+                errors.password ? "border-red-500 ring-red-500 dark:border-red-800" : ""
               }`}
             />
             <Button
@@ -205,13 +205,13 @@ export function SignUpForm() {
           <div className="relative">
             <Input
               id="confirmPassword"
-              type={showConfirmPassword ? 'text' : 'password'}
+              type={showConfirmPassword ? "text" : "password"}
               placeholder="••••••••"
               autoComplete="new-password"
               disabled={isLoading}
-              {...register('confirmPassword')}
+              {...register("confirmPassword")}
               className={`h-11 w-full rounded-lg pr-10 border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
-                errors.confirmPassword ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+                errors.confirmPassword ? "border-red-500 ring-red-500 dark:border-red-800" : ""
               }`}
             />
             <Button
@@ -238,25 +238,25 @@ export function SignUpForm() {
         <div className="flex items-center justify-start space-x-2 pt-2">
           <Checkbox
             id="termsAccepted"
-            {...register('termsAccepted')}
+            {...register("termsAccepted")}
             className="mt-1 h-4 w-4 dark:border-gray-500"
             disabled={isLoading}
             onCheckedChange={(checked) => {
-              setValue('termsAccepted', checked === true);
+              setValue("termsAccepted", checked === true);
             }}
           />
           <Label
             htmlFor="termsAccepted"
             className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400"
           >
-            I agree to the{' '}
+            I agree to the{" "}
             <Link
               href="/terms"
               className="font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
             >
               Terms of Service
-            </Link>{' '}
-            and{' '}
+            </Link>{" "}
+            and{" "}
             <Link
               href="/privacy"
               className="font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
@@ -274,7 +274,7 @@ export function SignUpForm() {
           className="mt-8 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
           disabled={isLoading}
         >
-          {isLoading ? 'Creating account...' : 'Create account'}
+          {isLoading ? "Creating account..." : "Create account"}
         </Button>
       </form>
     </div>

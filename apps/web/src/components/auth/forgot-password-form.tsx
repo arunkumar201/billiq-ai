@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { type TForgotPasswordSchema, ZForgotPasswordSchema } from '@/contracts/auth';
-import { useForgotPasswordMutation } from '@/hooks/mutations/auth';
-import { Button, Input, Label } from '@billiq/ui/components/index';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { type TForgotPasswordSchema, ZForgotPasswordSchema } from "@/contracts/auth";
+import { useForgotPasswordMutation } from "@/hooks/mutations/auth";
+import { Button, Input, Label } from "@billiq/ui/components/index";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowLeft } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
 
 export function ForgotPasswordForm() {
   const [serverError, setServerError] = useState<string | null>(null);
@@ -23,7 +23,7 @@ export function ForgotPasswordForm() {
   } = useForm<TForgotPasswordSchema>({
     resolver: zodResolver(ZForgotPasswordSchema),
     defaultValues: {
-      email: '',
+      email: "",
     },
   });
 
@@ -39,7 +39,7 @@ export function ForgotPasswordForm() {
       setIsSuccess(true);
     } catch (error) {
       setServerError(
-        error instanceof Error ? error.message : 'Failed to send reset link. Please try again.',
+        error instanceof Error ? error.message : "Failed to send reset link. Please try again.",
       );
     }
   };
@@ -90,9 +90,9 @@ export function ForgotPasswordForm() {
             placeholder="name@example.com"
             autoComplete="email"
             disabled={isLoading}
-            {...register('email')}
+            {...register("email")}
             className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
-              errors.email ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+              errors.email ? "border-red-500 ring-red-500 dark:border-red-800" : ""
             }`}
           />
           {errors.email && (
@@ -106,7 +106,7 @@ export function ForgotPasswordForm() {
             className="mt-2 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
             disabled={isLoading}
           >
-            {isLoading ? 'Sending reset link...' : 'Send reset link'}
+            {isLoading ? "Sending reset link..." : "Send reset link"}
           </Button>
         </div>
       </form>

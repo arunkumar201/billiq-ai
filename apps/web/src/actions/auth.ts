@@ -1,8 +1,8 @@
-'use server';
+"use server";
 
-import { type TSignUpSchema, ZSignUpSchema } from '@/contracts/auth';
-import { auth } from '@/lib/auth';
-import { validateInputs } from '@/lib/validator';
+import { type TSignUpSchema, ZSignUpSchema } from "@/contracts/auth";
+import { auth } from "@/lib/auth";
+import { validateInputs } from "@/lib/validator";
 
 export async function signUpAction(data: TSignUpSchema) {
   try {
@@ -19,11 +19,11 @@ export async function signUpAction(data: TSignUpSchema) {
 
     return {
       success: true,
-      message: 'Sign up successful',
+      message: "Sign up successful",
       data: response.user,
     };
   } catch (error) {
-    console.error('sign in with email has not worked', error);
-    throw Error('Failed to sign up, please try again');
+    console.error("sign in with email has not worked", error);
+    throw Error("Failed to sign up, please try again");
   }
 }

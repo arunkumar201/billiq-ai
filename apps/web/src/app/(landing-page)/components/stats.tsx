@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { motion, useInView } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { motion, useInView } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
 // Type definition for stats items
 interface Stat {
@@ -37,7 +37,7 @@ export function AnimatedStats({ stats }: AnimatedStatsProps) {
           transition={{
             duration: 8,
             repeat: Number.POSITIVE_INFINITY,
-            ease: 'easeInOut',
+            ease: "easeInOut",
           }}
         />
         <motion.div
@@ -70,12 +70,12 @@ interface AnimatedStatProps {
 }
 
 function AnimatedStat({ stat, isVisible, delay }: AnimatedStatProps) {
-  const [animatedValue, setAnimatedValue] = useState('0');
+  const [animatedValue, setAnimatedValue] = useState("0");
 
   useEffect(() => {
     if (!isVisible) return;
 
-    const end = Number.parseInt(stat.value.replace(/\D/g, ''));
+    const end = Number.parseInt(stat.value.replace(/\D/g, ""));
 
     // Nothing to animate if value is not a number or too large to animate smoothly
     if (Number.isNaN(end) || end > 100000) {
@@ -96,7 +96,7 @@ function AnimatedStat({ stat, isVisible, delay }: AnimatedStatProps) {
       const currentCount = Math.round(end * progress);
 
       // Format the value with the same suffix as the original
-      const suffix = stat.value.replace(/[0-9]/g, '').replace(/,/g, '');
+      const suffix = stat.value.replace(/[0-9]/g, "").replace(/,/g, "");
       setAnimatedValue(`${currentCount.toLocaleString()}${suffix}`);
 
       if (frame === totalFrames) {
@@ -124,7 +124,7 @@ function AnimatedStat({ stat, isVisible, delay }: AnimatedStatProps) {
           transition={{
             duration: 4,
             repeat: Number.POSITIVE_INFINITY,
-            repeatType: 'reverse',
+            repeatType: "reverse",
           }}
         />
         <motion.span
@@ -132,7 +132,7 @@ function AnimatedStat({ stat, isVisible, delay }: AnimatedStatProps) {
           initial={{ scale: 0.5 }}
           animate={isVisible ? { scale: 1 } : {}}
           transition={{
-            type: 'spring',
+            type: "spring",
             stiffness: 260,
             damping: 20,
             delay: delay + 0.1,

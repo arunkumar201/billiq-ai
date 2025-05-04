@@ -7,8 +7,9 @@
     "dev": "next dev --port 3000 --turbopack",
     "build": "next build",
     "start": "next start",
+    "format": "biome format",
     "lint": "biome check .",
-    "format": "biome format --write .",
+    "format:write": "biome format --write .",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {

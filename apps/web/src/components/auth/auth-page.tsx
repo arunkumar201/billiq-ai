@@ -1,6 +1,6 @@
-import Image from 'next/image';
-import Link from 'next/link';
-import type { ReactNode } from 'react';
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
 interface AuthPageProps {
   children: ReactNode;
@@ -16,8 +16,8 @@ export function AuthPage({
   title,
   description,
   showBackLink = true,
-  backLinkText = 'Back to sign in',
-  backLinkHref = '/auth/sign-in',
+  backLinkText = "Back to sign in",
+  backLinkHref = "/auth/sign-in",
 }: AuthPageProps) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-12 sm:px-6">

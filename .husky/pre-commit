@@ -1,54 +1,5 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-# Get the root directory of the project
-ROOT_DIR="$(git rev-parse --show-toplevel)"
-cd "$ROOT_DIR"
-
-echo "🔍 Running pre-commit checks..."
-
-
-# Stash unstaged changes if any exist
-if [ -n "$(git diff --name-only)" ]; then
-  echo "📦 Stashing unstaged changes..."
-  git stash push --keep-index --include-untracked --message "pre-commit-stash" >/dev/null 2>&1
-  STASHED=true
-else
-  STASHED=false
-fi
-
-# Format staged files
-echo "🔧 Formatting staged files..."
-echo "$STAGED_FILES" | xargs biome format --write
-
-# Lint and fix JavaScript/TypeScript files
-JS_TS_FILES=$(echo "$STAGED_FILES" | grep -E '\.(js|jsx|ts|tsx)$' || true)
-if [ -n "$JS_TS_FILES" ]; then
-  echo "🧹 Linting JavaScript/TypeScript files..."
-  echo "$JS_TS_FILES" | xargs biome lint --apply
-fi
-
-# Add formatted files back to staging
-echo "$STAGED_FILES" | xargs git add
-
-# Run lint-staged for any additional checks
-echo "⌛ Running additional checks..."
-if ! pnpm exec lint-staged --relative; then
-  echo "❌ Pre-commit checks failed! Fix the issues and try again."
-  
-  # Restore stashed changes if we stashed them
-  if [ "$STASHED" = true ]; then
-    echo "📥 Restoring unstaged changes..."
-    git stash pop >/dev/null 2>&1
-  fi
-  
-  exit 1
-fi
-
-# Restore stashed changes if we stashed them
-if [ "$STASHED" = true ]; then
-  echo "📥 Restoring unstaged changes..."
-  git stash pop >/dev/null 2>&1
-fi
-
-echo "✅ Pre-commit checks passed!"
+# Run lint-staged to lint and format staged files
+npx lint-staged

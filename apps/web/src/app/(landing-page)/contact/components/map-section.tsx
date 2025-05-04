@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { env } from '@/env';
-import { motion } from 'framer-motion';
+import { env } from "@/env";
+import { motion } from "framer-motion";
 
 export function MapSection() {
   return (

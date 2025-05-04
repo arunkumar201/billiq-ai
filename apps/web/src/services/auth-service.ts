@@ -1,8 +1,8 @@
-import type { ZSignInSchema, ZSignUpSchema } from '@/contracts/auth';
-import { axiosClient } from '@/lib/axiosClient';
-import { handleAxiosError } from '@/utils/axios-error';
-import type { User } from 'better-auth';
-import type { z } from 'zod';
+import type { ZSignInSchema, ZSignUpSchema } from "@/contracts/auth";
+import { axiosClient } from "@/lib/axiosClient";
+import { handleAxiosError } from "@/utils/axios-error";
+import type { User } from "better-auth";
+import type { z } from "zod";
 
 export type SignUpResponse = {
   success: boolean;
@@ -45,7 +45,7 @@ export const authService = {
    */
   signUp: async (data: SignUpData) => {
     try {
-      const response = await axiosClient.post<SignUpResponse>('/auth/register', data);
+      const response = await axiosClient.post<SignUpResponse>("/auth/register", data);
       return response.data;
     } catch (error) {
       const errorMessage = handleAxiosError(error);
@@ -58,7 +58,7 @@ export const authService = {
    */
   signIn: async (data: SignInData) => {
     try {
-      const response = await axiosClient.post<SignInResponse>('/auth/login', data);
+      const response = await axiosClient.post<SignInResponse>("/auth/login", data);
       return response.data;
     } catch (error) {
       const errorMessage = handleAxiosError(error);
@@ -72,7 +72,7 @@ export const authService = {
   forgotPassword: async (data: { email: string }) => {
     try {
       const response = await axiosClient.post<ForgotPasswordResponse>(
-        '/auth/forgot-password',
+        "/auth/forgot-password",
         data,
       );
       return response.data;
@@ -87,7 +87,7 @@ export const authService = {
    */
   resetPassword: async (data: { token: string; password: string }) => {
     try {
-      const response = await axiosClient.post<ResetPasswordResponse>('/auth/reset-password', data);
+      const response = await axiosClient.post<ResetPasswordResponse>("/auth/reset-password", data);
       return response.data;
     } catch (error) {
       const errorMessage = handleAxiosError(error);

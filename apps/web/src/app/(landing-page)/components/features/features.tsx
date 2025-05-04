@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@billiq/ui/card';
-import { motion } from 'framer-motion';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@billiq/ui/card";
+import { motion } from "framer-motion";
 import {
   BarChart3,
   Clock,
@@ -11,7 +11,7 @@ import {
   type LucideIcon,
   type LucideProps,
   Shield,
-} from 'lucide-react';
+} from "lucide-react";
 
 export interface Feature {
   title: string;

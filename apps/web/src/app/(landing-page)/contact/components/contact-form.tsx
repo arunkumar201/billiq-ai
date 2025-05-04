@@ -1,18 +1,18 @@
-'use client';
+"use client";
 
-import { Button } from '@billiq/ui/button';
-import { Input } from '@billiq/ui/input';
-import { Label } from '@billiq/ui/label';
-import { Textarea } from '@billiq/ui/textarea';
-import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
-import type React from 'react';
-import { useState } from 'react';
+import { Button } from "@billiq/ui/button";
+import { Input } from "@billiq/ui/input";
+import { Label } from "@billiq/ui/label";
+import { Textarea } from "@billiq/ui/textarea";
+import { motion } from "framer-motion";
+import { Check } from "lucide-react";
+import type React from "react";
+import { useState } from "react";
 
 export function ContactForm() {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -23,9 +23,9 @@ export function ContactForm() {
     setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
-      setName('');
-      setEmail('');
-      setMessage('');
+      setName("");
+      setEmail("");
+      setMessage("");
     }, 1500);
   };
 
@@ -43,7 +43,7 @@ export function ContactForm() {
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
-              transition={{ type: 'spring', stiffness: 200, damping: 10 }}
+              transition={{ type: "spring", stiffness: 200, damping: 10 }}
               className="bg-primary/10 text-primary rounded-full p-3 mx-auto w-16 h-16 flex items-center justify-center mb-6"
             >
               <Check className="w-8 h-8" aria-hidden="true" />
@@ -100,7 +100,7 @@ export function ContactForm() {
             </div>
 
             <Button type="submit" className="w-full" disabled={submitting}>
-              {submitting ? 'Sending...' : 'Send Message'}
+              {submitting ? "Sending..." : "Send Message"}
             </Button>
           </form>
         )}

@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
 import { type TSignInSchema, ZSignInSchema } from "@/contracts/auth";
-import { useSignInMutation } from '@/hooks/mutations/auth';
-import { authClient } from '@/lib/auth-client';
+import { useSignInMutation } from "@/hooks/mutations/auth";
+import { authClient } from "@/lib/auth-client";
 import { Button, Checkbox, Input, Label } from "@billiq/ui/components/index";
-import { zodResolver } from '@hookform/resolvers/zod';
+import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useState, useTransition } from 'react';
-import { useForm } from 'react-hook-form';
-import { AuthProviders } from './auth-providers';
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { useForm } from "react-hook-form";
+import { AuthProviders } from "./auth-providers";
 
 export function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -22,33 +22,33 @@ export function SignInForm() {
 
   const { mutateAsync: signInMutation, isPending: isMutationPending } = useSignInMutation();
 
-	const {
-		register,
-		handleSubmit,
-		formState: { errors, isSubmitting },
-		reset,
-	} = useForm<TSignInSchema>({
-		resolver: zodResolver(ZSignInSchema),
-		defaultValues: {
-			email: "",
-			password: "",
-		},
-	});
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    reset,
+  } = useForm<TSignInSchema>({
+    resolver: zodResolver(ZSignInSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
 
   const isLoading = isMutationPending || isSubmitting || isSocialLoading || isPending;
 
-	const onSubmit = async (data: TSignInSchema) => {
-		setServerError(null);
+  const onSubmit = async (data: TSignInSchema) => {
+    setServerError(null);
 
     try {
       await signInMutation({ ...data, rememberMe });
       reset();
       startTransition(() => {
-        router.push('/dashboard');
+        router.push("/dashboard");
       });
     } catch (error) {
       setServerError(
-        error instanceof Error ? error.message : 'Failed to sign in. Please try again.',
+        error instanceof Error ? error.message : "Failed to sign in. Please try again.",
       );
     }
   };
@@ -58,13 +58,13 @@ export function SignInForm() {
     setIsSocialLoading(true);
     try {
       await authClient.signIn.social({
-        provider: providerId as 'github' | 'google',
-        callbackURL: '/dashboard',
+        provider: providerId as "github" | "google",
+        callbackURL: "/dashboard",
         fetchOptions: {
           onSuccess: () => {
             reset();
             startTransition(() => {
-              router.push('/dashboard');
+              router.push("/dashboard");
             });
             setIsSocialLoading(false);
           },
@@ -72,7 +72,7 @@ export function SignInForm() {
       });
     } catch (error) {
       console.error(error);
-      setServerError('Failed to sign in with provider. Please try again.');
+      setServerError("Failed to sign in with provider. Please try again.");
       setIsSocialLoading(false);
     }
   };
@@ -103,9 +103,9 @@ export function SignInForm() {
             placeholder="name@example.com"
             autoComplete="email"
             disabled={isLoading}
-            {...register('email')}
+            {...register("email")}
             className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
-              errors.email ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+              errors.email ? "border-red-500 ring-red-500 dark:border-red-800" : ""
             }`}
           />
           {errors.email && (
@@ -123,13 +123,13 @@ export function SignInForm() {
           <div className="relative">
             <Input
               id="password"
-              type={showPassword ? 'text' : 'password'}
+              type={showPassword ? "text" : "password"}
               placeholder="••••••••"
               autoComplete="current-password"
               disabled={isLoading}
-              {...register('password')}
+              {...register("password")}
               className={`h-11 w-full rounded-lg pr-10 border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
-                errors.password ? 'border-red-500 ring-red-500 dark:border-red-800' : ''
+                errors.password ? "border-red-500 ring-red-500 dark:border-red-800" : ""
               }`}
             />
             <Button
@@ -173,7 +173,7 @@ export function SignInForm() {
           className="mt-8 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
           disabled={isLoading}
         >
-          {isLoading ? 'Signing in...' : 'Sign in'}
+          {isLoading ? "Signing in..." : "Sign in"}
         </Button>
       </form>
     </div>

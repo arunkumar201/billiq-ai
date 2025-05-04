@@ -1,25 +1,25 @@
-import { Button } from '@billiq/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@billiq/ui/card';
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import { Tabs, TabsList, TabsTrigger } from '@billiq/ui/tabs';
-import { Check, HelpCircle } from 'lucide-react';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Button } from "@billiq/ui/button";
+import { Card, CardContent, CardFooter, CardHeader } from "@billiq/ui/card";
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import { Tabs, TabsList, TabsTrigger } from "@billiq/ui/tabs";
+import { Check, HelpCircle } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Pricing | Billiq',
+  title: "Pricing | Billiq",
   description:
-    'Flexible plans to meet your billing needs. Choose the perfect plan for your business with transparent pricing and no hidden fees.',
+    "Flexible plans to meet your billing needs. Choose the perfect plan for your business with transparent pricing and no hidden fees.",
   openGraph: {
-    title: 'Billiq Pricing | Find the Perfect Plan',
+    title: "Billiq Pricing | Find the Perfect Plan",
     description:
-      'From startups to enterprises, we have a plan for every business. Scale as you grow with transparent pricing.',
+      "From startups to enterprises, we have a plan for every business. Scale as you grow with transparent pricing.",
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&q=80',
+        url: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: 'Billiq Pricing',
+        alt: "Billiq Pricing",
       },
     ],
   },
@@ -28,62 +28,62 @@ export const metadata: Metadata = {
 export default function PricingPage() {
   const plans = [
     {
-      name: 'Starter',
-      description: 'Perfect for freelancers and small businesses just getting started.',
+      name: "Starter",
+      description: "Perfect for freelancers and small businesses just getting started.",
       features: [
-        'Up to 20 clients',
-        'Unlimited invoices',
-        'Basic reports',
-        'Email support',
-        '1 user account',
-        'Standard integrations',
+        "Up to 20 clients",
+        "Unlimited invoices",
+        "Basic reports",
+        "Email support",
+        "1 user account",
+        "Standard integrations",
       ],
-      limitedFeatures: ['Basic automation', '30-day transaction history'],
-      priceMonthly: '$19',
-      priceAnnual: '$190',
-      cta: 'Start Free Trial',
+      limitedFeatures: ["Basic automation", "30-day transaction history"],
+      priceMonthly: "$19",
+      priceAnnual: "$190",
+      cta: "Start Free Trial",
       popular: false,
     },
     {
-      name: 'Professional',
-      description: 'Ideal for growing businesses looking to scale their billing process.',
+      name: "Professional",
+      description: "Ideal for growing businesses looking to scale their billing process.",
       features: [
-        'Up to 100 clients',
-        'Unlimited invoices',
-        'Advanced reports and analytics',
-        'Priority email support',
-        '5 user accounts',
-        'All integrations',
-        'Custom branding',
-        'Invoice automation',
-        '1-year transaction history',
+        "Up to 100 clients",
+        "Unlimited invoices",
+        "Advanced reports and analytics",
+        "Priority email support",
+        "5 user accounts",
+        "All integrations",
+        "Custom branding",
+        "Invoice automation",
+        "1-year transaction history",
       ],
       limitedFeatures: [],
-      priceMonthly: '$49',
-      priceAnnual: '$490',
-      cta: 'Start Free Trial',
+      priceMonthly: "$49",
+      priceAnnual: "$490",
+      cta: "Start Free Trial",
       popular: true,
     },
     {
-      name: 'Enterprise',
-      description: 'For established businesses with complex billing needs and multiple teams.',
+      name: "Enterprise",
+      description: "For established businesses with complex billing needs and multiple teams.",
       features: [
-        'Unlimited clients',
-        'Unlimited invoices',
-        'Custom reports and dashboards',
-        '24/7 dedicated support',
-        'Unlimited user accounts',
-        'All integrations',
-        'Custom branding',
-        'Advanced automation',
-        'API access',
-        'Dedicated account manager',
-        'Unlimited transaction history',
+        "Unlimited clients",
+        "Unlimited invoices",
+        "Custom reports and dashboards",
+        "24/7 dedicated support",
+        "Unlimited user accounts",
+        "All integrations",
+        "Custom branding",
+        "Advanced automation",
+        "API access",
+        "Dedicated account manager",
+        "Unlimited transaction history",
       ],
       limitedFeatures: [],
-      priceMonthly: 'Custom',
-      priceAnnual: 'Custom',
-      cta: 'Contact Sales',
+      priceMonthly: "Custom",
+      priceAnnual: "Custom",
+      cta: "Contact Sales",
       popular: false,
     },
   ];
@@ -139,7 +139,7 @@ export default function PricingPage() {
             <Card
               key={plan.name}
               className={`relative rounded-xl border ${
-                plan.popular ? 'border-primary/50 shadow-lg shadow-primary/10' : 'border-border'
+                plan.popular ? "border-primary/50 shadow-lg shadow-primary/10" : "border-border"
               } transition-all duration-200 hover:shadow-md hover:scale-[1.01]`}
             >
               {plan.popular && (
@@ -152,12 +152,12 @@ export default function PricingPage() {
               <CardHeader className="pt-8 pb-4">
                 <div className="flex items-baseline justify-between mb-3">
                   <h3 className="text-xl font-bold">{plan.name}</h3>
-                  {plan.priceMonthly === 'Custom' ? (
+                  {plan.priceMonthly === "Custom" ? (
                     <div className="text-3xl font-bold text-primary">Custom</div>
                   ) : (
                     <div className="text-3xl font-bold">
                       {plan.priceMonthly}
-                      {plan.priceMonthly !== 'Custom' && (
+                      {plan.priceMonthly !== "Custom" && (
                         <span className="text-sm font-normal text-muted-foreground">/mo</span>
                       )}
                     </div>
@@ -185,12 +185,12 @@ export default function PricingPage() {
                 </ul>
               </CardContent>
               <CardFooter className="pt-4 pb-8">
-                {plan.name === 'Enterprise' ? (
+                {plan.name === "Enterprise" ? (
                   <Link href="/contact" className="w-full">
                     <Button
-                      variant={plan.popular ? 'default' : 'outline'}
+                      variant={plan.popular ? "default" : "outline"}
                       className={`w-full rounded-full ${
-                        plan.popular ? '' : 'border-primary text-primary hover:bg-primary/5'
+                        plan.popular ? "" : "border-primary text-primary hover:bg-primary/5"
                       }`}
                     >
                       {plan.cta}
@@ -198,9 +198,9 @@ export default function PricingPage() {
                   </Link>
                 ) : (
                   <Button
-                    variant={plan.popular ? 'default' : 'outline'}
+                    variant={plan.popular ? "default" : "outline"}
                     className={`w-full rounded-full ${
-                      plan.popular ? '' : 'border-primary text-primary hover:bg-primary/5'
+                      plan.popular ? "" : "border-primary text-primary hover:bg-primary/5"
                     }`}
                   >
                     {plan.cta}
@@ -217,29 +217,29 @@ export default function PricingPage() {
           <div className="grid gap-6">
             {[
               {
-                question: 'Can I switch plans later?',
+                question: "Can I switch plans later?",
                 answer:
-                  'Yes, you can upgrade or downgrade your plan at any time. Changes to your billing will be prorated.',
+                  "Yes, you can upgrade or downgrade your plan at any time. Changes to your billing will be prorated.",
               },
               {
-                question: 'What payment methods do you accept?',
+                question: "What payment methods do you accept?",
                 answer:
-                  'We accept all major credit cards, PayPal, and bank transfers for annual plans.',
+                  "We accept all major credit cards, PayPal, and bank transfers for annual plans.",
               },
               {
-                question: 'Is there a setup fee?',
+                question: "Is there a setup fee?",
                 answer:
-                  'No, there are no setup fees for any of our plans. You can get started immediately.',
+                  "No, there are no setup fees for any of our plans. You can get started immediately.",
               },
               {
-                question: 'What happens after my trial ends?',
+                question: "What happens after my trial ends?",
                 answer:
                   "After your 14-day trial, you'll be charged for the plan you selected. You can cancel anytime before the trial ends.",
               },
               {
-                question: 'Do you offer discounts for non-profits?',
+                question: "Do you offer discounts for non-profits?",
                 answer:
-                  'Yes, we offer special pricing for non-profit organizations. Please contact our sales team for details.',
+                  "Yes, we offer special pricing for non-profit organizations. Please contact our sales team for details.",
               },
             ].map((faq, index) => (
               <div

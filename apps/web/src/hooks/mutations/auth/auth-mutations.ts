@@ -1,6 +1,6 @@
-import { authService } from '@/services';
-import { useMutation } from '@tanstack/react-query';
-import toast from 'react-hot-toast';
+import { authService } from "@/services";
+import { useMutation } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
 export type SignUpError = {
   message: string;
@@ -34,7 +34,7 @@ export const useSignUpMutation = () => {
         return response.data;
       } catch (error) {
         throw new Error(
-          error instanceof Error ? error.message : 'An unexpected error occurred during sign-up.',
+          error instanceof Error ? error.message : "An unexpected error occurred during sign-up.",
         );
       }
     },
@@ -43,7 +43,7 @@ export const useSignUpMutation = () => {
     },
     onSuccess: (data) => {
       console.log(`User created successfully: ${data?.user.email}`);
-      toast.success('User created successfully');
+      toast.success("User created successfully");
     },
   });
 };
@@ -60,7 +60,7 @@ export const useSignInMutation = () => {
         return response.data;
       } catch (error) {
         throw new Error(
-          error instanceof Error ? error.message : 'Invalid email or password. Please try again.',
+          error instanceof Error ? error.message : "Invalid email or password. Please try again.",
         );
       }
     },
@@ -69,7 +69,7 @@ export const useSignInMutation = () => {
     },
     onSuccess: (data) => {
       console.log(`User signed in successfully: ${data?.user.email}`);
-      toast.success('Signed in successfully');
+      toast.success("Signed in successfully");
     },
   });
 };
@@ -88,7 +88,7 @@ export const useForgotPasswordMutation = () => {
         throw new Error(
           error instanceof Error
             ? error.message
-            : 'Failed to send password reset link. Please try again.',
+            : "Failed to send password reset link. Please try again.",
         );
       }
     },
@@ -96,7 +96,7 @@ export const useForgotPasswordMutation = () => {
       toast.error(error.message);
     },
     onSuccess: () => {
-      toast.success('Password reset link sent to your email');
+      toast.success("Password reset link sent to your email");
     },
   });
 };
@@ -113,7 +113,7 @@ export const useResetPasswordMutation = () => {
         return response;
       } catch (error) {
         throw new Error(
-          error instanceof Error ? error.message : 'Failed to reset password. Please try again.',
+          error instanceof Error ? error.message : "Failed to reset password. Please try again.",
         );
       }
     },
@@ -121,7 +121,7 @@ export const useResetPasswordMutation = () => {
       toast.error(error.message);
     },
     onSuccess: () => {
-      toast.success('Password reset successfully');
+      toast.success("Password reset successfully");
     },
   });
 };

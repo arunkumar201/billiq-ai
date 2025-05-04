@@ -1,33 +1,33 @@
-'use client';
+"use client";
 
-import { Tabs, TabsList, TabsTrigger } from '@billiq/ui/tabs';
-import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Tabs, TabsList, TabsTrigger } from "@billiq/ui/tabs";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export const authTabs = [
   {
-    id: 'sign-in',
-    label: 'Sign In',
-    path: '/auth/sign-in',
+    id: "sign-in",
+    label: "Sign In",
+    path: "/auth/sign-in",
   },
   {
-    id: 'sign-up',
-    label: 'Sign Up',
-    path: '/auth/sign-up',
+    id: "sign-up",
+    label: "Sign Up",
+    path: "/auth/sign-up",
   },
 ];
 
 export function AuthTabs() {
   const router = useRouter();
   const pathname = usePathname();
-  const [activeTab, setActiveTab] = useState<string>('sign-in');
+  const [activeTab, setActiveTab] = useState<string>("sign-in");
 
   useEffect(() => {
     // Set active tab based on current path
-    if (pathname === '/auth/sign-in') {
-      setActiveTab('sign-in');
-    } else if (pathname === '/auth/sign-up') {
-      setActiveTab('sign-up');
+    if (pathname === "/auth/sign-in") {
+      setActiveTab("sign-in");
+    } else if (pathname === "/auth/sign-up") {
+      setActiveTab("sign-up");
     }
   }, [pathname]);
 

@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { useEffect, useRef } from 'react';
+import { motion } from "framer-motion";
+import { useEffect, useRef } from "react";
 
 // Dot Pattern component inspired by Magic UI
 function DotPattern({
@@ -12,9 +12,9 @@ function DotPattern({
   cx = 1,
   cy = 1,
   cr = 1,
-  className = '',
+  className = "",
   glow = false,
-  id = 'dot-pattern',
+  id = "dot-pattern",
 }: {
   width?: number;
   height?: number;
@@ -34,7 +34,7 @@ function DotPattern({
         height="100%"
         className="absolute inset-0"
         style={{
-          filter: glow ? 'drop-shadow(0 0 0.75rem rgba(99, 102, 241, 0.4))' : 'none',
+          filter: glow ? "drop-shadow(0 0 0.75rem rgba(99, 102, 241, 0.4))" : "none",
         }}
         aria-hidden="true"
       >
@@ -55,7 +55,7 @@ export function BackgroundMaze() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     // Set canvas to be fullscreen
@@ -67,10 +67,10 @@ export function BackgroundMaze() {
       canvas.height = window.innerHeight;
     };
 
-    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener("resize", resizeCanvas);
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
+      window.removeEventListener("resize", resizeCanvas);
     };
   }, []);
 
@@ -118,10 +118,10 @@ export function BackgroundMaze() {
             key={`particle-${i}`}
             className={`absolute rounded-full ${
               i % 5 === 0
-                ? 'w-2 h-2 bg-blue-400/20'
+                ? "w-2 h-2 bg-blue-400/20"
                 : i % 3 === 0
-                  ? 'w-1.5 h-1.5 bg-indigo-400/30'
-                  : 'w-1 h-1 bg-primary/20'
+                  ? "w-1.5 h-1.5 bg-indigo-400/30"
+                  : "w-1 h-1 bg-primary/20"
             }`}
             style={{
               top: `${Math.random() * 100}%`,
@@ -148,7 +148,7 @@ export function BackgroundMaze() {
           <motion.div
             key={`line-${i}`}
             className={`absolute h-px ${
-              i % 2 === 0 ? 'w-20 bg-gradient-to-r' : 'w-16 bg-gradient-to-l'
+              i % 2 === 0 ? "w-20 bg-gradient-to-r" : "w-16 bg-gradient-to-l"
             } from-transparent via-primary/20 to-transparent`}
             style={{
               top: `${Math.random() * 100}%`,
@@ -163,7 +163,7 @@ export function BackgroundMaze() {
             transition={{
               duration: Math.random() * 15 + 10,
               repeat: Number.POSITIVE_INFINITY,
-              ease: 'linear',
+              ease: "linear",
             }}
           />
         ))}

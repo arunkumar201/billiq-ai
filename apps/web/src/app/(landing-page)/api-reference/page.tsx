@@ -1,4 +1,4 @@
-import { Button } from '@billiq/ui/components/ui/button';
+import { Button } from "@billiq/ui/components/ui/button";
 
 export default function ApiReferencePage() {
   return (

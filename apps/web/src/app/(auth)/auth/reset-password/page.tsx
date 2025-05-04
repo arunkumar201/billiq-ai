@@ -1,10 +1,10 @@
-import { AuthHeader } from '@/components/auth/auth-header';
-import { ResetPasswordForm } from '@/components/auth/reset-password-form';
-import type { Metadata } from 'next';
+import { AuthHeader } from "@/components/auth/auth-header";
+import { ResetPasswordForm } from "@/components/auth/reset-password-form";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Reset Password | BillIQ',
-  description: 'Create a new password for your account',
+  title: "Reset Password | BillIQ",
+  description: "Create a new password for your account",
 };
 
 export default async function ResetPasswordPage({

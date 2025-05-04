@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Button } from '@billiq/ui/button';
+import { Button } from "@billiq/ui/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -8,8 +8,8 @@ import {
   NavigationMenuLink,
   NavigationMenuList,
   NavigationMenuTrigger,
-} from '@billiq/ui/navigation-menu';
-import { motion, useMotionValueEvent, useScroll } from 'framer-motion';
+} from "@billiq/ui/navigation-menu";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import {
   BarChart3,
   BookOpen,
@@ -24,33 +24,33 @@ import {
   Sun,
   X,
   Zap,
-} from 'lucide-react';
-import { useTheme } from 'next-themes';
-import Link from 'next/link';
-import { useState } from 'react';
+} from "lucide-react";
+import { useTheme } from "next-themes";
+import Link from "next/link";
+import { useState } from "react";
 
 const productLinks = [
   {
-    title: 'Features',
-    href: '/features',
-    description: 'Explore our AI-powered billing features',
+    title: "Features",
+    href: "/features",
+    description: "Explore our AI-powered billing features",
     icon: Zap,
   },
   {
-    title: 'Pricing',
-    href: '/pricing',
-    description: 'Simple, transparent pricing plans',
+    title: "Pricing",
+    href: "/pricing",
+    description: "Simple, transparent pricing plans",
     icon: BarChart3,
   },
   {
-    title: 'Security',
-    href: '/security',
-    description: 'Enterprise-grade security measures',
+    title: "Security",
+    href: "/security",
+    description: "Enterprise-grade security measures",
     icon: KeyRound,
   },
   {
-    title: 'Roadmap',
-    href: '/roadmap',
+    title: "Roadmap",
+    href: "/roadmap",
     description: "See what's coming next",
     icon: Globe2,
   },
@@ -58,27 +58,27 @@ const productLinks = [
 
 const resourceLinks = [
   {
-    title: 'Documentation',
-    href: '/documentation',
-    description: 'Detailed guides and API references',
+    title: "Documentation",
+    href: "/documentation",
+    description: "Detailed guides and API references",
     icon: BookOpen,
   },
   {
-    title: 'API Reference',
-    href: '/api-reference',
-    description: 'Complete API documentation',
+    title: "API Reference",
+    href: "/api-reference",
+    description: "Complete API documentation",
     icon: FileText,
   },
   {
-    title: 'Support',
-    href: '/support',
-    description: 'Get help from our team',
+    title: "Support",
+    href: "/support",
+    description: "Get help from our team",
     icon: Headphones,
   },
   {
-    title: 'Blog',
-    href: '/blog',
-    description: 'Latest updates and articles',
+    title: "Blog",
+    href: "/blog",
+    description: "Latest updates and articles",
     icon: Newspaper,
   },
 ];
@@ -106,7 +106,7 @@ export function Header() {
   const { scrollY } = useScroll();
 
   // Track scroll position to apply styles
-  useMotionValueEvent(scrollY, 'change', (latest) => {
+  useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 10);
   });
 
@@ -122,7 +122,7 @@ export function Header() {
       transition: {
         duration: 1.5,
         repeat: Number.POSITIVE_INFINITY,
-        repeatType: 'reverse',
+        repeatType: "reverse",
       },
     },
   };
@@ -135,8 +135,8 @@ export function Header() {
       transition: {
         duration: 2,
         repeat: Number.POSITIVE_INFINITY,
-        repeatType: 'reverse',
-        ease: 'easeInOut',
+        repeatType: "reverse",
+        ease: "easeInOut",
       },
     },
   };
@@ -147,7 +147,7 @@ export function Header() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5 }}
       className={`sticky top-0 z-50 w-full backdrop-blur-lg transition-all duration-300 ${
-        isScrolled ? 'bg-background/80 border-b border-border/40 py-2' : 'bg-transparent py-4'
+        isScrolled ? "bg-background/80 border-b border-border/40 py-2" : "bg-transparent py-4"
       }`}
     >
       <div className="mx-auto flex h-16 w-full max-w-screen-xl items-center justify-between px-4 md:px-8 lg:px-12">
@@ -193,7 +193,7 @@ export function Header() {
                         key={link.href}
                         whileHover={{
                           scale: 1.02,
-                          backgroundColor: 'rgba(var(--accent) / 0.3)',
+                          backgroundColor: "rgba(var(--accent) / 0.3)",
                         }}
                         whileTap={{ scale: 0.98 }}
                         className="rounded-md transition-colors duration-300"
@@ -240,7 +240,7 @@ export function Header() {
                         key={link.href}
                         whileHover={{
                           scale: 1.02,
-                          backgroundColor: 'rgba(var(--accent) / 0.3)',
+                          backgroundColor: "rgba(var(--accent) / 0.3)",
                         }}
                         whileTap={{ scale: 0.98 }}
                         className="rounded-md transition-colors duration-300"
@@ -278,7 +278,7 @@ export function Header() {
               variant="ghost"
               size="icon"
               className="h-9 w-9 bg-background/50 hover:bg-accent rounded-full border border-border/20"
-              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              onClick={() => setTheme(theme === "light" ? "dark" : "light")}
             >
               <Sun className="h-5 w-5 rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
               <Moon className="absolute h-5 w-5 rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
@@ -330,7 +330,7 @@ export function Header() {
         initial={{ opacity: 0, height: 0 }}
         animate={{
           opacity: isMobileMenuOpen ? 1 : 0,
-          height: isMobileMenuOpen ? 'auto' : 0,
+          height: isMobileMenuOpen ? "auto" : 0,
         }}
         transition={{ duration: 0.3 }}
         className="md:hidden overflow-hidden bg-background/95 backdrop-blur-lg border-t border-border/10"

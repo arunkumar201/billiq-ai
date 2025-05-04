@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Facebook, Github, Instagram, Twitter, Youtube } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { Facebook, Github, Instagram, Twitter, Youtube } from "lucide-react";
+import type { ReactNode } from "react";
 
 type SocialLink = {
   name: string;
@@ -12,34 +12,34 @@ type SocialLink = {
 
 const socialLinks: SocialLink[] = [
   {
-    name: 'Facebook',
-    href: 'https://facebook.com/billiq',
+    name: "Facebook",
+    href: "https://facebook.com/billiq",
     icon: <Facebook className="h-5 w-5" aria-hidden="true" />,
-    ariaLabel: 'Follow Billiq on Facebook',
+    ariaLabel: "Follow Billiq on Facebook",
   },
   {
-    name: 'Twitter',
-    href: 'https://twitter.com/billiq',
+    name: "Twitter",
+    href: "https://twitter.com/billiq",
     icon: <Twitter className="h-5 w-5" aria-hidden="true" />,
-    ariaLabel: 'Follow Billiq on Twitter',
+    ariaLabel: "Follow Billiq on Twitter",
   },
   {
-    name: 'Instagram',
-    href: 'https://instagram.com/billiq',
+    name: "Instagram",
+    href: "https://instagram.com/billiq",
     icon: <Instagram className="h-5 w-5" aria-hidden="true" />,
-    ariaLabel: 'Follow Billiq on Instagram',
+    ariaLabel: "Follow Billiq on Instagram",
   },
   {
-    name: 'GitHub',
-    href: 'https://github.com/billiq',
+    name: "GitHub",
+    href: "https://github.com/billiq",
     icon: <Github className="h-5 w-5" aria-hidden="true" />,
-    ariaLabel: 'Check out Billiq on GitHub',
+    ariaLabel: "Check out Billiq on GitHub",
   },
   {
-    name: 'YouTube',
-    href: 'https://youtube.com/billiq',
+    name: "YouTube",
+    href: "https://youtube.com/billiq",
     icon: <Youtube className="h-5 w-5" aria-hidden="true" />,
-    ariaLabel: 'Watch Billiq videos on YouTube',
+    ariaLabel: "Watch Billiq videos on YouTube",
   },
 ];
 

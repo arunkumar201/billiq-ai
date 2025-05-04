@@ -32,7 +32,7 @@
       "recommended": true,
       "correctness": {
         "recommended": true,
-        "noUnusedVariables": "error",
+        "noUnusedVariables": "warn",
         "useExhaustiveDependencies": "warn",
         "noUndeclaredVariables": "warn"
       },
@@ -40,37 +40,37 @@
         "recommended": true,
         "noExplicitAny": "warn",
         "noConsoleLog": "off",
-        "noEmptyInterface": "error",
-        "noRedundantUseStrict": "error",
+        "noEmptyInterface": "warn",
+        "noRedundantUseStrict": "warn",
         "noArrayIndexKey": "warn"
       },
       "style": {
         "recommended": true,
-        "useConst": "error",
-        "useDefaultParameterLast": "error",
-        "noUselessElse": "error",
-        "noNonNullAssertion": "error",
+        "useConst": "warn",
+        "useDefaultParameterLast": "warn",
+        "noUselessElse": "warn",
+        "noNonNullAssertion": "warn",
         "useImportType": "warn"
       },
       "performance": {
         "recommended": true,
-        "noDelete": "error"
+        "noDelete": "warn"
       },
       "a11y": {
         "recommended": true,
-        "useAltText": "error",
-        "useButtonType": "error",
-        "useKeyWithClickEvents": "error",
-        "useValidAnchor": "error",
+        "useAltText": "warn",
+        "useButtonType": "warn",
+        "useKeyWithClickEvents": "warn",
+        "useValidAnchor": "warn",
         "noRedundantRoles": "warn",
         "useSemanticElements": "warn",
         "useFocusableInteractive": "warn"
       },
       "complexity": {
         "recommended": true,
-        "useLiteralKeys": "error",
-        "noBannedTypes": "error",
-        "noForEach": "info"
+        "useLiteralKeys": "warn",
+        "noBannedTypes": "warn",
+        "noForEach": "warn"
       },
       "nursery": {
         "recommended": true

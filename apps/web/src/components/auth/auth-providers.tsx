@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Button } from '@billiq/ui/components/index';
-import { Github } from 'lucide-react';
+import { Button } from "@billiq/ui/components/index";
+import { Github } from "lucide-react";
 
 export interface AuthProvidersProps {
   onProviderClick: (providerId: string) => void;
@@ -15,7 +15,7 @@ export function AuthProviders({ onProviderClick, disabled = false }: AuthProvide
         type="button"
         variant="outline"
         className="flex h-11 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-        onClick={() => onProviderClick('github')}
+        onClick={() => onProviderClick("github")}
         disabled={disabled}
       >
         <Github className="mr-2 h-5 w-5" />
@@ -25,7 +25,7 @@ export function AuthProviders({ onProviderClick, disabled = false }: AuthProvide
         type="button"
         variant="outline"
         className="flex h-11 items-center justify-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
-        onClick={() => onProviderClick('google')}
+        onClick={() => onProviderClick("google")}
         disabled={disabled}
       >
         <svg

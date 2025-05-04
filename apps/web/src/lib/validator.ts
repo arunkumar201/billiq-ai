@@ -1,4 +1,4 @@
-import type { z } from 'zod';
+import type { z } from "zod";
 
 type ValidationPair<T> = [T, z.ZodType<T>];
 
@@ -18,7 +18,7 @@ export function validateInputs<T extends ValidationPair<any>[]>(
           100,
         )} and ${JSON.stringify(schema)}`,
       );
-      throw new Error('Validation failed');
+      throw new Error("Validation failed");
     }
     parsedData.push(inputValidation.data);
   }

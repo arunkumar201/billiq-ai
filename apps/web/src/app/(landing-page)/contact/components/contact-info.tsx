@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import { Building, Mail, Phone } from 'lucide-react';
-import { SocialLinks } from './social-links';
+import { motion } from "framer-motion";
+import { Building, Mail, Phone } from "lucide-react";
+import { SocialLinks } from "./social-links";
 
 export function ContactInfo() {
   return (

@@ -52,7 +52,8 @@
   "scripts": {
     "check-types": "tsc --noEmit",
     "lint": "biome check .",
-    "format": "biome format --write ."
+    "format": "biome format",
+    "format:write": "biome format --write ."
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",

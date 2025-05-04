@@ -11,10 +11,15 @@
         "noNonNullAssertion": "off"
       },
       "suspicious": {
-        "noImplicitAnyLet": "off"
+        "noImplicitAnyLet": "off",
+        "noArrayIndexKey": "warn",
+        "noExplicitAny": "warn"
       },
       "a11y": {
         "noSvgWithoutTitle": "off"
+      },
+      "security": {
+        "noDangerouslySetInnerHtml": "warn"
       }
     }
   }

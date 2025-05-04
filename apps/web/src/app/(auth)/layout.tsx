@@ -1,8 +1,8 @@
-import { AuthLayout } from '@/components/auth/auth-layout';
-import { auth } from '@/lib/auth';
-import { headers } from 'next/headers';
-import { redirect } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { AuthLayout } from "@/components/auth/auth-layout";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import type { ReactNode } from "react";
 
 type AuthRootLayoutProps = {
   children: ReactNode;
@@ -14,7 +14,7 @@ export default async function AuthRootLayout({ children }: AuthRootLayoutProps) 
   });
 
   if (session) {
-    return redirect('/dashboard');
+    return redirect("/dashboard");
   }
 
   return (

@@ -1,12 +1,12 @@
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'About Us',
+  title: "About Us",
   description:
-    'Learn about the Billiq team, our mission, and our vision for the future of billing and invoicing',
+    "Learn about the Billiq team, our mission, and our vision for the future of billing and invoicing",
 };
 
 interface TeamMember {
@@ -20,32 +20,32 @@ export default function AboutPage() {
   // Sample team members - would be replaced with actual data
   const teamMembers: TeamMember[] = [
     {
-      name: 'Jane Smith',
-      role: 'CEO & Co-Founder',
-      bio: 'Prior to founding Billiq, Jane was a fintech executive with over 15 years of experience in payment processing systems.',
+      name: "Jane Smith",
+      role: "CEO & Co-Founder",
+      bio: "Prior to founding Billiq, Jane was a fintech executive with over 15 years of experience in payment processing systems.",
       imageSrc:
-        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
     },
     {
-      name: 'David Chen',
-      role: 'CTO & Co-Founder',
-      bio: 'David brings over a decade of engineering leadership from top tech companies, with expertise in AI and machine learning.',
+      name: "David Chen",
+      role: "CTO & Co-Founder",
+      bio: "David brings over a decade of engineering leadership from top tech companies, with expertise in AI and machine learning.",
       imageSrc:
-        'https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+        "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
     },
     {
-      name: 'Sarah Johnson',
-      role: 'Head of Product',
-      bio: 'Sarah is passionate about creating intuitive user experiences. She previously led product teams at several successful SaaS startups.',
+      name: "Sarah Johnson",
+      role: "Head of Product",
+      bio: "Sarah is passionate about creating intuitive user experiences. She previously led product teams at several successful SaaS startups.",
       imageSrc:
-        'https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+        "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
     },
     {
-      name: 'Michael Rodriguez',
-      role: 'VP of Engineering',
-      bio: 'Michael oversees our engineering teams with a focus on building scalable, reliable systems that can handle the complexities of modern billing.',
+      name: "Michael Rodriguez",
+      role: "VP of Engineering",
+      bio: "Michael oversees our engineering teams with a focus on building scalable, reliable systems that can handle the complexities of modern billing.",
       imageSrc:
-        'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80',
+        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80",
     },
   ];
 
@@ -141,40 +141,40 @@ export default function AboutPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                title: 'Customer Obsession',
+                title: "Customer Obsession",
                 description:
-                  'We start with the customer and work backwards, striving to earn and maintain their trust in everything we do.',
-                icon: '🧭',
+                  "We start with the customer and work backwards, striving to earn and maintain their trust in everything we do.",
+                icon: "🧭",
               },
               {
-                title: 'Innovation',
+                title: "Innovation",
                 description:
-                  'We constantly challenge ourselves to push boundaries and find better ways to solve problems through technology.',
-                icon: '💡',
+                  "We constantly challenge ourselves to push boundaries and find better ways to solve problems through technology.",
+                icon: "💡",
               },
               {
-                title: 'Simplicity',
+                title: "Simplicity",
                 description:
-                  'We believe in making complex processes simple and intuitive, so our users can focus on what matters most.',
-                icon: '✨',
+                  "We believe in making complex processes simple and intuitive, so our users can focus on what matters most.",
+                icon: "✨",
               },
               {
-                title: 'Integrity',
+                title: "Integrity",
                 description:
                   "We are honest, transparent, and committed to doing what's best for our customers and our company.",
-                icon: '🤝',
+                icon: "🤝",
               },
               {
-                title: 'Excellence',
+                title: "Excellence",
                 description:
-                  'We hold ourselves to high standards and take pride in our work, continuously improving our product and ourselves.',
-                icon: '🏆',
+                  "We hold ourselves to high standards and take pride in our work, continuously improving our product and ourselves.",
+                icon: "🏆",
               },
               {
-                title: 'Inclusivity',
+                title: "Inclusivity",
                 description:
-                  'We value diverse perspectives and create products that are accessible and useful for businesses of all sizes and backgrounds.',
-                icon: '🌍',
+                  "We value diverse perspectives and create products that are accessible and useful for businesses of all sizes and backgrounds.",
+                icon: "🌍",
               },
             ].map((value, i) => (
               <div

@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Cookie Policy',
-  description: 'Cookie Policy for Billiq - How we use cookies and similar technologies',
+  title: "Cookie Policy",
+  description: "Cookie Policy for Billiq - How we use cookies and similar technologies",
 };
 
 export default function CookiePolicyPage() {
@@ -20,11 +20,11 @@ export default function CookiePolicyPage() {
             Cookie Policy
           </h1>
           <p className="text-muted-foreground mb-10">
-            Last updated:{' '}
-            {new Date().toLocaleDateString('en-US', {
-              month: 'long',
-              day: 'numeric',
-              year: 'numeric',
+            Last updated:{" "}
+            {new Date().toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
             })}
           </p>
 
@@ -111,7 +111,7 @@ export default function CookiePolicyPage() {
             <h2>Contact Us</h2>
             <p>
               If you have any questions about our use of cookies or other technologies, please email
-              us at{' '}
+              us at{" "}
               <a
                 href="mailto:privacy@billiq.ai"
                 className="text-primary hover:text-primary/80 underline"

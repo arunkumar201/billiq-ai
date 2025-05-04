@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
-import { motion, useScroll } from 'framer-motion';
-import { useRef } from 'react';
+import { motion, useScroll } from "framer-motion";
+import { useRef } from "react";
 
 export function HeroAnimation() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start start', 'end start'],
+    offset: ["start start", "end start"],
   });
 
   // Floating animation for the 3D effect
@@ -18,8 +18,8 @@ export function HeroAnimation() {
       transition: {
         duration: 6,
         repeat: Number.POSITIVE_INFINITY,
-        repeatType: 'reverse' as const,
-        ease: 'easeInOut',
+        repeatType: "reverse" as const,
+        ease: "easeInOut",
       },
     },
   };
@@ -122,7 +122,7 @@ export function HeroAnimation() {
           transition={{
             duration: 6,
             repeat: Number.POSITIVE_INFINITY,
-            ease: 'easeInOut',
+            ease: "easeInOut",
           }}
           className="absolute top-6 right-4 w-16 h-16 rounded-lg bg-blue-500/20 blur-md -z-10"
         />
@@ -135,7 +135,7 @@ export function HeroAnimation() {
           transition={{
             duration: 8,
             repeat: Number.POSITIVE_INFINITY,
-            ease: 'easeInOut',
+            ease: "easeInOut",
           }}
           className="absolute bottom-6 left-4 w-20 h-20 rounded-full bg-primary/20 blur-md -z-10"
         />

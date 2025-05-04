@@ -1,10 +1,10 @@
-import { AuthHeader } from '@/components/auth/auth-header';
-import { ForgotPasswordForm } from '@/components/auth/forgot-password-form';
-import type { Metadata } from 'next';
+import { AuthHeader } from "@/components/auth/auth-header";
+import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Forgot Password | BillIQ',
-  description: 'Reset your password',
+  title: "Forgot Password | BillIQ",
+  description: "Reset your password",
 };
 
 export default function ForgotPasswordPage() {

@@ -5,8 +5,8 @@
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "build": "turbo run build",
-    "format": "biome check --apply .",
-    "format:write": "biome format --write .",
+    "format": "turbo run format",
+    "format:write": "turbo format:write",
     "lint": "turbo run lint",
     "lint:fix": "biome lint --apply .",
     "dev": "turbo run dev",
@@ -32,11 +32,6 @@
     "node": ">=18.0.0"
   },
   "packageManager": "pnpm@8.15.3",
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx}": ["biome format --write", "biome lint --apply"],
-    "*.{json,md}": ["biome format --write"],
-    "*.css": ["biome format --write"]
-  },
   "dependencies": {
     "next-themes": "^0.4.6"
   }

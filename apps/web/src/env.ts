@@ -1,5 +1,5 @@
-import { createEnv } from '@t3-oss/env-nextjs';
-import { z } from 'zod';
+import { createEnv } from "@t3-oss/env-nextjs";
+import { z } from "zod";
 
 const server = {
   BETTER_AUTH_SECRET: z.string().min(1),
@@ -12,7 +12,7 @@ const server = {
 
 const client = {
   NEXT_PUBLIC_WEB_URL: z.string().min(1).url(),
-  NEXT_PUBLIC_NODE_ENV: z.enum(['development', 'production', 'test']),
+  NEXT_PUBLIC_NODE_ENV: z.enum(["development", "production", "test"]),
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string().min(1),
   NEXT_PUBLIC_API_URL: z.string().min(1).url(),
 } as const;
@@ -30,7 +30,7 @@ export const env = createEnv({
     GITHUB_CLIENT_SECRET: process.env.GITHUB_CLIENT_SECRET,
     NEXT_PUBLIC_NODE_ENV: process.env.NEXT_PUBLIC_NODE_ENV
       ? process.env.NEXT_PUBLIC_NODE_ENV
-      : 'development',
+      : "development",
     NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
   },

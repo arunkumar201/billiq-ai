@@ -1,1 +1,1 @@
-console.log('auth-queries');
+console.log("auth-queries");

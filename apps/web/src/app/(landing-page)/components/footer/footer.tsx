@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { Button } from '@billiq/ui/button';
-import { Input } from '@billiq/ui/input';
-import { motion } from 'framer-motion';
-import { Github, Linkedin, Mail, Twitter } from 'lucide-react';
-import Link from 'next/link';
+import { Button } from "@billiq/ui/button";
+import { Input } from "@billiq/ui/input";
+import { motion } from "framer-motion";
+import { Github, Linkedin, Mail, Twitter } from "lucide-react";
+import Link from "next/link";
 
 interface FooterProps {
   companyName: string;
@@ -45,8 +45,8 @@ export function Footer({ companyName, socialLinks, links }: FooterProps) {
     initial: { scale: 1 },
     hover: {
       scale: 1.1,
-      boxShadow: '0 0 12px rgba(var(--primary) / 0.3)',
-      transition: { type: 'spring', stiffness: 400, damping: 10 },
+      boxShadow: "0 0 12px rgba(var(--primary) / 0.3)",
+      transition: { type: "spring", stiffness: 400, damping: 10 },
     },
   };
 
@@ -62,7 +62,7 @@ export function Footer({ companyName, socialLinks, links }: FooterProps) {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
+          viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
           className="grid gap-10 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5"
         >
@@ -71,7 +71,7 @@ export function Footer({ companyName, socialLinks, links }: FooterProps) {
             variants={fadeInUp}
             initial="initial"
             whileInView="animate"
-            viewport={{ once: true, margin: '-100px' }}
+            viewport={{ once: true, margin: "-100px" }}
             className="space-y-5"
           >
             <Link href="/" className="inline-block">
@@ -169,7 +169,7 @@ export function Footer({ companyName, socialLinks, links }: FooterProps) {
               variants={fadeInUp}
               initial="initial"
               whileInView="animate"
-              viewport={{ once: true, margin: '-100px' }}
+              viewport={{ once: true, margin: "-100px" }}
               className="space-y-5"
             >
               <h4 className="font-medium text-sm text-foreground/90">{group.title}</h4>
@@ -178,12 +178,12 @@ export function Footer({ companyName, socialLinks, links }: FooterProps) {
                   <motion.li
                     key={link.href}
                     whileHover={{ x: 5 }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   >
                     <Link
                       href={link.href}
-                      target={link.external ? '_blank' : undefined}
-                      rel={link.external ? 'noopener noreferrer' : undefined}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
                       className="text-muted-foreground hover:text-primary transition-colors duration-200"
                     >
                       {link.title}
@@ -199,7 +199,7 @@ export function Footer({ companyName, socialLinks, links }: FooterProps) {
             variants={fadeInUp}
             initial="initial"
             whileInView="animate"
-            viewport={{ once: true, margin: '-100px' }}
+            viewport={{ once: true, margin: "-100px" }}
             className="space-y-5"
           >
             <h4 className="font-medium text-sm text-foreground/90">Stay Updated</h4>
@@ -232,7 +232,7 @@ export function Footer({ companyName, socialLinks, links }: FooterProps) {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.5 }}
-          viewport={{ once: true, margin: '-100px' }}
+          viewport={{ once: true, margin: "-100px" }}
           className="mt-16 border-t pt-8"
         >
           <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">

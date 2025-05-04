@@ -1,23 +1,23 @@
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import { ArrowRight } from 'lucide-react';
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import { ArrowRight } from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Features | Billiq',
+  title: "Features | Billiq",
   description:
-    'Explore the powerful features that make Billiq the leading AI-powered billing platform for modern businesses.',
+    "Explore the powerful features that make Billiq the leading AI-powered billing platform for modern businesses.",
   openGraph: {
-    title: 'Billiq Features | Streamline Your Billing Process',
+    title: "Billiq Features | Streamline Your Billing Process",
     description:
       "Discover how Billiq's AI-powered features can help you automate and optimize your billing workflow.",
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80',
+        url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: 'Billiq Features',
+        alt: "Billiq Features",
       },
     ],
   },
@@ -26,51 +26,51 @@ export const metadata: Metadata = {
 export default function FeaturesPage() {
   const features = [
     {
-      title: 'AI-Powered Invoice Generation',
+      title: "AI-Powered Invoice Generation",
       description:
-        'Generate accurate invoices in seconds using our advanced AI that learns from your business patterns.',
-      icon: '/icons/features/ai.svg',
+        "Generate accurate invoices in seconds using our advanced AI that learns from your business patterns.",
+      icon: "/icons/features/ai.svg",
       image:
-        'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80',
+        "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80",
     },
     {
-      title: 'Automated Payment Reminders',
+      title: "Automated Payment Reminders",
       description:
-        'Never chase late payments again. Schedule personalized payment reminders that get results.',
-      icon: '/icons/features/automation.svg',
+        "Never chase late payments again. Schedule personalized payment reminders that get results.",
+      icon: "/icons/features/automation.svg",
       image:
-        'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&q=80',
+        "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&q=80",
     },
     {
-      title: 'Multi-Currency Support',
+      title: "Multi-Currency Support",
       description:
-        'Bill clients globally with support for 135+ currencies and automatic exchange rate calculations.',
-      icon: '/icons/features/globe.svg',
+        "Bill clients globally with support for 135+ currencies and automatic exchange rate calculations.",
+      icon: "/icons/features/globe.svg",
       image:
-        'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80',
+        "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80",
     },
     {
-      title: 'Advanced Analytics Dashboard',
+      title: "Advanced Analytics Dashboard",
       description:
-        'Gain valuable insights into your cash flow, revenue trends, and client payment behaviors.',
-      icon: '/icons/features/analytics.svg',
-      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80',
+        "Gain valuable insights into your cash flow, revenue trends, and client payment behaviors.",
+      icon: "/icons/features/analytics.svg",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80",
     },
     {
-      title: 'Seamless Integrations',
+      title: "Seamless Integrations",
       description:
-        'Connect with your favorite tools including QuickBooks, Xero, Stripe, PayPal, and more.',
-      icon: '/icons/features/integration.svg',
+        "Connect with your favorite tools including QuickBooks, Xero, Stripe, PayPal, and more.",
+      icon: "/icons/features/integration.svg",
       image:
-        'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80',
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80",
     },
     {
-      title: 'Client Portal',
+      title: "Client Portal",
       description:
-        'Provide a professional experience for your clients with a dedicated portal for invoices and payments.',
-      icon: '/icons/features/portal.svg',
+        "Provide a professional experience for your clients with a dedicated portal for invoices and payments.",
+      icon: "/icons/features/portal.svg",
       image:
-        'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80',
+        "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80",
     },
   ];
 
@@ -111,7 +111,7 @@ export default function FeaturesPage() {
             <div
               key={feature.title}
               className={`flex flex-col ${
-                index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                index % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"
               } gap-10 lg:gap-16 items-center`}
             >
               <div className="flex-1 lg:max-w-xl">

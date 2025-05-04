@@ -1,5 +1,5 @@
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import { Input } from '@billiq/ui/input';
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import { Input } from "@billiq/ui/input";
 import {
   ArrowRight,
   BookOpen,
@@ -9,25 +9,25 @@ import {
   Search,
   Settings,
   Zap,
-} from 'lucide-react';
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+} from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Documentation | Billiq',
+  title: "Documentation | Billiq",
   description:
     "Comprehensive guides and references to help you get the most out of Billiq's features and capabilities.",
   openGraph: {
-    title: 'Billiq Documentation | Guides & Tutorials',
+    title: "Billiq Documentation | Guides & Tutorials",
     description:
-      'Learn how to use Billiq effectively with our detailed documentation, guides, and tutorials.',
+      "Learn how to use Billiq effectively with our detailed documentation, guides, and tutorials.",
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1512314889357-e157c22f938d?auto=format&fit=crop&q=80',
+        url: "https://images.unsplash.com/photo-1512314889357-e157c22f938d?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: 'Billiq Documentation',
+        alt: "Billiq Documentation",
       },
     ],
   },
@@ -37,134 +37,134 @@ export default function DocumentationPage() {
   // Document categories
   const categories = [
     {
-      title: 'Getting Started',
-      description: 'Set up your account and learn the basics of Billiq',
+      title: "Getting Started",
+      description: "Set up your account and learn the basics of Billiq",
       icon: <Zap className="h-5 w-5" />,
       guides: [
         {
-          title: 'Creating Your Account',
-          description: 'Step-by-step guide to setting up your Billiq account',
-          link: '/documentation/getting-started/creating-account',
+          title: "Creating Your Account",
+          description: "Step-by-step guide to setting up your Billiq account",
+          link: "/documentation/getting-started/creating-account",
         },
         {
-          title: 'Dashboard Overview',
-          description: 'Learn about the key features of the Billiq dashboard',
-          link: '/documentation/getting-started/dashboard-overview',
+          title: "Dashboard Overview",
+          description: "Learn about the key features of the Billiq dashboard",
+          link: "/documentation/getting-started/dashboard-overview",
         },
         {
-          title: 'Adding Your First Client',
-          description: 'How to add and manage client information',
-          link: '/documentation/getting-started/adding-clients',
+          title: "Adding Your First Client",
+          description: "How to add and manage client information",
+          link: "/documentation/getting-started/adding-clients",
         },
       ],
     },
     {
-      title: 'Invoicing',
-      description: 'Everything you need to know about creating and managing invoices',
+      title: "Invoicing",
+      description: "Everything you need to know about creating and managing invoices",
       icon: <FileText className="h-5 w-5" />,
       guides: [
         {
-          title: 'Creating Invoices',
-          description: 'Learn how to create professional invoices in minutes',
-          link: '/documentation/invoicing/creating-invoices',
+          title: "Creating Invoices",
+          description: "Learn how to create professional invoices in minutes",
+          link: "/documentation/invoicing/creating-invoices",
         },
         {
-          title: 'Customizing Templates',
-          description: 'Personalize your invoice templates with your branding',
-          link: '/documentation/invoicing/customizing-templates',
+          title: "Customizing Templates",
+          description: "Personalize your invoice templates with your branding",
+          link: "/documentation/invoicing/customizing-templates",
         },
         {
-          title: 'Recurring Invoices',
-          description: 'Set up automatic billing for recurring services',
-          link: '/documentation/invoicing/recurring-invoices',
+          title: "Recurring Invoices",
+          description: "Set up automatic billing for recurring services",
+          link: "/documentation/invoicing/recurring-invoices",
         },
       ],
     },
     {
-      title: 'Payments',
-      description: 'Process and manage payments efficiently',
+      title: "Payments",
+      description: "Process and manage payments efficiently",
       icon: <LayoutGrid className="h-5 w-5" />,
       guides: [
         {
-          title: 'Payment Methods',
-          description: 'Configure the payment options available to your clients',
-          link: '/documentation/payments/payment-methods',
+          title: "Payment Methods",
+          description: "Configure the payment options available to your clients",
+          link: "/documentation/payments/payment-methods",
         },
         {
-          title: 'Payment Reminders',
-          description: 'Set up automated reminders for overdue payments',
-          link: '/documentation/payments/payment-reminders',
+          title: "Payment Reminders",
+          description: "Set up automated reminders for overdue payments",
+          link: "/documentation/payments/payment-reminders",
         },
         {
-          title: 'Payment Processing',
-          description: 'Understand how payment processing works with Billiq',
-          link: '/documentation/payments/payment-processing',
+          title: "Payment Processing",
+          description: "Understand how payment processing works with Billiq",
+          link: "/documentation/payments/payment-processing",
         },
       ],
     },
     {
-      title: 'Reporting',
-      description: 'Generate insights from your billing data',
+      title: "Reporting",
+      description: "Generate insights from your billing data",
       icon: <LayoutGrid className="h-5 w-5" />,
       guides: [
         {
-          title: 'Financial Reports',
-          description: 'Learn about the financial reports available in Billiq',
-          link: '/documentation/reporting/financial-reports',
+          title: "Financial Reports",
+          description: "Learn about the financial reports available in Billiq",
+          link: "/documentation/reporting/financial-reports",
         },
         {
-          title: 'Custom Reports',
-          description: 'Create custom reports tailored to your business needs',
-          link: '/documentation/reporting/custom-reports',
+          title: "Custom Reports",
+          description: "Create custom reports tailored to your business needs",
+          link: "/documentation/reporting/custom-reports",
         },
         {
-          title: 'Exporting Data',
-          description: 'Export your billing data for external analysis',
-          link: '/documentation/reporting/exporting-data',
+          title: "Exporting Data",
+          description: "Export your billing data for external analysis",
+          link: "/documentation/reporting/exporting-data",
         },
       ],
     },
     {
-      title: 'Account Settings',
-      description: 'Configure your Billiq account to suit your business',
+      title: "Account Settings",
+      description: "Configure your Billiq account to suit your business",
       icon: <Settings className="h-5 w-5" />,
       guides: [
         {
-          title: 'User Management',
-          description: 'Add and manage users with different access levels',
-          link: '/documentation/settings/user-management',
+          title: "User Management",
+          description: "Add and manage users with different access levels",
+          link: "/documentation/settings/user-management",
         },
         {
-          title: 'Business Profile',
-          description: 'Update your business information and branding',
-          link: '/documentation/settings/business-profile',
+          title: "Business Profile",
+          description: "Update your business information and branding",
+          link: "/documentation/settings/business-profile",
         },
         {
-          title: 'Notifications',
-          description: 'Configure email and in-app notifications',
-          link: '/documentation/settings/notifications',
+          title: "Notifications",
+          description: "Configure email and in-app notifications",
+          link: "/documentation/settings/notifications",
         },
       ],
     },
     {
-      title: 'Integrations',
-      description: 'Connect Billiq with your favorite tools',
+      title: "Integrations",
+      description: "Connect Billiq with your favorite tools",
       icon: <Code className="h-5 w-5" />,
       guides: [
         {
-          title: 'Accounting Software',
-          description: 'Integrate with QuickBooks, Xero, and other accounting tools',
-          link: '/documentation/integrations/accounting-software',
+          title: "Accounting Software",
+          description: "Integrate with QuickBooks, Xero, and other accounting tools",
+          link: "/documentation/integrations/accounting-software",
         },
         {
-          title: 'Payment Gateways',
-          description: 'Connect with Stripe, PayPal, and other payment processors',
-          link: '/documentation/integrations/payment-gateways',
+          title: "Payment Gateways",
+          description: "Connect with Stripe, PayPal, and other payment processors",
+          link: "/documentation/integrations/payment-gateways",
         },
         {
-          title: 'CRM Systems',
-          description: 'Sync client data with your CRM system',
-          link: '/documentation/integrations/crm-systems',
+          title: "CRM Systems",
+          description: "Sync client data with your CRM system",
+          link: "/documentation/integrations/crm-systems",
         },
       ],
     },
@@ -172,29 +172,29 @@ export default function DocumentationPage() {
 
   const popularTopics = [
     {
-      title: 'Getting Started with Billiq',
-      description: 'Learn the basics of setting up your account and creating your first invoice',
-      link: '/documentation/getting-started',
+      title: "Getting Started with Billiq",
+      description: "Learn the basics of setting up your account and creating your first invoice",
+      link: "/documentation/getting-started",
     },
     {
-      title: 'API Authentication',
-      description: 'How to authenticate with the Billiq API and manage API keys',
-      link: '/documentation/api-authentication',
+      title: "API Authentication",
+      description: "How to authenticate with the Billiq API and manage API keys",
+      link: "/documentation/api-authentication",
     },
     {
-      title: 'Setting Up Recurring Billing',
-      description: 'Configure automated recurring invoices for your subscription clients',
-      link: '/documentation/recurring-billing',
+      title: "Setting Up Recurring Billing",
+      description: "Configure automated recurring invoices for your subscription clients",
+      link: "/documentation/recurring-billing",
     },
     {
-      title: 'Custom Invoice Templates',
-      description: 'Create and customize invoice templates to match your brand',
-      link: '/documentation/invoice-templates',
+      title: "Custom Invoice Templates",
+      description: "Create and customize invoice templates to match your brand",
+      link: "/documentation/invoice-templates",
     },
     {
-      title: 'Stripe Integration Guide',
-      description: 'Connect your Stripe account to process payments through Billiq',
-      link: '/documentation/stripe-integration',
+      title: "Stripe Integration Guide",
+      description: "Connect your Stripe account to process payments through Billiq",
+      link: "/documentation/stripe-integration",
     },
   ];
 
@@ -268,7 +268,7 @@ export default function DocumentationPage() {
               </div>
 
               <Link
-                href={`/documentation/${category.title.toLowerCase().replace(/\s+/g, '-')}`}
+                href={`/documentation/${category.title.toLowerCase().replace(/\s+/g, "-")}`}
                 className="inline-flex items-center text-primary hover:underline"
               >
                 View all guides <ArrowRight className="ml-2 h-4 w-4" />

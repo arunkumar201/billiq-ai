@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Button } from '@billiq/ui/button';
+import { Button } from "@billiq/ui/button";
 import {
   Card,
   CardContent,
@@ -8,9 +8,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@billiq/ui/card';
-import { motion } from 'framer-motion';
-import { Check } from 'lucide-react';
+} from "@billiq/ui/card";
+import { motion } from "framer-motion";
+import { Check } from "lucide-react";
 
 export interface PricingTier {
   name: string;
@@ -89,7 +89,7 @@ export function Pricing({ title, subtitle, tiers }: PricingProps) {
           <motion.div key={tier.name} variants={itemVariants}>
             <Card
               className={`relative h-full overflow-hidden ${
-                tier.highlighted ? 'border-primary shadow-lg' : 'bg-card/50 backdrop-blur-sm'
+                tier.highlighted ? "border-primary shadow-lg" : "bg-card/50 backdrop-blur-sm"
               }`}
             >
               {tier.highlighted && (
@@ -119,7 +119,7 @@ export function Pricing({ title, subtitle, tiers }: PricingProps) {
                 <Button
                   size="lg"
                   className="w-full"
-                  variant={tier.highlighted ? 'default' : 'outline'}
+                  variant={tier.highlighted ? "default" : "outline"}
                   asChild
                 >
                   <a href={tier.cta.href}>{tier.cta.text}</a>

@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { Button } from '@billiq/ui/button';
-import { DotPattern, Sparkles } from '@billiq/ui/components/ui/colorful-theme';
-import { motion } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
-import Link from 'next/link';
-import { HeroAnimation } from './hero-animation';
+import { Button } from "@billiq/ui/button";
+import { DotPattern, Sparkles } from "@billiq/ui/components/ui/colorful-theme";
+import { motion } from "framer-motion";
+import { CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { HeroAnimation } from "./hero-animation";
 
 interface HeroProps {
   title: string;
@@ -22,13 +22,13 @@ interface HeroProps {
 
 export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
   const benefits = [
-    { id: 'no-cc', text: 'No credit card required' },
-    { id: 'trial', text: '14-day free trial' },
-    { id: 'cancel', text: 'Cancel anytime' },
+    { id: "no-cc", text: "No credit card required" },
+    { id: "trial", text: "14-day free trial" },
+    { id: "cancel", text: "Cancel anytime" },
   ];
 
   // Animated text highlighting
-  const titleWords = title.split(' ');
+  const titleWords = title.split(" ");
 
   return (
     <section className="relative overflow-hidden py-24 sm:py-32">
@@ -56,25 +56,25 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.5,
-                  ease: 'easeOut',
+                  ease: "easeOut",
                 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6"
               >
                 {titleWords.map((word, i) => (
                   <motion.span
                     key={`word-${i}`}
-                    className={i === 0 || i === 3 ? 'inline-block relative' : 'inline-block'}
+                    className={i === 0 || i === 3 ? "inline-block relative" : "inline-block"}
                   >
                     {i === 0 || i === 3 ? (
                       <span className="relative">
-                        {word}{' '}
+                        {word}{" "}
                         <motion.span
-                          initial={{ width: '0%' }}
-                          animate={{ width: '100%' }}
+                          initial={{ width: "0%" }}
+                          animate={{ width: "100%" }}
                           transition={{
                             delay: 0.5 + i * 0.1,
                             duration: 0.8,
-                            ease: 'easeInOut',
+                            ease: "easeInOut",
                           }}
                           className="absolute bottom-2 left-0 h-3 bg-primary/20 -z-10 rounded-sm"
                         />
@@ -93,7 +93,7 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
               transition={{
                 duration: 0.5,
                 delay: 0.3,
-                ease: 'easeOut',
+                ease: "easeOut",
               }}
               className="text-xl text-muted-foreground mb-8 leading-relaxed"
             >
@@ -106,7 +106,7 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
               transition={{
                 duration: 0.5,
                 delay: 0.4,
-                ease: 'easeOut',
+                ease: "easeOut",
               }}
               className="flex flex-wrap gap-4 mb-8"
             >
@@ -115,9 +115,9 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
                   <span className="relative z-10">{primaryCta.text}</span>
                   <motion.span
                     className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-chart-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    initial={{ x: '-100%' }}
-                    whileHover={{ x: '0%' }}
-                    transition={{ duration: 0.4, ease: 'easeInOut' }}
+                    initial={{ x: "-100%" }}
+                    whileHover={{ x: "0%" }}
+                    transition={{ duration: 0.4, ease: "easeInOut" }}
                   />
                 </Link>
               </Button>
@@ -127,9 +127,9 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
                     <span className="relative z-10">{secondaryCta.text}</span>
                     <motion.span
                       className="absolute inset-0 bg-gradient-to-tl from-accent/20 via-transparent to-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                      initial={{ y: '100%' }}
-                      whileHover={{ y: '0%' }}
-                      transition={{ duration: 0.4, ease: 'easeInOut' }}
+                      initial={{ y: "100%" }}
+                      whileHover={{ y: "0%" }}
+                      transition={{ duration: 0.4, ease: "easeInOut" }}
                     />
                   </Link>
                 </Button>
@@ -142,7 +142,7 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
               transition={{
                 duration: 0.5,
                 delay: 0.6,
-                ease: 'easeOut',
+                ease: "easeOut",
               }}
               className="flex flex-wrap gap-6"
             >

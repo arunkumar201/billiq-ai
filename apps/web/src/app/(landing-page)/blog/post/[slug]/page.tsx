@@ -1,9 +1,9 @@
-import { Button } from '@billiq/ui/button';
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import { CalendarIcon, ChevronLeft, Copy, Facebook, Linkedin, Twitter } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { Button } from "@billiq/ui/button";
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import { CalendarIcon, ChevronLeft, Copy, Facebook, Linkedin, Twitter } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 type BlogPost = {
   id: string;
@@ -26,11 +26,11 @@ type BlogPost = {
 // Sample blog posts data
 const blogPosts: BlogPost[] = [
   {
-    id: '1',
-    slug: 'introducing-ai-powered-invoice-generation',
-    title: 'Introducing AI-Powered Invoice Generation in Billiq',
+    id: "1",
+    slug: "introducing-ai-powered-invoice-generation",
+    title: "Introducing AI-Powered Invoice Generation in Billiq",
     excerpt:
-      'Learn how our new AI capabilities can revolutionize your invoicing workflow with automated data extraction and smart suggestions.',
+      "Learn how our new AI capabilities can revolutionize your invoicing workflow with automated data extraction and smart suggestions.",
     content: `
       <p>Today, we're excited to announce the launch of our new AI-powered invoice generation feature in Billiq. This groundbreaking addition to our platform will help businesses of all sizes streamline their invoicing processes, reduce errors, and save valuable time.</p>
       
@@ -125,24 +125,24 @@ const blogPosts: BlogPost[] = [
       <p>We're excited to see how these tools will help our customers save time, reduce errors, and get paid faster. As always, we welcome your feedback as you start using these new features.</p>
     `,
     coverImage:
-      'https://images.unsplash.com/photo-1633613286991-611fe299c4be?auto=format&fit=crop&q=80',
-    publishedAt: '2023-10-15',
+      "https://images.unsplash.com/photo-1633613286991-611fe299c4be?auto=format&fit=crop&q=80",
+    publishedAt: "2023-10-15",
     author: {
-      name: 'Michael Chen',
+      name: "Michael Chen",
       avatar:
-        'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80',
-      title: 'Product Manager',
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80",
+      title: "Product Manager",
     },
-    readTime: '6 min read',
-    category: 'Product Updates',
-    tags: ['AI', 'Invoicing', 'Product Update', 'Automation'],
+    readTime: "6 min read",
+    category: "Product Updates",
+    tags: ["AI", "Invoicing", "Product Update", "Automation"],
   },
   {
-    id: '2',
-    slug: 'maximize-cash-flow-with-automated-payment-reminders',
-    title: 'Maximize Cash Flow with Automated Payment Reminders',
+    id: "2",
+    slug: "maximize-cash-flow-with-automated-payment-reminders",
+    title: "Maximize Cash Flow with Automated Payment Reminders",
     excerpt:
-      'Discover how to set up intelligent payment reminders that reduce late payments and improve your business cash flow.',
+      "Discover how to set up intelligent payment reminders that reduce late payments and improve your business cash flow.",
     content: `
       <p>Cash flow is the lifeblood of any business, and late payments can seriously disrupt your operations and growth plans. At Billiq, we've developed powerful automated payment reminder features to help you get paid faster without the awkward follow-up conversations.</p>
       
@@ -272,17 +272,17 @@ const blogPosts: BlogPost[] = [
       <p>Need help setting up your payment reminders? Our support team is available to walk you through the process – just <a href="/support">contact us</a> to schedule a quick setup session.</p>
     `,
     coverImage:
-      'https://images.unsplash.com/photo-1434626881859-194d67b2b86f?auto=format&fit=crop&q=80',
-    publishedAt: '2023-09-28',
+      "https://images.unsplash.com/photo-1434626881859-194d67b2b86f?auto=format&fit=crop&q=80",
+    publishedAt: "2023-09-28",
     author: {
-      name: 'Sophia Martinez',
+      name: "Sophia Martinez",
       avatar:
-        'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80',
-      title: 'Customer Success Manager',
+        "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80",
+      title: "Customer Success Manager",
     },
-    readTime: '8 min read',
-    category: 'Tutorials',
-    tags: ['Payments', 'Automation', 'Cash Flow', 'Tutorials'],
+    readTime: "8 min read",
+    category: "Tutorials",
+    tags: ["Payments", "Automation", "Cash Flow", "Tutorials"],
   },
 ];
 
@@ -295,8 +295,8 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: 'Post Not Found | Billiq Blog',
-      description: 'The requested blog post could not be found.',
+      title: "Post Not Found | Billiq Blog",
+      description: "The requested blog post could not be found.",
     };
   }
 
@@ -306,7 +306,7 @@ export async function generateMetadata({
     openGraph: {
       title: post.title,
       description: post.excerpt,
-      type: 'article',
+      type: "article",
       publishedTime: post.publishedAt,
       authors: [post.author.name],
       images: [
@@ -329,10 +329,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   }
 
   // Format date
-  const publishedDate = new Date(post.publishedAt).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  const publishedDate = new Date(post.publishedAt).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
   });
 
   return (
@@ -419,7 +419,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 {post.tags.map((tag) => (
                   <Link
                     key={tag}
-                    href={`/blog/tag/${tag.toLowerCase().replace(/\s+/g, '-')}`}
+                    href={`/blog/tag/${tag.toLowerCase().replace(/\s+/g, "-")}`}
                     className="px-3 py-1 text-sm rounded-full bg-muted hover:bg-muted/80 transition-colors"
                   >
                     {tag}
@@ -492,10 +492,10 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                   their invoicing and payment processes.
                 </p>
                 <Link
-                  href={`/blog/author/${post.author.name.toLowerCase().replace(/\s+/g, '-')}`}
+                  href={`/blog/author/${post.author.name.toLowerCase().replace(/\s+/g, "-")}`}
                   className="text-primary text-sm font-medium hover:underline"
                 >
-                  View all posts by {post.author.name.split(' ')[0]}
+                  View all posts by {post.author.name.split(" ")[0]}
                 </Link>
               </div>
 

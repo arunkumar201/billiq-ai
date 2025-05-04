@@ -1,5 +1,5 @@
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import { Input } from '@billiq/ui/input';
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import { Input } from "@billiq/ui/input";
 import {
   ArrowRight,
   Book,
@@ -16,24 +16,24 @@ import {
   Search,
   Sparkles,
   Users,
-} from 'lucide-react';
-import type { Metadata } from 'next';
-import Link from 'next/link';
+} from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Support | Billiq',
+  title: "Support | Billiq",
   description:
-    'Get help with your Billiq account. Access customer support, documentation, tutorials, and FAQs.',
+    "Get help with your Billiq account. Access customer support, documentation, tutorials, and FAQs.",
   openGraph: {
-    title: 'Billiq Support | Customer Help Center',
+    title: "Billiq Support | Customer Help Center",
     description:
-      'Get prompt assistance from our dedicated support team. Find answers to common questions or contact us directly.',
+      "Get prompt assistance from our dedicated support team. Find answers to common questions or contact us directly.",
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&q=80',
+        url: "https://images.unsplash.com/photo-1560264280-88b68371db39?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: 'Billiq Support',
+        alt: "Billiq Support",
       },
     ],
   },
@@ -43,92 +43,92 @@ export default function SupportPage() {
   // Support channels
   const supportChannels = [
     {
-      title: 'Help Center',
-      description: 'Browse our knowledge base for answers to common questions',
+      title: "Help Center",
+      description: "Browse our knowledge base for answers to common questions",
       icon: <LifeBuoy className="h-6 w-6" />,
-      link: '/support/help-center',
-      color: 'bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300',
+      link: "/support/help-center",
+      color: "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300",
     },
     {
-      title: 'Email Support',
+      title: "Email Support",
       description: "Send us an email and we'll get back to you within 24 hours",
       icon: <Mail className="h-6 w-6" />,
-      link: 'mailto:support@billiq.ai',
-      color: 'bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300',
+      link: "mailto:support@billiq.ai",
+      color: "bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300",
     },
     {
-      title: 'Live Chat',
-      description: 'Chat with our support team in real-time during business hours',
+      title: "Live Chat",
+      description: "Chat with our support team in real-time during business hours",
       icon: <MessageSquareText className="h-6 w-6" />,
-      link: '/support/chat',
-      color: 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300',
+      link: "/support/chat",
+      color: "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300",
     },
     {
-      title: 'Phone Support',
-      description: 'Call us directly for urgent issues and priority support',
+      title: "Phone Support",
+      description: "Call us directly for urgent issues and priority support",
       icon: <Phone className="h-6 w-6" />,
-      link: 'tel:+18005551234',
-      color: 'bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300',
+      link: "tel:+18005551234",
+      color: "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300",
     },
   ];
 
   // Self-help resources
   const selfHelpResources = [
     {
-      title: 'Documentation',
-      description: 'Comprehensive guides for all Billiq features',
+      title: "Documentation",
+      description: "Comprehensive guides for all Billiq features",
       icon: <Book className="h-5 w-5" />,
-      link: '/documentation',
+      link: "/documentation",
     },
     {
-      title: 'Video Tutorials',
-      description: 'Step-by-step video guides for common tasks',
+      title: "Video Tutorials",
+      description: "Step-by-step video guides for common tasks",
       icon: <HeadphonesIcon className="h-5 w-5" />,
-      link: '/support/tutorials',
+      link: "/support/tutorials",
     },
     {
-      title: 'API Reference',
-      description: 'Technical documentation for developers',
+      title: "API Reference",
+      description: "Technical documentation for developers",
       icon: <FileText className="h-5 w-5" />,
-      link: '/api-reference',
+      link: "/api-reference",
     },
     {
-      title: 'Community Forum',
-      description: 'Connect with other Billiq users',
+      title: "Community Forum",
+      description: "Connect with other Billiq users",
       icon: <Users className="h-5 w-5" />,
-      link: '/support/community',
+      link: "/support/community",
     },
   ];
 
   // FAQs
   const faqs = [
     {
-      question: 'How do I create my first invoice?',
+      question: "How do I create my first invoice?",
       answer:
         "To create your first invoice, log into your Billiq account, navigate to the 'Invoices' section, and click on the 'Create New Invoice' button. Follow the guided process to add client details, line items, and payment terms before finalizing and sending.",
     },
     {
-      question: 'How can I set up recurring billing?',
+      question: "How can I set up recurring billing?",
       answer:
         "Setting up recurring billing is simple. Go to the 'Recurring' section in your dashboard, click 'Create Recurring Profile', select a client, define the billing schedule (weekly, monthly, etc.), add line items, and save. Billiq will automatically generate and send invoices based on your schedule.",
     },
     {
-      question: 'What payment methods are supported?',
+      question: "What payment methods are supported?",
       answer:
         "Billiq supports various payment methods including credit/debit cards (Visa, Mastercard, American Express), ACH bank transfers, PayPal, and bank wires. You can configure which payment methods to accept in your account settings under 'Payment Options'.",
     },
     {
-      question: 'How do I connect my accounting software?',
+      question: "How do I connect my accounting software?",
       answer:
         "To connect your accounting software, go to 'Settings' > 'Integrations', and select your accounting platform from the list (QuickBooks, Xero, etc.). Follow the authorization steps to establish the connection. Once connected, you can configure sync settings for invoices, payments, and clients.",
     },
     {
-      question: 'Can I customize invoice templates?',
+      question: "Can I customize invoice templates?",
       answer:
         "Yes, Billiq offers extensive invoice customization. Navigate to 'Settings' > 'Invoice Templates' to access the template editor. You can upload your logo, change colors, adjust layouts, and add custom fields. You can create multiple templates for different types of services or clients.",
     },
     {
-      question: 'How do I add team members to my account?',
+      question: "How do I add team members to my account?",
       answer:
         "To add team members, go to 'Settings' > 'Team Members' and click 'Invite Team Member'. Enter their email address, select their role (Admin, Manager, Accountant, etc.), and customize their permissions if needed. They'll receive an email invitation to join your Billiq account.",
     },
@@ -137,18 +137,18 @@ export default function SupportPage() {
   // Status update data
   const statusUpdates = [
     {
-      title: 'All Systems Operational',
-      description: 'All Billiq services are functioning normally',
+      title: "All Systems Operational",
+      description: "All Billiq services are functioning normally",
       icon: <CheckCircle2 className="h-5 w-5 text-green-500" />,
-      time: 'Updated 5 minutes ago',
-      link: '/status',
+      time: "Updated 5 minutes ago",
+      link: "/status",
     },
     {
-      title: 'New Features Released',
-      description: 'Check out our latest platform improvements',
+      title: "New Features Released",
+      description: "Check out our latest platform improvements",
       icon: <Sparkles className="h-5 w-5 text-primary" />,
-      time: 'May 1, 2025',
-      link: '/blog/may-2025-updates',
+      time: "May 1, 2025",
+      link: "/blog/may-2025-updates",
     },
   ];
 

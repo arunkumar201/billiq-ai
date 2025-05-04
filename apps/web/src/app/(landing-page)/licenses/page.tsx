@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Licenses',
-  description: 'Open source licenses and attributions for Billiq',
+  title: "Licenses",
+  description: "Open source licenses and attributions for Billiq",
 };
 
 interface License {
@@ -17,52 +17,52 @@ export default function LicensesPage() {
   // Sample licenses - in a real app, these would be generated from your dependencies
   const licenses: License[] = [
     {
-      name: 'React',
-      version: '18.2.0',
-      license: 'MIT',
-      url: 'https://github.com/facebook/react',
+      name: "React",
+      version: "18.2.0",
+      license: "MIT",
+      url: "https://github.com/facebook/react",
     },
     {
-      name: 'Next.js',
-      version: '14.0.3',
-      license: 'MIT',
-      url: 'https://github.com/vercel/next.js',
+      name: "Next.js",
+      version: "14.0.3",
+      license: "MIT",
+      url: "https://github.com/vercel/next.js",
     },
     {
-      name: 'Tailwind CSS',
-      version: '3.3.0',
-      license: 'MIT',
-      url: 'https://github.com/tailwindlabs/tailwindcss',
+      name: "Tailwind CSS",
+      version: "3.3.0",
+      license: "MIT",
+      url: "https://github.com/tailwindlabs/tailwindcss",
     },
     {
-      name: 'Framer Motion',
-      version: '10.16.4',
-      license: 'MIT',
-      url: 'https://github.com/framer/motion',
+      name: "Framer Motion",
+      version: "10.16.4",
+      license: "MIT",
+      url: "https://github.com/framer/motion",
     },
     {
-      name: 'Lucide React',
-      version: '0.294.0',
-      license: 'ISC',
-      url: 'https://github.com/lucide-icons/lucide',
+      name: "Lucide React",
+      version: "0.294.0",
+      license: "ISC",
+      url: "https://github.com/lucide-icons/lucide",
     },
     {
-      name: 'Radix UI',
-      version: '1.0.0',
-      license: 'MIT',
-      url: 'https://github.com/radix-ui/primitives',
+      name: "Radix UI",
+      version: "1.0.0",
+      license: "MIT",
+      url: "https://github.com/radix-ui/primitives",
     },
     {
-      name: 'Zod',
-      version: '3.22.4',
-      license: 'MIT',
-      url: 'https://github.com/colinhacks/zod',
+      name: "Zod",
+      version: "3.22.4",
+      license: "MIT",
+      url: "https://github.com/colinhacks/zod",
     },
     {
-      name: 'Zustand',
-      version: '4.4.6',
-      license: 'MIT',
-      url: 'https://github.com/pmndrs/zustand',
+      name: "Zustand",
+      version: "4.4.6",
+      license: "MIT",
+      url: "https://github.com/pmndrs/zustand",
     },
   ];
 

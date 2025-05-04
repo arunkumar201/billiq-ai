@@ -1,26 +1,26 @@
-import { Button } from '@billiq/ui/button';
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import { Input } from '@billiq/ui/input';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@billiq/ui/tabs';
-import { ArrowRight, Calendar, ChevronRight, Clock, Search } from 'lucide-react';
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+import { Button } from "@billiq/ui/button";
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import { Input } from "@billiq/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@billiq/ui/tabs";
+import { ArrowRight, Calendar, ChevronRight, Clock, Search } from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Blog | Billiq',
+  title: "Blog | Billiq",
   description:
-    'Insights, tips, and updates from the Billiq team on invoicing, payments, and business finance.',
+    "Insights, tips, and updates from the Billiq team on invoicing, payments, and business finance.",
   openGraph: {
-    title: 'Billiq Blog | Insights & Updates',
+    title: "Billiq Blog | Insights & Updates",
     description:
-      'Stay up-to-date with the latest trends in invoicing, payments, and financial management for businesses of all sizes.',
+      "Stay up-to-date with the latest trends in invoicing, payments, and financial management for businesses of all sizes.",
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80',
+        url: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: 'Billiq Blog',
+        alt: "Billiq Blog",
       },
     ],
   },
@@ -29,157 +29,157 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   // Blog categories
   const categories = [
-    { name: 'All', slug: 'all' },
-    { name: 'Product Updates', slug: 'product-updates' },
-    { name: 'Tutorials', slug: 'tutorials' },
-    { name: 'Case Studies', slug: 'case-studies' },
-    { name: 'Industry Insights', slug: 'industry-insights' },
-    { name: 'Company News', slug: 'company-news' },
+    { name: "All", slug: "all" },
+    { name: "Product Updates", slug: "product-updates" },
+    { name: "Tutorials", slug: "tutorials" },
+    { name: "Case Studies", slug: "case-studies" },
+    { name: "Industry Insights", slug: "industry-insights" },
+    { name: "Company News", slug: "company-news" },
   ];
 
   // Featured post
   const featuredPost = {
-    id: 'introducing-ai-invoicing',
-    title: 'Introducing AI-Powered Invoice Generation: The Future of Billing',
+    id: "introducing-ai-invoicing",
+    title: "Introducing AI-Powered Invoice Generation: The Future of Billing",
     excerpt:
-      'Learn how our new AI features can save you hours each month by automatically generating accurate invoices based on your work logs and project data.',
-    category: 'Product Updates',
-    date: 'May 1, 2025',
+      "Learn how our new AI features can save you hours each month by automatically generating accurate invoices based on your work logs and project data.",
+    category: "Product Updates",
+    date: "May 1, 2025",
     author: {
-      name: 'Sarah Johnson',
-      role: 'Chief Product Officer',
+      name: "Sarah Johnson",
+      role: "Chief Product Officer",
       avatar:
-        'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150',
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150&h=150",
     },
-    readTime: '6 min read',
-    image: 'https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&fit=crop&q=80',
-    slug: '/blog/introducing-ai-invoicing',
+    readTime: "6 min read",
+    image: "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&fit=crop&q=80",
+    slug: "/blog/introducing-ai-invoicing",
   };
 
   // Recent posts
   const recentPosts = [
     {
-      id: 'optimize-cash-flow',
-      title: '5 Strategies to Optimize Cash Flow for Small Businesses',
+      id: "optimize-cash-flow",
+      title: "5 Strategies to Optimize Cash Flow for Small Businesses",
       excerpt:
-        'Effective cash flow management is crucial for business success. Learn practical strategies that can help improve your cash flow situation.',
-      category: 'Industry Insights',
-      date: 'April 28, 2025',
+        "Effective cash flow management is crucial for business success. Learn practical strategies that can help improve your cash flow situation.",
+      category: "Industry Insights",
+      date: "April 28, 2025",
       author: {
-        name: 'Michael Chen',
-        role: 'Financial Consultant',
+        name: "Michael Chen",
+        role: "Financial Consultant",
         avatar:
-          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150&h=150',
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150&h=150",
       },
-      readTime: '8 min read',
+      readTime: "8 min read",
       image:
-        'https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?auto=format&fit=crop&q=80',
-      slug: '/blog/optimize-cash-flow',
+        "https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?auto=format&fit=crop&q=80",
+      slug: "/blog/optimize-cash-flow",
     },
     {
-      id: 'automation-workflows',
-      title: 'Setting Up Automated Payment Reminders: A Step-by-Step Guide',
+      id: "automation-workflows",
+      title: "Setting Up Automated Payment Reminders: A Step-by-Step Guide",
       excerpt:
-        'Reduce late payments by up to 35% by implementing automated reminder sequences. Follow our guide to set up effective reminder workflows.',
-      category: 'Tutorials',
-      date: 'April 22, 2025',
+        "Reduce late payments by up to 35% by implementing automated reminder sequences. Follow our guide to set up effective reminder workflows.",
+      category: "Tutorials",
+      date: "April 22, 2025",
       author: {
-        name: 'Alex Rivera',
-        role: 'Customer Success Manager',
+        name: "Alex Rivera",
+        role: "Customer Success Manager",
         avatar:
-          'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150&h=150',
+          "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150&h=150",
       },
-      readTime: '5 min read',
+      readTime: "5 min read",
       image:
-        'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&q=80',
-      slug: '/blog/automation-workflows',
+        "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&q=80",
+      slug: "/blog/automation-workflows",
     },
     {
-      id: 'client-portal-benefits',
-      title: 'How Client Portals Improve Customer Experience and Speed Up Payments',
+      id: "client-portal-benefits",
+      title: "How Client Portals Improve Customer Experience and Speed Up Payments",
       excerpt:
-        'Discover how implementing a dedicated client portal can transform your customer relationships and accelerate your payment cycles.',
-      category: 'Case Studies',
-      date: 'April 15, 2025',
+        "Discover how implementing a dedicated client portal can transform your customer relationships and accelerate your payment cycles.",
+      category: "Case Studies",
+      date: "April 15, 2025",
       author: {
-        name: 'Emily Foster',
-        role: 'Head of Marketing',
+        name: "Emily Foster",
+        role: "Head of Marketing",
         avatar:
-          'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150&h=150',
+          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150&h=150",
       },
-      readTime: '7 min read',
+      readTime: "7 min read",
       image:
-        'https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80',
-      slug: '/blog/client-portal-benefits',
+        "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80",
+      slug: "/blog/client-portal-benefits",
     },
     {
-      id: 'q1-updates',
-      title: 'Q1 2025 Product Updates: New Features and Improvements',
+      id: "q1-updates",
+      title: "Q1 2025 Product Updates: New Features and Improvements",
       excerpt:
         "Explore all the new features, improvements, and bug fixes we've released in the first quarter of 2025 to make Billiq even better for you.",
-      category: 'Product Updates',
-      date: 'April 10, 2025',
+      category: "Product Updates",
+      date: "April 10, 2025",
       author: {
-        name: 'David Park',
-        role: 'Product Manager',
+        name: "David Park",
+        role: "Product Manager",
         avatar:
-          'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150&h=150',
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150&h=150",
       },
-      readTime: '4 min read',
+      readTime: "4 min read",
       image:
-        'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80',
-      slug: '/blog/q1-updates',
+        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80",
+      slug: "/blog/q1-updates",
     },
     {
-      id: 'invoicing-best-practices',
-      title: 'Invoicing Best Practices for Professional Services Firms',
+      id: "invoicing-best-practices",
+      title: "Invoicing Best Practices for Professional Services Firms",
       excerpt:
-        'Learn the key strategies that leading professional services firms use to optimize their invoicing processes and improve client relationships.',
-      category: 'Industry Insights',
-      date: 'April 5, 2025',
+        "Learn the key strategies that leading professional services firms use to optimize their invoicing processes and improve client relationships.",
+      category: "Industry Insights",
+      date: "April 5, 2025",
       author: {
-        name: 'Natalie Wong',
-        role: 'Business Consultant',
+        name: "Natalie Wong",
+        role: "Business Consultant",
         avatar:
-          'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&q=80&w=150&h=150',
+          "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&q=80&w=150&h=150",
       },
-      readTime: '9 min read',
+      readTime: "9 min read",
       image:
-        'https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&q=80',
-      slug: '/blog/invoicing-best-practices',
+        "https://images.unsplash.com/photo-1580894732444-8ecded7900cd?auto=format&fit=crop&q=80",
+      slug: "/blog/invoicing-best-practices",
     },
     {
-      id: 'integration-quickbooks',
-      title: 'How to Integrate Billiq with QuickBooks Online in 10 Minutes',
+      id: "integration-quickbooks",
+      title: "How to Integrate Billiq with QuickBooks Online in 10 Minutes",
       excerpt:
-        'Follow our step-by-step tutorial to connect your Billiq account with QuickBooks Online for seamless financial data synchronization.',
-      category: 'Tutorials',
-      date: 'March 28, 2025',
+        "Follow our step-by-step tutorial to connect your Billiq account with QuickBooks Online for seamless financial data synchronization.",
+      category: "Tutorials",
+      date: "March 28, 2025",
       author: {
-        name: 'James Wilson',
-        role: 'Integration Specialist',
+        name: "James Wilson",
+        role: "Integration Specialist",
         avatar:
-          'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150&h=150',
+          "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150&h=150",
       },
-      readTime: '6 min read',
+      readTime: "6 min read",
       image:
-        'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80',
-      slug: '/blog/integration-quickbooks',
+        "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&q=80",
+      slug: "/blog/integration-quickbooks",
     },
   ];
 
   // Popular tags
   const popularTags = [
-    'Invoicing',
-    'Payments',
-    'Cash Flow',
-    'Automation',
-    'Client Management',
-    'Accounting',
-    'Integration',
-    'Reports',
-    'Financial Management',
-    'AI',
+    "Invoicing",
+    "Payments",
+    "Cash Flow",
+    "Automation",
+    "Client Management",
+    "Accounting",
+    "Integration",
+    "Reports",
+    "Financial Management",
+    "AI",
   ];
 
   return (
@@ -443,7 +443,7 @@ export default function BlogPage() {
                   <Link
                     // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
                     key={tag + index}
-                    href={`/blog/tag/${tag.toLowerCase().replace(/ /g, '-')}`}
+                    href={`/blog/tag/${tag.toLowerCase().replace(/ /g, "-")}`}
                     className="px-3 py-1 text-sm bg-muted rounded-full hover:bg-primary/10 transition-colors"
                   >
                     {tag}

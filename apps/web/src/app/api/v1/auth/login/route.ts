@@ -1,8 +1,8 @@
-import { ZSignInSchema } from '@/contracts/auth';
-import { auth } from '@/lib/auth';
-import { handleErrorResponse } from '@/utils/error-utils';
-import { APIError } from 'better-auth/api';
-import { type NextRequest, NextResponse } from 'next/server';
+import { ZSignInSchema } from "@/contracts/auth";
+import { auth } from "@/lib/auth";
+import { handleErrorResponse } from "@/utils/error-utils";
+import { APIError } from "better-auth/api";
+import { type NextRequest, NextResponse } from "next/server";
 
 /**
  * POST /api/v1/auth/login
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          message: 'Validation failed',
+          message: "Validation failed",
           errors: result.error.flatten().fieldErrors,
         },
         { status: 400 },
@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         success: true,
-        message: 'User authenticated successfully',
+        message: "User authenticated successfully",
         data: {
           user: response.user,
           token: response.token,
@@ -55,11 +55,11 @@ export async function POST(req: NextRequest) {
         { status: 401 },
       );
     }
-    console.error('Sign in with email failed:', error);
+    console.error("Sign in with email failed:", error);
     return NextResponse.json(
       {
         success: false,
-        message: 'Something went wrong.',
+        message: "Something went wrong.",
       },
       { status: 500 },
     );
@@ -70,9 +70,9 @@ export async function OPTIONS() {
   return new NextResponse(null, {
     status: 204,
     headers: {
-      'Access-Control-Allow-Methods': 'POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-      'Access-Control-Max-Age': '86400',
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+      "Access-Control-Max-Age": "86400",
     },
   });
 }

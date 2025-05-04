@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Terms of Service for Billiq - Our agreements and policies for using our platform',
+  title: "Terms of Service",
+  description: "Terms of Service for Billiq - Our agreements and policies for using our platform",
 };
 
 export default function TermsOfServicePage() {
@@ -20,11 +20,11 @@ export default function TermsOfServicePage() {
             Terms of Service
           </h1>
           <p className="text-muted-foreground mb-10">
-            Last updated:{' '}
-            {new Date().toLocaleDateString('en-US', {
-              month: 'long',
-              day: 'numeric',
-              year: 'numeric',
+            Last updated:{" "}
+            {new Date().toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
             })}
           </p>
 
@@ -101,7 +101,7 @@ export default function TermsOfServicePage() {
 
             <h2>10. Contact Us</h2>
             <p>
-              If you have any questions about these Terms, please contact us at{' '}
+              If you have any questions about these Terms, please contact us at{" "}
               <a
                 href="mailto:legal@billiq.ai"
                 className="text-primary hover:text-primary/80 underline"

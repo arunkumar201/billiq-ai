@@ -1,9 +1,9 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Privacy Policy for Billiq - How we handle your data and protect your privacy',
+  title: "Privacy Policy",
+  description: "Privacy Policy for Billiq - How we handle your data and protect your privacy",
 };
 
 export default function PrivacyPolicyPage() {
@@ -20,11 +20,11 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="text-muted-foreground mb-10">
-            Last updated:{' '}
-            {new Date().toLocaleDateString('en-US', {
-              month: 'long',
-              day: 'numeric',
-              year: 'numeric',
+            Last updated:{" "}
+            {new Date().toLocaleDateString("en-US", {
+              month: "long",
+              day: "numeric",
+              year: "numeric",
             })}
           </p>
 
@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
             <h2>Contact Us</h2>
             <p>
               For more information about our privacy practices, if you have questions, or if you
-              would like to make a complaint, please contact us by e-mail at{' '}
+              would like to make a complaint, please contact us by e-mail at{" "}
               <a
                 href="mailto:privacy@billiq.ai"
                 className="text-primary hover:text-primary/80 underline"

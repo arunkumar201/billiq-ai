@@ -1,2 +1,2 @@
 // biome-ignore lint/suspicious/noConsoleLog: <explanation>
-console.log('Hello, world from ai!');
+console.log("Hello, world from ai!");

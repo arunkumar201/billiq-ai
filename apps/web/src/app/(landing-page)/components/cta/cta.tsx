@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Button } from '@billiq/ui/button';
-import { DotPattern, Sparkles } from '@billiq/ui/components/ui/colorful-theme';
-import { cn } from '@billiq/ui/lib/utils';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
-import type { ReactNode } from 'react';
+import { Button } from "@billiq/ui/button";
+import { DotPattern, Sparkles } from "@billiq/ui/components/ui/colorful-theme";
+import { cn } from "@billiq/ui/lib/utils";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import type { ReactNode } from "react";
 
 // Aceternity UI inspired Aurora Background component
 function AuroraBackground({
@@ -19,17 +19,17 @@ function AuroraBackground({
   showRadialGradient?: boolean;
 }) {
   return (
-    <div className={cn('relative overflow-hidden rounded-3xl', className)}>
+    <div className={cn("relative overflow-hidden rounded-3xl", className)}>
       <div
         className="absolute inset-0 overflow-hidden"
         style={
           {
-            '--aurora':
-              'repeating-linear-gradient(100deg,var(--primary) 10%,var(--accent) 15%,var(--secondary) 20%,var(--chart-1) 25%,var(--chart-4) 30%)',
-            '--dark-gradient':
-              'repeating-linear-gradient(100deg,#000 0%,#000 7%,transparent 10%,transparent 12%,#000 16%)',
-            '--white-gradient':
-              'repeating-linear-gradient(100deg,#fff 0%,#fff 7%,transparent 10%,transparent 12%,#fff 16%)',
+            "--aurora":
+              "repeating-linear-gradient(100deg,var(--primary) 10%,var(--accent) 15%,var(--secondary) 20%,var(--chart-1) 25%,var(--chart-4) 30%)",
+            "--dark-gradient":
+              "repeating-linear-gradient(100deg,#000 0%,#000 7%,transparent 10%,transparent 12%,#000 16%)",
+            "--white-gradient":
+              "repeating-linear-gradient(100deg,#fff 0%,#fff 7%,transparent 10%,transparent 12%,#fff 16%)",
           } as React.CSSProperties
         }
       >
@@ -37,7 +37,7 @@ function AuroraBackground({
           className={cn(
             "after:animate-aurora pointer-events-none absolute -inset-[10px] [background-image:var(--white-gradient),var(--aurora)] [background-size:300%,_200%] [background-position:50%_50%,50%_50%] opacity-50 blur-[10px] filter will-change-transform after:absolute after:inset-0 after:[background-image:var(--white-gradient),var(--aurora)] after:[background-size:200%,_100%] after:[background-attachment:fixed] after:mix-blend-difference after:content-[''] dark:[background-image:var(--dark-gradient),var(--aurora)] after:dark:[background-image:var(--dark-gradient),var(--aurora)]",
             showRadialGradient &&
-              '[mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,transparent_70%)]',
+              "[mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,transparent_70%)]",
           )}
         />
       </div>
@@ -105,7 +105,7 @@ export function Cta({ title, subtitle, primaryCta, secondaryCta }: CtaProps) {
                     transition: {
                       duration: 6 + i * 2,
                       repeat: Number.POSITIVE_INFINITY,
-                      repeatType: 'reverse',
+                      repeatType: "reverse",
                     },
                   }}
                 />
@@ -116,11 +116,11 @@ export function Cta({ title, subtitle, primaryCta, secondaryCta }: CtaProps) {
                 <Sparkles
                   particleCount={15}
                   colors={[
-                    'var(--primary)',
-                    'var(--accent)',
-                    'var(--secondary)',
-                    'var(--chart-1)',
-                    'var(--chart-4)',
+                    "var(--primary)",
+                    "var(--accent)",
+                    "var(--secondary)",
+                    "var(--chart-1)",
+                    "var(--chart-4)",
                   ]}
                   className="w-auto"
                 >

@@ -6,9 +6,9 @@
   "files": ["biome.json"],
   "scripts": {
     "lint": "biome check .",
-    "lint:fix": "biome check --write .",
+    "lint:fix": "biome check --apply .",
     "format": "biome format .",
-    "format:fix": "biome format --write ."
+    "format:fix": "biome format --apply ."
   },
   "dependencies": {
     "@biomejs/biome": "1.9.4"

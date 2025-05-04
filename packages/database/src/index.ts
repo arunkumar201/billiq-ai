@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from "@prisma/client";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -8,8 +8,8 @@ declare global {
 const createPrismaClient = () => {
   return new PrismaClient({
     datasources: { db: { url: process.env.DATABASE_URL } },
-    ...(process.env.DEBUG === '1' && {
-      log: ['query', 'info'],
+    ...(process.env.DEBUG === "1" && {
+      log: ["query", "info"],
     }),
   });
 };
@@ -19,11 +19,11 @@ export const db: PrismaClient =
   (() => {
     const client = createPrismaClient();
 
-    if (process.env.NODE_ENV === 'development') {
+    if (process.env.NODE_ENV === "development") {
       globalThis.cachedPrisma = client;
     }
 
     return client;
   })();
 
-export * from '@prisma/client';
+export * from "@prisma/client";

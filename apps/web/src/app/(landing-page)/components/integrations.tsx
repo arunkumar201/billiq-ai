@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { GradientCard } from '@billiq/ui/components/ui/colorful-theme';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+import { GradientCard } from "@billiq/ui/components/ui/colorful-theme";
+import { motion } from "framer-motion";
+import Image from "next/image";
 
 // Type definitions for integration logos
 interface IntegrationLogo {
@@ -16,32 +16,32 @@ interface IntegrationLogo {
 // List of integration partners with available images from public directory
 const INTEGRATIONS: IntegrationLogo[] = [
   {
-    name: 'Stripe',
-    logo: '/stripe.png',
-    href: 'https://stripe.com',
-    bgColor: 'from-purple-500/20 to-violet-500/10',
-    darkBgColor: 'from-purple-300/30 to-violet-200/25',
+    name: "Stripe",
+    logo: "/stripe.png",
+    href: "https://stripe.com",
+    bgColor: "from-purple-500/20 to-violet-500/10",
+    darkBgColor: "from-purple-300/30 to-violet-200/25",
   },
   {
-    name: 'PayPal',
-    logo: '/paypal.png',
-    href: 'https://paypal.com',
-    bgColor: 'from-blue-500/20 to-cyan-500/10',
-    darkBgColor: 'from-blue-300/30 to-cyan-200/25',
+    name: "PayPal",
+    logo: "/paypal.png",
+    href: "https://paypal.com",
+    bgColor: "from-blue-500/20 to-cyan-500/10",
+    darkBgColor: "from-blue-300/30 to-cyan-200/25",
   },
   {
-    name: 'Google Workspace',
-    logo: '/google-workspace.png',
-    href: 'https://workspace.google.com',
-    bgColor: 'from-green-500/20 to-emerald-500/10',
-    darkBgColor: 'from-green-300/30 to-emerald-200/25',
+    name: "Google Workspace",
+    logo: "/google-workspace.png",
+    href: "https://workspace.google.com",
+    bgColor: "from-green-500/20 to-emerald-500/10",
+    darkBgColor: "from-green-300/30 to-emerald-200/25",
   },
   {
-    name: 'Notion',
-    logo: '/notion.png',
-    href: 'https://notion.so',
-    bgColor: 'from-rose-500/20 to-pink-500/10',
-    darkBgColor: 'from-rose-300/30 to-pink-200/25',
+    name: "Notion",
+    logo: "/notion.png",
+    href: "https://notion.so",
+    bgColor: "from-rose-500/20 to-pink-500/10",
+    darkBgColor: "from-rose-300/30 to-pink-200/25",
   },
 ];
 

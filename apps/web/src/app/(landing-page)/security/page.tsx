@@ -1,24 +1,24 @@
-import { Card, CardContent } from '@billiq/ui/card';
-import { DotPattern } from '@billiq/ui/components/ui/colorful-theme';
-import { Award, Database, FileCheck, Lock, Server, Shield, Users, Workflow } from 'lucide-react';
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
+import { Card, CardContent } from "@billiq/ui/card";
+import { DotPattern } from "@billiq/ui/components/ui/colorful-theme";
+import { Award, Database, FileCheck, Lock, Server, Shield, Users, Workflow } from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: 'Security | Billiq',
+  title: "Security | Billiq",
   description:
     "Learn about Billiq's comprehensive security measures to protect your data and ensure compliance with global privacy standards.",
   openGraph: {
-    title: 'Billiq Security | Enterprise-Grade Data Protection',
+    title: "Billiq Security | Enterprise-Grade Data Protection",
     description:
-      'We take security seriously. Discover our robust security measures, data encryption protocols, and compliance certifications.',
+      "We take security seriously. Discover our robust security measures, data encryption protocols, and compliance certifications.",
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80',
+        url: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: 'Billiq Security',
+        alt: "Billiq Security",
       },
     ],
   },
@@ -28,70 +28,70 @@ export default function SecurityPage() {
   const securityFeatures = [
     {
       icon: <Shield className="h-6 w-6" />,
-      title: 'End-to-End Encryption',
+      title: "End-to-End Encryption",
       description:
-        'All data in transit and at rest is encrypted using industry-standard AES-256 encryption protocols.',
+        "All data in transit and at rest is encrypted using industry-standard AES-256 encryption protocols.",
     },
     {
       icon: <Server className="h-6 w-6" />,
-      title: 'Secure Cloud Infrastructure',
+      title: "Secure Cloud Infrastructure",
       description:
-        'Hosted on AWS with multiple redundancy and high-availability zones for 99.99% guaranteed uptime.',
+        "Hosted on AWS with multiple redundancy and high-availability zones for 99.99% guaranteed uptime.",
     },
     {
       icon: <Lock className="h-6 w-6" />,
-      title: 'Multi-Factor Authentication',
+      title: "Multi-Factor Authentication",
       description:
-        'Prevent unauthorized access with two-factor authentication options including SMS, email, and authenticator apps.',
+        "Prevent unauthorized access with two-factor authentication options including SMS, email, and authenticator apps.",
     },
     {
       icon: <Users className="h-6 w-6" />,
-      title: 'Role-Based Access Control',
-      description: 'Fine-grained user permissions ensure team members only access what they need.',
+      title: "Role-Based Access Control",
+      description: "Fine-grained user permissions ensure team members only access what they need.",
     },
     {
       icon: <Database className="h-6 w-6" />,
-      title: 'Automated Backups',
+      title: "Automated Backups",
       description:
-        'Daily encrypted backups with point-in-time recovery options to prevent data loss.',
+        "Daily encrypted backups with point-in-time recovery options to prevent data loss.",
     },
     {
       icon: <FileCheck className="h-6 w-6" />,
-      title: 'Regular Security Audits',
+      title: "Regular Security Audits",
       description:
-        'Third-party penetration testing and vulnerability assessments conducted quarterly.',
+        "Third-party penetration testing and vulnerability assessments conducted quarterly.",
     },
   ];
 
   const certifications = [
     {
-      name: 'SOC 2 Type II',
+      name: "SOC 2 Type II",
       description:
-        'Audited and certified for security, availability, processing integrity, confidentiality, and privacy.',
-      logo: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=100&h=100',
+        "Audited and certified for security, availability, processing integrity, confidentiality, and privacy.",
+      logo: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&q=80&w=100&h=100",
     },
     {
-      name: 'GDPR Compliant',
+      name: "GDPR Compliant",
       description:
         "Fully compliant with the European Union's General Data Protection Regulation for data privacy.",
-      logo: 'https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&q=80&w=100&h=100',
+      logo: "https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&q=80&w=100&h=100",
     },
     {
-      name: 'HIPAA Compliant',
+      name: "HIPAA Compliant",
       description:
-        'Meeting all requirements for the Health Insurance Portability and Accountability Act for healthcare data.',
-      logo: 'https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&q=80&w=100&h=100',
+        "Meeting all requirements for the Health Insurance Portability and Accountability Act for healthcare data.",
+      logo: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&q=80&w=100&h=100",
     },
     {
-      name: 'ISO 27001',
-      description: 'Certified for international information security management standards.',
-      logo: 'https://images.unsplash.com/photo-1605664041952-4a803269602c?auto=format&fit=crop&q=80&w=100&h=100',
+      name: "ISO 27001",
+      description: "Certified for international information security management standards.",
+      logo: "https://images.unsplash.com/photo-1605664041952-4a803269602c?auto=format&fit=crop&q=80&w=100&h=100",
     },
     {
-      name: 'PCI DSS',
+      name: "PCI DSS",
       description:
-        'Compliant with Payment Card Industry Data Security Standards for handling credit card data.',
-      logo: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=100&h=100',
+        "Compliant with Payment Card Industry Data Security Standards for handling credit card data.",
+      logo: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=100&h=100",
     },
   ];
 
