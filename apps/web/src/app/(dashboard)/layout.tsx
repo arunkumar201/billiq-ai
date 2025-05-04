@@ -1,9 +1,20 @@
-import type React from "react";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
-export default function DashboardRootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return <div className="flex h-screen w-screen items-center justify-center">{children}</div>;
+export const metadata: Metadata = {
+  title: "Dashboard | BillIQ",
+  description: "Manage your billing and invoices with BillIQ",
+};
+
+interface DashboardLayoutProps {
+  children: ReactNode;
+}
+
+export default function DashboardLayout({ children }: DashboardLayoutProps) {
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* You can add common layout elements here like navigation, sidebar, etc. */}
+      <main>{children}</main>
+    </div>
+  );
 }
