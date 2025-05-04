@@ -9,10 +9,6 @@ const nextConfig: NextConfig = {
   experimental: {
     // typedRoutes: true,
   },
-  outputFileTracingExcludes: {
-    '/': ['node_modules', 'dist', 'prisma'],
-  },
-  output: 'standalone',
 };
 
 export default nextConfig;
