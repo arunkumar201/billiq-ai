@@ -16,7 +16,8 @@
     "db:push": "npx prisma db push --skip-generate",
     "db:migrate": "npx prisma migrate dev",
     "db:studio": "npx prisma studio",
-    "db:better-auth": "cd ../../apps/web && npx @better-auth/cli@latest generate --config=./src/lib/auth.ts --output=../../packages/database/prisma/schema.prisma"
+    "db:better-auth": "cd ../../apps/web && npx @better-auth/cli@latest generate --config=./src/lib/auth.ts --output=../../packages/database/prisma/schema.prisma",
+    "postinstall": "npx prisma generate"
   },
   "devDependencies": {
     "prisma": "^6.6.0",

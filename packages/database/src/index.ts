@@ -1,6 +1,11 @@
 import { PrismaClient } from '@prisma/client';
 
-const prismaClientSingleton = () => {
+declare global {
+  // eslint-disable-next-line no-var
+  var cachedPrisma: PrismaClient | undefined;
+}
+
+const createPrismaClient = () => {
   return new PrismaClient({
     datasources: { db: { url: process.env.DATABASE_URL } },
     ...(process.env.DEBUG === '1' && {
@@ -9,12 +14,16 @@ const prismaClientSingleton = () => {
   });
 };
 
-type PrismaClientSingleton = ReturnType<typeof prismaClientSingleton>;
+export const db: PrismaClient =
+  globalThis.cachedPrisma ||
+  (() => {
+    const client = createPrismaClient();
 
-const globalForPrisma = globalThis as unknown as {
-  prisma: PrismaClientSingleton | undefined;
-};
+    if (process.env.NODE_ENV === 'development') {
+      globalThis.cachedPrisma = client;
+    }
 
-export const db = globalForPrisma.prisma ?? prismaClientSingleton();
+    return client;
+  })();
 
-if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db;
+export * from '@prisma/client';
