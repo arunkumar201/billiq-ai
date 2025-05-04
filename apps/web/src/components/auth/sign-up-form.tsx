@@ -75,6 +75,7 @@ export function SignUpForm() {
         },
       });
     } catch (error) {
+      setIsSocialLoading(false);
       console.error(error);
       setServerError("Failed to sign in with provider. Please try again.");
       setIsSocialLoading(false);

@@ -65,8 +65,8 @@ export function SignInForm() {
             reset();
             startTransition(() => {
               router.push("/dashboard");
+              setIsSocialLoading(false);
             });
-            setIsSocialLoading(false);
           },
         },
       });
