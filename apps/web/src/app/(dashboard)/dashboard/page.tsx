@@ -19,14 +19,13 @@ export default async function DashboardPage() {
     process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
   );
 
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   const { data: session } = await betterFetch<Session>(apiUrl.toString(), {
     headers: {
       cookie: cookieStore.toString(),
     },
   });
 
-  // If no user is logged in, redirect to sign-in
   if (!session) {
     redirect("/auth/sign-in");
   }
@@ -46,7 +45,6 @@ export default async function DashboardPage() {
               <p className="text-base font-medium">{session.user?.email}</p>
             </div>
 
-            {/* Client component for sign out functionality */}
             <UserProfile />
           </div>
         </CardContent>
