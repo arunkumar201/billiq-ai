@@ -3,7 +3,7 @@ import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import type { BetterAuthOptions } from "better-auth/types";
 
-import { db } from "@billiq/database/db";
+import { db } from "@billiq/database";
 import { betterAuth } from "better-auth";
 
 export const CookiesExpiresIn = 60 * 60 * 24 * 30; // 30 days

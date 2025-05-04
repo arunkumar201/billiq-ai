@@ -1,10 +1,5 @@
 {
   "extends": "@billiq/typescript-config/base.json",
-  "include": ["src", "src/index.ts"],
-  "exclude": ["dist", "build", "node_modules"],
-  "compilerOptions": {
-    "paths": {
-      "@prisma/client": ["./node_modules/@prisma/client"]
-    }
-  }
+  "include": ["**/*.ts", "**/*.tsx"],
+  "exclude": ["dist", "build", "node_modules"]
 }

@@ -26,4 +26,4 @@ export const db: PrismaClient =
     return client;
   })();
 
-export * from "@prisma/client";
+export * from "./generated/client";
