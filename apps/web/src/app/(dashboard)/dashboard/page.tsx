@@ -1,11 +1,8 @@
-import type { auth } from "@/lib/auth";
-import { betterFetch } from "@better-fetch/fetch";
+import { auth } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@billiq/ui/components/ui/card";
-import { cookies } from "next/headers";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { UserProfile } from "./components/user-profile";
-
-type Session = typeof auth.$Infer.Session;
 
 export const metadata = {
   title: "Dashboard | BillIQ",
@@ -13,17 +10,8 @@ export const metadata = {
 };
 
 export default async function DashboardPage() {
-  // Server-side auth check
-  const apiUrl = new URL(
-    "/api/auth/get-session",
-    process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-  );
-
-  const cookieStore = await cookies();
-  const { data: session } = await betterFetch<Session>(apiUrl.toString(), {
-    headers: {
-      cookie: cookieStore.toString(),
-    },
+  const session = await auth.api.getSession({
+    headers: await headers(),
   });
 
   if (!session) {
