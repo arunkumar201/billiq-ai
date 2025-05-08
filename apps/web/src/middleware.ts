@@ -17,6 +17,14 @@ export async function middleware(request: NextRequest) {
     request.nextUrl.pathname.startsWith(route),
   );
 
+  const isVerificationRoute = ["/auth/verify-email"].some((route) =>
+    request.nextUrl.pathname.startsWith(route),
+  );
+
+  if (isVerificationRoute) {
+    return NextResponse.next();
+  }
+
   if (isProtectedRoute && !session) {
     return NextResponse.redirect(new URL("/auth/sign-in", request.url));
   }

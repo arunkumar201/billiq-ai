@@ -21,12 +21,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await auth.api.sendVerificationEmail({
+    const response = await auth.api.forgetPassword({
       body: {
         email: result.data.email,
-        callbackURL: `${process.env.NEXT_PUBLIC_APP_URL}/auth/reset-password`,
+        redirectTo: "/auth/reset-password",
       },
     });
+
+    if (!response.status) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Something went wrong.",
+        },
+        { status: 500 },
+      );
+    }
 
     return NextResponse.json(
       {

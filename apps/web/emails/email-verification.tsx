@@ -1,0 +1,117 @@
+import {
+  Body,
+  Button,
+  Container,
+  Head,
+  Heading,
+  Html,
+  Img,
+  Link,
+  Preview,
+  Section,
+  Text,
+} from "@react-email/components";
+import { Tailwind } from "@react-email/tailwind";
+
+interface Props {
+  firstName: string;
+  url: string;
+  email: string;
+  token: string;
+  webUrl: string;
+}
+
+export default function EmailVerification({
+  firstName = "John",
+  url,
+  email = "john@example.com",
+  token,
+  webUrl = "https://billiq-ai.vercel.app",
+}: Props) {
+  const previewText = "Welcome to BilliqAI! Please verify your email address";
+
+  return (
+    <Html>
+      <Head />
+      <Preview>{previewText}</Preview>
+      <Tailwind>
+        <Body className="bg-[#f8fafc] py-10 font-sans">
+          <Container className="mx-auto max-w-[600px]">
+            {/* Logo Header */}
+            <Section className="text-center mb-8">
+              <Img
+                src={`${webUrl}/billiq-logo.png`}
+                width="100"
+                height="100"
+                alt="BilliqAI Logo"
+                className="mx-auto"
+              />
+            </Section>
+
+            {/* Main Card */}
+            <Section className="bg-white rounded-xl shadow-sm border border-[#e2e8f0] overflow-hidden">
+              {/* Gradient Header */}
+              <Section className="bg-gradient-to-r from-[#7c3aed]/90 to-[#6d28d9]/90 px-8 py-6 text-center">
+                <div className="inline-flex items-center justify-center w-16 h-16 bg-white/20 rounded-full mb-4">
+                  <Text className="text-white text-3xl m-0">✉️</Text>
+                </div>
+                <Heading className="text-white text-2xl font-bold tracking-tight m-0">
+                  Verify Your Email Address
+                </Heading>
+              </Section>
+
+              {/* Content */}
+              <Section className="px-8 py-6">
+                <Text className="text-[#1e293b] text-base mb-4">Hi {firstName},</Text>
+
+                <Text className="text-[#475569] text-base mb-6 leading-6">
+                  Thank you for signing up for <strong>BilliqAI</strong> with the email{" "}
+                  <strong>{email}</strong>. Please verify your email address by clicking the button
+                  below. This helps us keep your account secure and lets you access all features.
+                </Text>
+
+                {/* CTA Button */}
+                <Section className="text-center my-8">
+                  <Button
+                    className="bg-[#7c3aed] hover:bg-[#6d28d9] text-white font-bold py-3 px-8 rounded-lg text-base no-underline"
+                    href={url ?? `${webUrl}/verify-email?token=${token}`}
+                  >
+                    Verify Email
+                  </Button>
+                </Section>
+
+                <Text className="text-[#64748b] text-sm text-center mt-6 mb-2">
+                  If the button above doesn't work, copy and paste this link into your browser:
+                </Text>
+                <Section className="bg-[#f8fafc] border border-[#e2e8f0] rounded-lg p-4">
+                  <Text className="text-[#7c3aed] text-sm break-all m-0">
+                    🔗 {url ?? `${webUrl}/verify-email?token=${token}`}
+                  </Text>
+                </Section>
+              </Section>
+            </Section>
+
+            {/* Footer */}
+            <Section className="text-center mt-8">
+              <Text className="text-[#94a3b8] text-xs mb-4">
+                If you didn't create a BilliqAI account, you can safely ignore this email.
+              </Text>
+              <Text className="text-[#94a3b8] text-xs mb-4">
+                Have questions? Our support team is ready to help at{" "}
+                <Link href="mailto:support@billiq.ai" className="text-[#7c3aed] no-underline">
+                  support@billiq.ai
+                </Link>
+              </Text>
+              <Text className="text-[#94a3b8] text-xs mb-2">
+                &copy; {new Date().getFullYear()} BilliqAI. All rights reserved.
+              </Text>
+              <Text className="text-[#7c3aed] text-xs">
+                Transforming documents into intelligent conversations
+              </Text>
+            </Section>
+          </Container>
+        </Body>
+      </Tailwind>
+    </Html>
+  );
+}

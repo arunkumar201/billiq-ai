@@ -1,34 +1,43 @@
 "use client";
 
-import { type TResetPasswordSchema, ZResetPasswordSchema } from "@/contracts/auth";
-import { useResetPasswordMutation } from "@/hooks/mutations/auth";
-import { Button, Input, Label } from "@billiq/ui/components/index";
+import { ZResetPasswordSchema } from "@/contracts/auth";
+import { authClient } from "@/lib/auth-client";
+import { Alert, AlertDescription } from "@billiq/ui/components/ui/alert";
+// import { useResetPasswordMutation } from '@/hooks/mutations/auth/auth-mutations';
+import { Button } from "@billiq/ui/components/ui/button";
+import { Card } from "@billiq/ui/components/ui/card";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@billiq/ui/components/ui/form";
+import { Input } from "@billiq/ui/input";
+import { cn } from "@billiq/ui/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EyeIcon, EyeOffIcon } from "lucide-react";
-import Link from "next/link";
+import { AlertCircle, EyeIcon, EyeOffIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
+import type { z } from "zod";
+
+type ResetPasswordFormData = z.infer<typeof ZResetPasswordSchema>;
 
 interface ResetPasswordFormProps {
-  token: string; // Token from the URL
+  token: string;
 }
 
 export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
   const router = useRouter();
+  // const { mutateAsync: resetPassword, isPending } = useResetPasswordMutation();
 
-  const { mutateAsync: resetPasswordMutation, isPending } = useResetPasswordMutation();
-
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-    reset,
-  } = useForm<TResetPasswordSchema>({
+  const form = useForm<ResetPasswordFormData>({
     resolver: zodResolver(ZResetPasswordSchema),
     defaultValues: {
       password: "",
@@ -36,142 +45,134 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
     },
   });
 
-  const isLoading = isPending || isSubmitting;
-
-  const onSubmit = async (data: TResetPasswordSchema) => {
-    setServerError(null);
-
+  const onSubmit = async (data: ResetPasswordFormData) => {
     try {
-      await resetPasswordMutation({
+      setError(null);
+      await authClient.resetPassword({
+        newPassword: data.password,
         token,
-        password: data.password,
+        fetchOptions: {
+          onError: ({ error }) => {
+            setError(
+              error?.message || "Failed to reset password. Please try again or request a new link.",
+            );
+          },
+          onSuccess: () => {
+            setIsSuccess(true);
+            form.reset();
+            // Redirect to sign in page after 3 seconds
+            setTimeout(() => {
+              router.push("/auth/sign-in");
+            }, 3000);
+          },
+        },
       });
-      reset();
-      setIsSuccess(true);
-      // Redirect to sign-in page after 3 seconds
-      setTimeout(() => {
-        router.push("/auth/sign-in");
-      }, 3000);
-    } catch (error) {
-      setServerError(
-        error instanceof Error
-          ? error.message
-          : "Failed to reset password. Please try again or request a new reset link.",
-      );
+    } catch (err) {
+      setError("An unexpected error occurred. Please try again.");
+      console.error("Reset password error:", err);
     }
   };
 
-  const togglePasswordVisibility = () => setShowPassword(!showPassword);
-  const toggleConfirmPasswordVisibility = () => setShowConfirmPassword(!showConfirmPassword);
-
-  if (isSuccess) {
-    return (
-      <div className="space-y-4">
-        <div className="rounded-md bg-green-50 p-4 text-sm text-green-600 dark:bg-green-950/50 dark:text-green-400">
-          <p>Your password has been successfully reset.</p>
-          <p className="mt-2">You will be redirected to the sign-in page in a few seconds.</p>
-        </div>
-        <Link
-          href="/auth/sign-in"
-          className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-        >
-          Sign in now
-        </Link>
-      </div>
-    );
-  }
-
+  const isSubmitting = form.formState.isSubmitting;
   return (
-    <div className="space-y-5">
-      {serverError && (
-        <div className="rounded-md bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
-          {serverError}
-        </div>
-      )}
+    <Card className={cn("w-full")}>
+      <div className="px-6 py-8 sm:p-8">
+        {error && (
+          <Alert variant="destructive" className="mb-6">
+            <AlertCircle className="h-4 w-4" />
+            <AlertDescription>{error}</AlertDescription>
+          </Alert>
+        )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="space-y-2">
-          <Label
-            htmlFor="password"
-            className="text-sm font-medium text-gray-700 dark:text-gray-300"
-          >
-            New Password
-          </Label>
-          <div className="relative">
-            <Input
-              id="password"
-              type={showPassword ? "text" : "password"}
-              placeholder="••••••••"
-              autoComplete="new-password"
-              disabled={isLoading}
-              {...register("password")}
-              className={`h-11 w-full rounded-lg pr-10 border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
-                errors.password ? "border-red-500 ring-red-500 dark:border-red-800" : ""
-              }`}
-            />
-            <Button
-              type="button"
-              variant="outline"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
-              onClick={togglePasswordVisibility}
-              disabled={isLoading}
-            >
-              {showPassword ? <EyeOffIcon className="h-5 w-5" /> : <EyeIcon className="h-5 w-5" />}
-            </Button>
-          </div>
-          {errors.password && (
-            <p className="text-xs text-red-500 dark:text-red-400">{errors.password.message}</p>
-          )}
-        </div>
+        {isSuccess && (
+          <Alert className="mb-6 border-success/50 text-success">
+            <AlertDescription className="space-y-3">
+              <p>Your password has been successfully reset!</p>
+              <p className="text-sm text-muted-foreground">
+                You will be redirected to the sign-in page in a few seconds...
+              </p>
+            </AlertDescription>
+          </Alert>
+        )}
 
-        <div className="space-y-2">
-          <Label
-            htmlFor="confirmPassword"
-            className="text-sm font-medium text-gray-700 dark:text-gray-300"
-          >
-            Confirm New Password
-          </Label>
-          <div className="relative">
-            <Input
-              id="confirmPassword"
-              type={showConfirmPassword ? "text" : "password"}
-              placeholder="••••••••"
-              autoComplete="new-password"
-              disabled={isLoading}
-              {...register("confirmPassword")}
-              className={`h-11 w-full rounded-lg pr-10 border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white ${
-                errors.confirmPassword ? "border-red-500 ring-red-500 dark:border-red-800" : ""
-              }`}
-            />
-            <Button
-              type="button"
-              variant="outline"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
-              onClick={toggleConfirmPasswordVisibility}
-              disabled={isLoading}
-            >
-              {showConfirmPassword ? (
-                <EyeOffIcon className="h-5 w-5" />
-              ) : (
-                <EyeIcon className="h-5 w-5" />
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+            <FormField
+              control={form.control}
+              name="password"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>New Password</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Input
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Enter your new password"
+                        disabled={isSubmitting || isSuccess}
+                        {...field}
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                        onClick={() => setShowPassword(!showPassword)}
+                        disabled={isSubmitting || isSuccess}
+                      >
+                        {showPassword ? (
+                          <EyeOffIcon className="h-4 w-4 text-muted-foreground" />
+                        ) : (
+                          <EyeIcon className="h-4 w-4 text-muted-foreground" />
+                        )}
+                      </Button>
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
               )}
-            </Button>
-          </div>
-          {errors.confirmPassword && (
-            <p className="text-xs text-red-500 dark:text-red-400">
-              {errors.confirmPassword.message}
-            </p>
-          )}
-        </div>
+            />
 
-        <Button
-          type="submit"
-          className="mt-8 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
-          disabled={isLoading}
-        >
-          {isLoading ? "Resetting password..." : "Reset password"}
-        </Button>
-      </form>
-    </div>
+            <FormField
+              control={form.control}
+              name="confirmPassword"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Confirm Password</FormLabel>
+                  <FormControl>
+                    <div className="relative">
+                      <Input
+                        type={showConfirmPassword ? "text" : "password"}
+                        placeholder="Confirm your new password"
+                        disabled={isSubmitting || isSuccess}
+                        {...field}
+                      />
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="absolute right-0 top-0 h-full px-3 py-2 hover:bg-transparent"
+                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                        disabled={isSubmitting || isSuccess}
+                      >
+                        {showConfirmPassword ? (
+                          <EyeOffIcon className="h-4 w-4 text-muted-foreground" />
+                        ) : (
+                          <EyeIcon className="h-4 w-4 text-muted-foreground" />
+                        )}
+                      </Button>
+                    </div>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <Button type="submit" className="w-full" size="lg" disabled={isSubmitting || isSuccess}>
+              {isSubmitting ? "Resetting Password..." : "Reset Password"}
+            </Button>
+          </form>
+        </Form>
+      </div>
+    </Card>
   );
 }
