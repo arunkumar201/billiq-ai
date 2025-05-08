@@ -42,8 +42,8 @@ export const useSignUpMutation = () => {
       toast.error(error.message);
     },
     onSuccess: (data) => {
-      console.log(`User created successfully: ${data?.user.email}`);
-      toast.success("User created successfully");
+      console.debug(`User created successfully: ${data?.user.email}`);
+      toast.success("Please, Check your email for verification");
     },
   });
 };

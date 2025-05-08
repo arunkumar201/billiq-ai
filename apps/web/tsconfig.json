@@ -17,7 +17,8 @@
       "@/public/*": ["./public/*"],
       "@/env": ["./src/env.ts"],
       "@/contracts/*": ["./src/contracts/*"],
-      "@/auth/*": ["./src/auth/*"]
+      "@/auth/*": ["./src/auth/*"],
+      "@/emails/*": ["./emails/*"]
     }
   },
   "include": ["next-env.d.ts", "next.config.mjs", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

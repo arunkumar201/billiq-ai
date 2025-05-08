@@ -1,19 +1,19 @@
 "use client";
 
 import { type TForgotPasswordSchema, ZForgotPasswordSchema } from "@/contracts/auth";
-import { useForgotPasswordMutation } from "@/hooks/mutations/auth";
+import { authClient } from "@/lib/auth-client";
 import { Button, Input, Label } from "@billiq/ui/components/index";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 export function ForgotPasswordForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
-
-  const { mutateAsync: forgotPasswordMutation, isPending } = useForgotPasswordMutation();
+  const searchParams = useSearchParams();
 
   const {
     register,
@@ -27,16 +27,29 @@ export function ForgotPasswordForm() {
     },
   });
 
-  const isLoading = isPending || isSubmitting;
+  const isLoading = isSubmitting;
 
   const onSubmit = async (data: TForgotPasswordSchema) => {
     setServerError(null);
     setIsSuccess(false);
 
     try {
-      await forgotPasswordMutation(data);
-      reset();
-      setIsSuccess(true);
+      await authClient.forgetPassword({
+        email: data.email,
+        redirectTo: "/auth/reset-password",
+        fetchOptions: {
+          onError: ({ error }) => {
+            setServerError(error.message || "Failed to send reset link. Please try again.");
+          },
+          onSuccess: () => {
+            const params = new URLSearchParams(searchParams.toString());
+            params.set("emailSent", "true");
+            window.history.replaceState({}, "", `${window.location.pathname}?${params}`);
+            reset();
+            setIsSuccess(true);
+          },
+        },
+      });
     } catch (error) {
       setServerError(
         error instanceof Error ? error.message : "Failed to send reset link. Please try again.",
@@ -44,7 +57,7 @@ export function ForgotPasswordForm() {
     }
   };
 
-  if (isSuccess) {
+  if (isSuccess || searchParams.get("emailSent") === "true") {
     return (
       <div className="space-y-4">
         <div className="rounded-md bg-green-50 p-4 text-sm text-green-600 dark:bg-green-950/50 dark:text-green-400">
