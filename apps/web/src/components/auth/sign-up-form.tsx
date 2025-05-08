@@ -1,7 +1,7 @@
 "use client";
 
 import { type TSignUpSchema, ZSignUpSchema } from "@/contracts/auth";
-import { useSignUpMutation } from "@/hooks/mutations/auth";
+// import { useSignUpMutation } from "@/hooks/mutations/auth";
 import { authClient } from "@/lib/auth-client";
 import { Button, Checkbox, Input, Label } from "@billiq/ui/components/index";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -19,7 +19,7 @@ export function SignUpForm() {
   const router = useRouter();
   const [isSocialLoading, setIsSocialLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const { mutateAsync: signUpMutation, isPending: isMutationPending } = useSignUpMutation();
+  // const { mutateAsync: signUpMutation, isPending: isMutationPending } = useSignUpMutation();
 
   const {
     setValue,
@@ -39,16 +39,30 @@ export function SignUpForm() {
     },
   });
 
-  const isLoading = isMutationPending || isSubmitting || isSocialLoading || isPending;
+  const isLoading = isSubmitting || isSocialLoading || isPending;
 
   const onSubmit = async (data: TSignUpSchema) => {
     setServerError(null);
 
     try {
-      await signUpMutation(data);
-      reset();
-      startTransition(() => {
-        router.push("/dashboard");
+      // await signUpMutation(data);
+      await authClient.signUp.email({
+        email: data.email,
+        password: data.password,
+        name: `${data.firstName} ${data.lastName}`,
+        termsAccepted: data.termsAccepted,
+        callbackURL: "/auth/signIn",
+        fetchOptions: {
+          onSuccess: () => {
+            reset();
+            startTransition(() => {
+              router.push("/dashboard");
+            });
+          },
+          onError: ({ error }) => {
+            setServerError(error.message ?? "Failed to create account. Please try again.");
+          },
+        },
       });
     } catch (error) {
       setServerError(

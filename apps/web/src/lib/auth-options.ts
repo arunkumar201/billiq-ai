@@ -13,9 +13,10 @@ export const authOptions = {
   session: {
     cookieCache: {
       enabled: true,
-      maxAge: 5 * 60,
+      maxAge: 20,
     },
   },
+
   user: {
     additionalFields: {
       termsAccepted: {
@@ -49,7 +50,7 @@ export const authOptions = {
     resetPasswordTokenExpiresIn: 3600, // 1 hour
   },
   emailVerification: {
-    expiresIn: 3600, // 1 hour
+    expiresIn: 1800, // 30 minutes
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
     onEmailVerification: async (data) => {
@@ -81,6 +82,17 @@ export const authOptions = {
     google: {
       clientId: env.GOOGLE_CLIENT_ID,
       clientSecret: env.GOOGLE_CLIENT_SECRET,
+    },
+  },
+  rateLimit: {
+    enabled: true,
+    window: 30,
+    max: 4,
+    customRules: {
+      "/sign-in/email": {
+        window: 20,
+        max: 2,
+      },
     },
   },
   plugins: [nextCookies()],

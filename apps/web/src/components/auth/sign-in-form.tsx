@@ -1,7 +1,7 @@
 "use client";
 
 import { type TSignInSchema, ZSignInSchema } from "@/contracts/auth";
-import { useSignInMutation } from "@/hooks/mutations/auth";
+// import { useSignInMutation } from "@/hooks/mutations/auth";
 import { authClient } from "@/lib/auth-client";
 import { Button, Checkbox, Input, Label } from "@billiq/ui/components/index";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,7 +20,7 @@ export function SignInForm() {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  const { mutateAsync: signInMutation, isPending: isMutationPending } = useSignInMutation();
+  // const { mutateAsync: signInMutation, isPending: isMutationPending } = useSignInMutation();
 
   const {
     register,
@@ -35,16 +35,28 @@ export function SignInForm() {
     },
   });
 
-  const isLoading = isMutationPending || isSubmitting || isSocialLoading || isPending;
+  const isLoading = isSubmitting || isSocialLoading || isPending;
 
   const onSubmit = async (data: TSignInSchema) => {
     setServerError(null);
 
     try {
-      await signInMutation({ ...data, rememberMe });
-      reset();
-      startTransition(() => {
-        router.push("/dashboard");
+      // await signInMutation({ ...data, rememberMe });
+      await authClient.signIn.email({
+        email: data.email,
+        password: data.password,
+        callbackURL: "/dashboard",
+        fetchOptions: {
+          onSuccess: () => {
+            reset();
+            startTransition(() => {
+              router.push("/dashboard");
+            });
+          },
+          onError: ({ error }) => {
+            setServerError(error.message ?? "Failed to sign in. Please try again.");
+          },
+        },
       });
     } catch (error) {
       setServerError(
