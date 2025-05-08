@@ -1,6 +1,5 @@
 "use client";
 
-import { env } from "@/env";
 import {
   DEFAULT_ONLOAD_NAME,
   DEFAULT_SCRIPT_ID,
@@ -93,7 +92,9 @@ const TurnstileCaptcha = forwardRef<TurnstileCaptchaRef, TurnstileCaptchaProps>(
         <div className="flex justify-center">
           <Turnstile
             ref={turnstileRef}
-            siteKey={env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY ?? ""}
+            siteKey={
+              process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY ?? "0x4AAAAAABbmrfEDH-ne6LaL"
+            }
             injectScript={false}
             scriptOptions={{ id: DEFAULT_SCRIPT_ID }}
             onSuccess={handleSuccess}
