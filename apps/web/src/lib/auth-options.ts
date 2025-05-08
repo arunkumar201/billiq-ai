@@ -4,6 +4,7 @@ import { env } from "@/env";
 import { db } from "@billiq/database";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
+import { captcha } from "better-auth/plugins";
 import { sendForgotPasswordMagicLinkEmail, sendVerificationEmail } from "./email/send-email";
 
 export const authOptions = {
@@ -95,5 +96,19 @@ export const authOptions = {
       },
     },
   },
-  plugins: [nextCookies()],
+  plugins: [
+    nextCookies(),
+    captcha({
+      provider: "cloudflare-turnstile",
+      secretKey: env.CLOUDFLARE_CAPTCHA_SECRET,
+      endpoints: [
+        "*/sign-in/email",
+        "*/sign-in/social",
+        "*/sign-up",
+        "*/sign-in/email/verify",
+        "*/reset-password",
+        "*/api/v1/auth/*",
+      ],
+    }),
+  ],
 } satisfies BetterAuthOptions;

@@ -269,6 +269,7 @@ export default function ResourcesPage() {
 
                 <ul className="space-y-3 mb-6">
                   {category.resources.map((resource, idx) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
                     <li key={idx}>
                       <Link
                         href={resource.link}

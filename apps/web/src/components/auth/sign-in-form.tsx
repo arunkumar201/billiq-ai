@@ -8,9 +8,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { AuthProviders } from "./auth-providers";
+import { TurnstileCaptcha, type TurnstileCaptchaRef } from "./turnstile-captcha";
 
 export function SignInForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -19,6 +20,8 @@ export function SignInForm() {
   const [isSocialLoading, setIsSocialLoading] = useState(false);
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
+  const turnstileRef = useRef<TurnstileCaptchaRef>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   // const { mutateAsync: signInMutation, isPending: isMutationPending } = useSignInMutation();
 
@@ -40,13 +43,22 @@ export function SignInForm() {
   const onSubmit = async (data: TSignInSchema) => {
     setServerError(null);
 
+    if (!turnstileToken) {
+      setServerError("Please complete the captcha verification");
+      return;
+    }
+
     try {
       // await signInMutation({ ...data, rememberMe });
       await authClient.signIn.email({
         email: data.email,
         password: data.password,
         callbackURL: "/dashboard",
+        rememberMe,
         fetchOptions: {
+          headers: {
+            "x-captcha-response": turnstileToken,
+          },
           onSuccess: () => {
             reset();
             startTransition(() => {
@@ -55,6 +67,11 @@ export function SignInForm() {
           },
           onError: ({ error }) => {
             setServerError(error.message ?? "Failed to sign in. Please try again.");
+            // Reset the captcha when there's an error
+            if (turnstileRef.current) {
+              turnstileRef.current.reset();
+              setTurnstileToken(null);
+            }
           },
         },
       });
@@ -62,6 +79,11 @@ export function SignInForm() {
       setServerError(
         error instanceof Error ? error.message : "Failed to sign in. Please try again.",
       );
+      if (turnstileRef.current) {
+        // Reset the captcha when there's an error
+        turnstileRef.current.reset();
+        setTurnstileToken(null);
+      }
     }
   };
 
@@ -73,6 +95,11 @@ export function SignInForm() {
         provider: providerId as "github" | "google",
         callbackURL: "/dashboard",
         fetchOptions: {
+          headers: turnstileToken
+            ? {
+                "x-captcha-response": turnstileToken,
+              }
+            : undefined,
           onSuccess: () => {
             reset();
             startTransition(() => {
@@ -80,12 +107,26 @@ export function SignInForm() {
               setIsSocialLoading(false);
             });
           },
+          onError: () => {
+            setServerError("Failed to sign in with provider. Please try again.");
+            setIsSocialLoading(false);
+            // Reset the captcha when there's an error
+            if (turnstileRef.current) {
+              turnstileRef.current.reset();
+              setTurnstileToken(null);
+            }
+          },
         },
       });
     } catch (error) {
       console.error(error);
       setServerError("Failed to sign in with provider. Please try again.");
       setIsSocialLoading(false);
+      if (turnstileRef.current) {
+        // Reset the captcha when there's an error
+        turnstileRef.current.reset();
+        setTurnstileToken(null);
+      }
     }
   };
 
@@ -180,10 +221,28 @@ export function SignInForm() {
           </Link>
         </div>
 
+        <div className="my-4">
+          <TurnstileCaptcha
+            ref={turnstileRef}
+            onSuccess={setTurnstileToken}
+            onError={() => {
+              setTurnstileToken(null);
+              setServerError("Captcha verification failed. Please try again.");
+            }}
+            onExpire={() => {
+              setTurnstileToken(null);
+              setServerError("Captcha verification expired. Please try again.");
+            }}
+            theme="auto"
+            responseField={true}
+            responseFieldName="cf-turnstile-response"
+          />
+        </div>
+
         <Button
           type="submit"
           className="mt-8 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
-          disabled={isLoading}
+          disabled={isLoading || !turnstileToken}
         >
           {isLoading ? "Signing in..." : "Sign in"}
         </Button>

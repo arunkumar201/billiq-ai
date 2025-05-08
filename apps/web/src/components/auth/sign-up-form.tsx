@@ -8,9 +8,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { AuthProviders } from "./auth-providers";
+import { TurnstileCaptcha, type TurnstileCaptchaRef } from "./turnstile-captcha";
 
 export function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -19,6 +20,8 @@ export function SignUpForm() {
   const router = useRouter();
   const [isSocialLoading, setIsSocialLoading] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const turnstileRef = useRef<TurnstileCaptchaRef>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   // const { mutateAsync: signUpMutation, isPending: isMutationPending } = useSignUpMutation();
 
   const {
@@ -44,6 +47,11 @@ export function SignUpForm() {
   const onSubmit = async (data: TSignUpSchema) => {
     setServerError(null);
 
+    if (!turnstileToken) {
+      setServerError("Please complete the captcha verification");
+      return;
+    }
+
     try {
       // await signUpMutation(data);
       await authClient.signUp.email({
@@ -53,6 +61,9 @@ export function SignUpForm() {
         termsAccepted: data.termsAccepted,
         callbackURL: "/auth/signIn",
         fetchOptions: {
+          headers: {
+            "x-captcha-response": turnstileToken,
+          },
           onSuccess: () => {
             reset();
             startTransition(() => {
@@ -61,6 +72,11 @@ export function SignUpForm() {
           },
           onError: ({ error }) => {
             setServerError(error.message ?? "Failed to create account. Please try again.");
+            // Reset the captcha when there's an error
+            if (turnstileRef.current) {
+              turnstileRef.current.reset();
+              setTurnstileToken(null);
+            }
           },
         },
       });
@@ -68,6 +84,11 @@ export function SignUpForm() {
       setServerError(
         error instanceof Error ? error.message : "Failed to create account. Please try again.",
       );
+      if (turnstileRef.current) {
+        // Reset the captcha when there's an error
+        turnstileRef.current.reset();
+        setTurnstileToken(null);
+      }
     }
   };
 
@@ -79,6 +100,11 @@ export function SignUpForm() {
         provider: providerId as "github" | "google",
         callbackURL: "/dashboard",
         fetchOptions: {
+          headers: turnstileToken
+            ? {
+                "x-captcha-response": turnstileToken,
+              }
+            : undefined,
           onSuccess: () => {
             reset();
             startTransition(() => {
@@ -86,13 +112,26 @@ export function SignUpForm() {
             });
             setIsSocialLoading(false);
           },
+          onError: () => {
+            setServerError("Failed to sign in with provider. Please try again.");
+            setIsSocialLoading(false);
+            // Reset the captcha when there's an error
+            if (turnstileRef.current) {
+              turnstileRef.current.reset();
+              setTurnstileToken(null);
+            }
+          },
         },
       });
     } catch (error) {
       setIsSocialLoading(false);
       console.error(error);
       setServerError("Failed to sign in with provider. Please try again.");
-      setIsSocialLoading(false);
+      if (turnstileRef.current) {
+        // Reset the captcha when there's an error
+        turnstileRef.current.reset();
+        setTurnstileToken(null);
+      }
     }
   };
 
@@ -284,10 +323,28 @@ export function SignUpForm() {
           <p className="text-xs text-red-500 dark:text-red-400">{errors.termsAccepted.message}</p>
         )}
 
+        <div className="my-4">
+          <TurnstileCaptcha
+            ref={turnstileRef}
+            onSuccess={setTurnstileToken}
+            onError={() => {
+              setTurnstileToken(null);
+              setServerError("Captcha verification failed. Please try again.");
+            }}
+            onExpire={() => {
+              setTurnstileToken(null);
+              setServerError("Captcha verification expired. Please try again.");
+            }}
+            theme="auto"
+            responseField={true}
+            responseFieldName="cf-turnstile-response"
+          />
+        </div>
+
         <Button
           type="submit"
           className="mt-8 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
-          disabled={isLoading}
+          disabled={isLoading || !turnstileToken}
         >
           {isLoading ? "Creating account..." : "Create account"}
         </Button>

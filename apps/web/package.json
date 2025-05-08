@@ -20,6 +20,7 @@
     "@billiq/database": "workspace:*",
     "@billiq/ui": "workspace:*",
     "@hookform/resolvers": "^5.0.1",
+    "@marsidev/react-turnstile": "^1.1.0",
     "@react-email/components": "0.0.38",
     "@react-email/render": "1.1.0",
     "@react-email/tailwind": "1.0.5",
@@ -48,9 +49,9 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.1",
     "autoprefixer": "^10.4.20",
+    "next": "*",
     "postcss": "^8.5.3",
     "react-email": "^4.0.11",
-    "next": "*",
     "tailwindcss": "^4.1.4",
     "typescript": "5.8.2"
   }

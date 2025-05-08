@@ -10,6 +10,7 @@ const server = {
   GITHUB_CLIENT_SECRET: z.string().min(1),
   RESEND_API_KEY: z.string().min(1),
   EMAIL_FROM: z.string().min(1),
+  CLOUDFLARE_CAPTCHA_SECRET: z.string().min(1),
 } as const;
 
 const client = {
@@ -17,6 +18,7 @@ const client = {
   NEXT_PUBLIC_NODE_ENV: z.enum(["development", "production", "test"]),
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string().min(1),
   NEXT_PUBLIC_API_URL: z.string().min(1).url(),
+  NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY: z.string().min(1),
 } as const;
 
 export const env = createEnv({
@@ -37,5 +39,7 @@ export const env = createEnv({
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
     EMAIL_FROM: process.env.EMAIL_FROM,
+    CLOUDFLARE_CAPTCHA_SECRET: process.env.CLOUDFLARE_CAPTCHA_SECRET,
+    NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_CLOUDFLARE_CAPTCHA_SITE_KEY,
   },
 });

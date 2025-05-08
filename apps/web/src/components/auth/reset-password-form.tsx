@@ -19,9 +19,10 @@ import { cn } from "@billiq/ui/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AlertCircle, EyeIcon, EyeOffIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
+import { TurnstileCaptcha, type TurnstileCaptchaRef } from "./turnstile-captcha";
 
 type ResetPasswordFormData = z.infer<typeof ZResetPasswordSchema>;
 
@@ -35,6 +36,8 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   const [error, setError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
   const router = useRouter();
+  const turnstileRef = useRef<TurnstileCaptchaRef>(null);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   // const { mutateAsync: resetPassword, isPending } = useResetPasswordMutation();
 
   const form = useForm<ResetPasswordFormData>({
@@ -48,14 +51,28 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   const onSubmit = async (data: ResetPasswordFormData) => {
     try {
       setError(null);
+
+      if (!turnstileToken) {
+        setError("Please complete the captcha verification");
+        return;
+      }
+
       await authClient.resetPassword({
         newPassword: data.password,
         token,
         fetchOptions: {
+          headers: {
+            "x-captcha-response": turnstileToken,
+          },
           onError: ({ error }) => {
             setError(
               error?.message || "Failed to reset password. Please try again or request a new link.",
             );
+            // Reset the captcha when there's an error
+            if (turnstileRef.current) {
+              turnstileRef.current.reset();
+              setTurnstileToken(null);
+            }
           },
           onSuccess: () => {
             setIsSuccess(true);
@@ -70,6 +87,11 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
     } catch (err) {
       setError("An unexpected error occurred. Please try again.");
       console.error("Reset password error:", err);
+      if (turnstileRef.current) {
+        // Reset the captcha when there's an error
+        turnstileRef.current.reset();
+        setTurnstileToken(null);
+      }
     }
   };
 
@@ -167,7 +189,30 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
               )}
             />
 
-            <Button type="submit" className="w-full" size="lg" disabled={isSubmitting || isSuccess}>
+            <div className="my-4">
+              <TurnstileCaptcha
+                ref={turnstileRef}
+                onSuccess={setTurnstileToken}
+                onError={() => {
+                  setTurnstileToken(null);
+                  setError("Captcha verification failed. Please try again.");
+                }}
+                onExpire={() => {
+                  setTurnstileToken(null);
+                  setError("Captcha verification expired. Please try again.");
+                }}
+                theme="auto"
+                responseField={true}
+                responseFieldName="cf-turnstile-response"
+              />
+            </div>
+
+            <Button
+              type="submit"
+              className="w-full"
+              size="lg"
+              disabled={isSubmitting || isSuccess || !turnstileToken}
+            >
               {isSubmitting ? "Resetting Password..." : "Reset Password"}
             </Button>
           </form>
