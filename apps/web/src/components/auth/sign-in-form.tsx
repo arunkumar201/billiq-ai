@@ -103,7 +103,7 @@ export function SignInForm() {
           onSuccess: () => {
             reset();
             startTransition(() => {
-              router.push("/dashboard");
+              window.location.href = "/dashboard";
               setIsSocialLoading(false);
             });
           },

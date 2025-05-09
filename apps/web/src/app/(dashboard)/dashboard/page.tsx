@@ -1,7 +1,7 @@
 import { auth } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@billiq/ui/components/ui/card";
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { RedirectType, redirect } from "next/navigation";
 import { UserProfile } from "./components/user-profile";
 
 export const metadata = {
@@ -15,7 +15,7 @@ export default async function DashboardPage() {
   });
 
   if (!session) {
-    redirect("/auth/sign-in");
+    redirect("/auth/sign-in", RedirectType.replace);
   }
 
   return (
