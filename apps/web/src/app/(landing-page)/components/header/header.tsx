@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { Button } from "@billiq/ui/button";
 import {
   NavigationMenu,
@@ -27,6 +28,7 @@ import {
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
+import type React from "react";
 import { useState } from "react";
 
 const productLinks = [
@@ -104,7 +106,8 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
-
+  const { data, isPending } = authClient.useSession();
+  const session = data?.session;
   // Track scroll position to apply styles
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 10);
@@ -290,12 +293,17 @@ export function Header() {
           <div className="hidden md:flex items-center gap-4">
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
-                variant="outline"
+                variant="link"
                 size="sm"
-                className="h-9 bg-background/50 hover:bg-accent border-border/50 rounded-full px-6"
+                disabled={isPending}
+                className="h-9 bg-white hover:bg-gray-100 border border-gray-300 rounded-md px-6 shadow-sm transition-colors duration-200 rounded-full"
                 asChild
               >
-                <Link href="/auth/sign-in">Sign In</Link>
+                {session ? (
+                  <Link href="/dashboard">Dashboard</Link>
+                ) : (
+                  <Link href="/auth/sign-in">Sign In</Link>
+                )}
               </Button>
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -305,6 +313,7 @@ export function Header() {
                   size="sm"
                   className="relative h-9 bg-gradient-to-r from-blue-500 to-teal-400 hover:from-blue-600 hover:to-teal-500 rounded-full px-6"
                   asChild
+                  disabled={isPending}
                 >
                   <Link href="/auth/sign-up">Get Started</Link>
                 </Button>
@@ -376,13 +385,31 @@ export function Header() {
             </div>
 
             <div className="flex flex-col gap-3">
-              <Button variant="outline" asChild>
-                <Link href="/auth/sign-in" onClick={() => setIsMobileMenuOpen(false)}>
-                  Sign In
-                </Link>
+              <Button
+                variant="ghost"
+                asChild
+                disabled={isPending}
+                className="bg-background/50 hover:bg-accent/50"
+              >
+                {session ? (
+                  <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>
+                    Dashboard
+                  </Link>
+                ) : (
+                  <Link href="/auth/sign-in" onClick={() => setIsMobileMenuOpen(false)}>
+                    Sign In
+                  </Link>
+                )}
               </Button>
-              <Button className="bg-gradient-to-r from-blue-500 to-teal-400" asChild>
-                <Link href="/auth/sign-up" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button
+                className="bg-gradient-to-r from-blue-500 to-teal-400"
+                asChild
+                disabled={isPending}
+              >
+                <Link
+                  href={session ? "/dashboard" : "/auth/sign-up"}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
                   Get Started
                 </Link>
               </Button>

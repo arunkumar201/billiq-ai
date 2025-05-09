@@ -1,6 +1,9 @@
 import { AuthHeader } from "@/components/auth/auth-header";
 import { SignUpForm } from "@/components/auth/sign-up-form";
+import { auth } from "@/lib/auth";
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Create Account | BilliqAI - AI Chatbot Platform",
@@ -9,7 +12,17 @@ export const metadata: Metadata = {
   keywords: "AI chatbots, create account, sign up, document chatbots, chatDocs",
 };
 
-export default function SignUp() {
+export default async function SignUp() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+    query: {
+      disableCookieCache: true,
+    },
+  });
+
+  if (session) {
+    redirect("/dashboard");
+  }
   return (
     <>
       <AuthHeader

@@ -11,12 +11,14 @@ type AuthRootLayoutProps = {
 export default async function AuthRootLayout({ children }: AuthRootLayoutProps) {
   const session = await auth.api.getSession({
     headers: await headers(),
+    query: {
+      disableCookieCache: true,
+    },
   });
 
   if (session) {
-    return redirect("/dashboard");
+    redirect("/dashboard");
   }
-
   return (
     <AuthLayout
       title="Welcome to BillIQ AI"
