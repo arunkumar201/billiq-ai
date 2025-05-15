@@ -1,5 +1,6 @@
 {
-  "cSpell.words": [
+	"cSpell.words": [
+		"billiq",
 		"cmdk",
 		"cuid",
 		"embla",
@@ -13,9 +14,9 @@
 		"vercel",
 		"Xero"
 	],
-  "editor.formatOnSave": true,
-  "editor.codeActionsOnSave": {
-    "source.fixAll": "explicit",
-    "source.organizeImports": "explicit"
-  }
+	"editor.formatOnSave": true,
+	"editor.codeActionsOnSave": {
+		"source.fixAll": "explicit",
+		"source.organizeImports": "explicit"
+	}
 }

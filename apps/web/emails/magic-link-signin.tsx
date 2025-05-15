@@ -32,6 +32,7 @@ export default function MagicLinkSignin({
 }: Props) {
   const previewText = "Sign in to BilliqAI";
 
+  console.log("email", email);
   return (
     <Html>
       <Head />

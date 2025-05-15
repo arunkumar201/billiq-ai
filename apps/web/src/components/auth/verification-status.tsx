@@ -1,14 +1,16 @@
 "use client";
 
-import { Button } from "@billiq/ui/button";
 import { Card } from "@billiq/ui/card";
+import { Button } from "@billiq/ui/components/ui/button";
 import { cn } from "@billiq/ui/lib/utils";
 import { CheckCircle2, type LucideIcon, XCircle } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
 
 interface VerificationStatusProps {
   status: "invalid" | "failed" | "success" | "magic-link-success";
   className?: string;
+  isPending?: boolean;
 }
 
 const statusConfig = {
@@ -85,8 +87,14 @@ const statusConfig = {
   }
 >;
 
-export function VerificationStatus({ status, className }: VerificationStatusProps) {
+export function VerificationStatus({
+  status,
+  className,
+  isPending = false,
+}: VerificationStatusProps) {
   const config = statusConfig[status];
+  const [isTransitioning, startTransition] = useTransition();
+  const router = useRouter();
 
   return (
     <Card className={cn("w-full", className)}>
@@ -113,11 +121,16 @@ export function VerificationStatus({ status, className }: VerificationStatusProp
 
           {/* Action */}
           <Button
-            asChild
             size={config.action.variant === "default" ? "lg" : undefined}
             variant={config.action.variant}
+            disabled={isPending || isTransitioning}
+            onClick={() => {
+              startTransition(() => {
+                router.replace(config.action.href);
+              });
+            }}
           >
-            <Link href={config.action.href}>{config.action.label}</Link>
+            {config.action.label} {isPending && "Loading..."}
           </Button>
         </div>
       </div>
