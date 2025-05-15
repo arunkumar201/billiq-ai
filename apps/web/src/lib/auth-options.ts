@@ -4,8 +4,12 @@ import { env } from "@/env";
 import { db } from "@billiq/database";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
-import { captcha } from "better-auth/plugins";
-import { sendForgotPasswordMagicLinkEmail, sendVerificationEmail } from "./email/send-email";
+import { captcha, magicLink } from "better-auth/plugins";
+import {
+  sendForgotPasswordMagicLinkEmail,
+  sendMagicLinkEmail,
+  sendVerificationEmail,
+} from "./email/send-email";
 
 export const authOptions = {
   database: prismaAdapter(db, {
@@ -109,6 +113,30 @@ export const authOptions = {
         "*/reset-password",
         "*/api/v1/auth/*",
       ],
+    }),
+    magicLink({
+      sendMagicLink: async ({ email, token }) => {
+        try {
+          const firstName = email.includes("@") ? email.split("@")[0] : "User";
+
+          await sendMagicLinkEmail({
+            to: email,
+            subject: "Sign in to BilliqAI",
+            firstName: firstName || "User",
+            token,
+            url: `${env.NEXT_PUBLIC_WEB_URL}/auth/sign-in/magic-link?token=${token}`,
+          });
+        } catch (error) {
+          console.error("Error sending magic link email:", error);
+          throw new Error("Failed to send magic link email");
+        }
+      },
+      disableSignUp: true,
+      expiresIn: 60 * 5, // 5 minutes
+      rateLimit: {
+        window: 30,
+        max: 4,
+      },
     }),
   ],
 } satisfies BetterAuthOptions;

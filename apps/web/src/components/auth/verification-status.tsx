@@ -7,7 +7,7 @@ import { CheckCircle2, type LucideIcon, XCircle } from "lucide-react";
 import Link from "next/link";
 
 interface VerificationStatusProps {
-  status: "invalid" | "failed" | "success";
+  status: "invalid" | "failed" | "success" | "magic-link-success";
   className?: string;
 }
 
@@ -48,6 +48,20 @@ const statusConfig = {
     bgClassName: "bg-success/10 dark:bg-success/20",
     message:
       "Thank you for verifying your email address. You can now access all features of your account.",
+    action: {
+      href: "/dashboard",
+      label: "Go to Dashboard",
+      variant: "default" as const,
+    },
+  },
+  "magic-link-success": {
+    title: "Sign In Successful!",
+    description: "You have successfully signed in with a magic link.",
+    icon: CheckCircle2,
+    iconClassName: "text-success",
+    bgClassName: "bg-success/10 dark:bg-success/20",
+    message:
+      "You're now securely signed in to your account. You can start using all features of the application.",
     action: {
       href: "/dashboard",
       label: "Go to Dashboard",

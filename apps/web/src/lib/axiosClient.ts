@@ -1,6 +1,5 @@
 import { env } from "@/env";
 import axios, { type AxiosError, type AxiosResponse } from "axios";
-
 const baseURL = env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api/v1";
 
 export const axiosClient = axios.create({

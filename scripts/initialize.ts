@@ -148,4 +148,4 @@ export const initialize = async (options: InitOptions = {}): Promise<void> => {
   }
 };
 
-setupEnvironmentVariables();
+// setupEnvironmentVariables();

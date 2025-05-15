@@ -42,6 +42,9 @@ export const auth = betterAuth({
   },
 
   advanced: {
+    database: {
+      generateId: false,
+    },
     cookiePrefix: "billiq_secure",
     cookies: {
       session: {
