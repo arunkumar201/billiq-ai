@@ -165,7 +165,7 @@ importers:
     dependencies:
       '@prisma/client':
         specifier: ^6.7.0
-        version: 6.7.0(prisma@6.8.0)(typescript@5.8.2)
+        version: 6.8.2(prisma@6.8.0)(typescript@5.8.2)
     devDependencies:
       '@billiq/typescript-config':
         specifier: workspace:*
@@ -1374,8 +1374,8 @@ packages:
       tslib: 2.8.1
     dev: false
 
-  /@prisma/client@6.7.0(prisma@6.8.0)(typescript@5.8.2):
-    resolution: {integrity: sha512-+k61zZn1XHjbZul8q6TdQLpuI/cvyfil87zqK2zpreNIXyXtpUv3+H/oM69hcsFcZXaokHJIzPAt5Z8C8eK2QA==}
+  /@prisma/client@6.8.2(prisma@6.8.0)(typescript@5.8.2):
+    resolution: {integrity: sha512-5II+vbyzv4si6Yunwgkj0qT/iY0zyspttoDrL3R4BYgLdp42/d2C8xdi9vqkrYtKt9H32oFIukvyw3Koz5JoDg==}
     engines: {node: '>=18.18'}
     requiresBuild: true
     peerDependencies:
