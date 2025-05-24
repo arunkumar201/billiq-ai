@@ -4,7 +4,7 @@ import { env } from "@/env";
 import { db } from "@billiq/database";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
-import { captcha, magicLink } from "better-auth/plugins";
+import { captcha, magicLink, openAPI } from "better-auth/plugins";
 import {
   sendForgotPasswordMagicLinkEmail,
   sendMagicLinkEmail,
@@ -113,6 +113,9 @@ export const authOptions = {
         "*/reset-password",
         "*/api/v1/auth/*",
       ],
+    }),
+    openAPI({
+      disableDefaultReference: false,
     }),
     magicLink({
       sendMagicLink: async ({ email, token }) => {
