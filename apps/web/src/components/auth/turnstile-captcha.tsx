@@ -79,7 +79,7 @@ const TurnstileCaptcha = forwardRef<TurnstileCaptchaRef, TurnstileCaptchaProps>(
     };
 
     return (
-      <>
+      <div>
         <Script
           id={DEFAULT_SCRIPT_ID}
           src={SCRIPT_URL}
@@ -89,7 +89,7 @@ const TurnstileCaptcha = forwardRef<TurnstileCaptchaRef, TurnstileCaptchaProps>(
           }}
         />
 
-        <div className="flex justify-center">
+        <div className="flex justify-center mt-4 -mb-4">
           <Turnstile
             ref={turnstileRef}
             siteKey={
@@ -107,7 +107,7 @@ const TurnstileCaptcha = forwardRef<TurnstileCaptchaRef, TurnstileCaptchaProps>(
             {...props}
           />
         </div>
-      </>
+      </div>
     );
   },
 );

@@ -301,29 +301,31 @@ export function SignUpForm() {
           />
           <Label
             htmlFor="termsAccepted"
-            className="mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400"
+            className="flex flex-wrap items-center gap-2 mt-1 text-sm leading-relaxed text-gray-600 dark:text-gray-400"
           >
-            I agree to the{" "}
-            <Link
-              href="/terms"
-              className="font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-            >
-              Terms of Service
-            </Link>{" "}
-            and{" "}
-            <Link
-              href="/privacy"
-              className="font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-            >
-              Privacy Policy
-            </Link>
+            <span className="hidden md:block">I agree to the</span>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/terms"
+                className="font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+              >
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/privacy"
+                className="font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+              >
+                Privacy Policy
+              </Link>
+            </div>
           </Label>
         </div>
         {errors.termsAccepted && (
           <p className="text-xs text-red-500 dark:text-red-400">{errors.termsAccepted.message}</p>
         )}
 
-        <div className="my-4">
+        <div className="-my-3">
           <TurnstileCaptcha
             ref={turnstileRef}
             onSuccess={setTurnstileToken}
