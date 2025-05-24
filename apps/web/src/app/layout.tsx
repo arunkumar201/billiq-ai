@@ -5,7 +5,9 @@ import "./globals.css";
 import { QueryProvider } from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { DesignSystemProvider } from "@billiq/ui";
+import NextTopLoader from "nextjs-toploader";
 import type React from "react";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -21,6 +23,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
+        <NextTopLoader
+          color="#3498db"
+          shadow="0 0 10px rgba(52, 152, 219, 0.7), 0 0 5px rgba(52, 152, 219, 0.7)"
+          showSpinner={true}
+          zIndex={1600}
+          showAtBottom={false}
+        />
         <ThemeProvider>
           <QueryProvider>
             <DesignSystemProvider>{children}</DesignSystemProvider>
