@@ -32,7 +32,6 @@ export default async function DashboardPage() {
               </p>
               <p className="text-base font-medium">{session.user?.email}</p>
             </div>
-
             <UserProfile />
           </div>
         </CardContent>

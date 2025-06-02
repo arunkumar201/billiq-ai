@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 
 import { QueryProvider } from "@/providers/query-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { DesignSystemProvider } from "@billiq/ui";
+import { Roboto_Mono } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import type React from "react";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Roboto_Mono({
+  subsets: ["vietnamese"],
+  weight: ["400", "100", "300", "500", "700"],
+});
 
 export const metadata: Metadata = {
   title: "BillIQ - Intelligent Billing Management",
