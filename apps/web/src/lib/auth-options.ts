@@ -18,7 +18,7 @@ export const authOptions = {
   session: {
     cookieCache: {
       enabled: true,
-      maxAge: 20,
+      maxAge: 5,
     },
   },
 

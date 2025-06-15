@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type * as React from "react";
 
+import { useSessionQuery } from "@/hooks/query/useSessionQuery";
 import {
   Sidebar,
   SidebarContent,
@@ -25,6 +26,9 @@ import {
   SidebarHeader,
   SidebarRail,
 } from "@billiq/ui/components/ui/sidebar";
+import { RedirectType, redirect } from "next/navigation";
+import { useCallback, useEffect, useRef } from "react";
+import toast from "react-hot-toast";
 import { type NavItem, NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
 import { TeamSwitcher } from "./team-switcher";
@@ -176,6 +180,73 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { data: userInfo, isPending } = useSessionQuery();
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const isLoggingOutRef = useRef(false);
+
+  const handleSessionExpiry = useCallback(async () => {
+    if (isLoggingOutRef.current) return;
+
+    isLoggingOutRef.current = true;
+
+    try {
+      await toast.promise(
+        new Promise<void>((resolve) => {
+          setTimeout(() => {
+            resolve();
+          }, 1500);
+        }),
+        {
+          loading: "Session expired. Logging out...",
+          success: "Redirecting to sign in",
+          error: "Error during logout",
+        },
+        {
+          position: "top-center",
+          duration: 2000,
+        },
+      );
+
+      redirect("/auth/sign-in", RedirectType.replace);
+    } catch (error) {
+      console.error("Logout error:", error);
+      redirect("/auth/sign-in", RedirectType.replace);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+
+    if (userInfo?.data?.session) {
+      isLoggingOutRef.current = false;
+      return;
+    }
+
+    if (!isPending && !userInfo?.data?.session && !isLoggingOutRef.current) {
+      timeoutRef.current = setTimeout(() => {
+        handleSessionExpiry();
+      }, 1000);
+    }
+
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+        timeoutRef.current = null;
+      }
+    };
+  }, [userInfo?.data?.session, isPending, handleSessionExpiry]);
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
