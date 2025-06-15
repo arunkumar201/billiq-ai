@@ -1,7 +1,6 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
 import { useQuery } from "@tanstack/react-query";
-import toast from "react-hot-toast";
 
 export const useSessionQuery = () => {
   return useQuery({
@@ -13,7 +12,7 @@ export const useSessionQuery = () => {
             // console.log(data)
           },
           onError: (error) => {
-            toast.success(error?.error?.message || "User is not logged in");
+            // toast.success(error?.error?.message || "User is not logged in");
           },
         },
         query: {
