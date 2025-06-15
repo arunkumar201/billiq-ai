@@ -137,8 +137,8 @@ export const authOptions = {
       disableSignUp: true,
       expiresIn: 60 * 5, // 5 minutes
       rateLimit: {
-        window: 30,
-        max: 4,
+        window: 20,
+        max: 15,
       },
     }),
   ],
