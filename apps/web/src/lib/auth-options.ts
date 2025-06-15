@@ -92,7 +92,7 @@ export const authOptions = {
   rateLimit: {
     enabled: true,
     window: 60,
-    max: 4,
+    max: 40,
     customRules: {
       "/sign-in/email": {
         window: 60,
