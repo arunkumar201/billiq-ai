@@ -1,30 +1,26 @@
-import { auth } from "@/lib/auth";
-import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { redirect } from "next/navigation";
-import type { ReactNode } from "react";
-export const metadata: Metadata = {
-  title: "Dashboard | BillIQ",
-  description: "Manage your billing and invoices with BillIQ",
-};
+import { AppSidebar } from "@/components/app-sidebar";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { Separator } from "@billiq/ui/components/ui/separator";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@billiq/ui/components/ui/sidebar";
 
-interface DashboardLayoutProps {
-  children: ReactNode;
-}
-
-export default async function DashboardLayout({ children }: DashboardLayoutProps) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-    query: {
-      disableCookieCache: false,
-    },
-  });
-  if (!session) {
-    redirect("/auth/sign-in");
-  }
+export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <main>{children}</main>
-    </div>
+    <SidebarProvider>
+      <AppSidebar />
+      <SidebarInset>
+        <header className="flex h-16 shrink-0 items-center justify-between gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+          <div className="flex items-center gap-2 px-4">
+            <SidebarTrigger className="-ml-1" />
+            <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
+            <Breadcrumbs />
+          </div>
+          <div className="flex items-center gap-2 m-4">
+            <ThemeToggle className="h-8 w-8 cursor-pointer" />
+          </div>
+        </header>
+        <div className="flex flex-1 flex-col gap-4 p-4 pt-0">{children}</div>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

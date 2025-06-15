@@ -47,7 +47,8 @@
     "./toggle-group": "./components/ui/toggle-group.tsx",
     "./utils": "./lib/utils.ts",
     "./animated-tooltip": "./components/ui/animated-tooltip.tsx",
-    "./mesh-gradient": "./components/ui/mesh-gradient.tsx"
+    "./mesh-gradient": "./components/ui/mesh-gradient.tsx",
+    "./sidebar": "./components/ui/sidebar.tsx"
   },
   "scripts": {
     "check-types": "tsc --noEmit",

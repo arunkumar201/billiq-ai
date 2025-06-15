@@ -1,43 +1,78 @@
-import { env } from "@/env"; // Import environment variables
 import { betterFetch } from "@better-fetch/fetch";
-import { type NextRequest, NextResponse } from "next/server";
-import type { auth } from "./lib/auth";
+import type { Session } from "better-auth";
+import type { NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 
-type Session = typeof auth.$Infer.Session;
+const logger = console;
+
+const PROTECTED_ROUTES = ["/protected", "/dashboard"];
+const VERIFICATION_ROUTES = ["/auth/verify-email"];
+const AUTH_ROUTES = ["/auth/sign-in", "/auth/sign-up"];
+
+function isRouteMatch(pathname: string, routes: string[]): boolean {
+  return routes.some((route) => pathname.startsWith(route));
+}
 
 export async function middleware(request: NextRequest) {
-  const apiUrl = new URL("/api/auth/get-session", env.NEXT_PUBLIC_API_URL);
+  const { pathname } = request.nextUrl;
 
   try {
-    const { data: session } = await betterFetch<Session>(apiUrl.toString(), {
-      headers: {
-        cookie: request.headers.get("cookie") || "",
-      },
-    });
-
-    const isProtectedRoute = ["/protected", "/dashboard"].some((route) =>
-      request.nextUrl.pathname.startsWith(route),
-    );
-
-    const isVerificationRoute = ["/auth/verify-email"].some((route) =>
-      request.nextUrl.pathname.startsWith(route),
-    );
-
-    if (isVerificationRoute) {
+    if (!isRouteMatch(pathname, [...PROTECTED_ROUTES, ...VERIFICATION_ROUTES])) {
       return NextResponse.next();
     }
 
-    if (isProtectedRoute && !session) {
-      return NextResponse.redirect(new URL("/auth/sign-in", request.url));
-    }
-  } catch (error) {
-    console.error("Error fetching session:", error);
-    return NextResponse.redirect(new URL("/auth/sign-in", request.url));
-  }
+    const { data: session } = await betterFetch<Session>("/api/auth/get-session", {
+      baseURL: request.nextUrl.origin,
+      headers: {
+        cookie: request.headers.get("cookie") || "",
+      },
+      query: {
+        disableCookieCache: true,
+      },
+    });
 
-  return NextResponse.next();
+    // Verification routes
+    if (isRouteMatch(pathname, VERIFICATION_ROUTES)) {
+      return NextResponse.next();
+    }
+
+    // Auth routes
+    if (isRouteMatch(pathname, AUTH_ROUTES)) {
+      if (session) {
+        logger.info("Redirecting authenticated user to dashboard");
+        return NextResponse.redirect(new URL("/dashboard", request.url));
+      }
+      return NextResponse.next();
+    }
+
+    // Protected routes
+    if (isRouteMatch(pathname, PROTECTED_ROUTES)) {
+      if (!session) {
+        logger.info("Unauthenticated access to protected route");
+        const signInUrl = new URL("/auth/sign-in", request.url);
+        signInUrl.searchParams.set("callbackUrl", pathname);
+        return NextResponse.redirect(signInUrl);
+      }
+      return NextResponse.next();
+    }
+
+    return NextResponse.next();
+  } catch (error) {
+    logger.error("Middleware error", {
+      error: error instanceof Error ? error.message : "Unknown error",
+      pathname,
+    });
+
+    if (!isRouteMatch(pathname, AUTH_ROUTES)) {
+      const signInUrl = new URL("/auth/sign-in", request.url);
+      signInUrl.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(signInUrl);
+    }
+
+    return NextResponse.next();
+  }
 }
 
 export const config = {
-  matcher: ["/protected", "/dashboard", "/api/v1/:path*"],
+  matcher: ["/protected/:path*", "/dashboard/:path*", "/api/v1/:path*", "/auth/:path*"],
 };
