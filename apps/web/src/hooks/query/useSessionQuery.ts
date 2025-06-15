@@ -1,6 +1,7 @@
 "use client";
 import { authClient } from "@/lib/auth-client";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
 export const useSessionQuery = () => {
   return useQuery({
@@ -26,5 +27,31 @@ export const useSessionQuery = () => {
     refetchOnWindowFocus: true,
     refetchOnMount: true,
     refetchIntervalInBackground: true,
+  });
+};
+
+//use singOut
+export const useSignOutMutation = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async () => {
+      await authClient.signOut({
+        fetchOptions: {
+          onSuccess: async (data) => {
+            await queryClient.invalidateQueries({
+              queryKey: ["session"],
+            });
+            toast.success("User signed out successfully");
+          },
+          onError: (error) => {
+            toast.success(error?.error?.message || "User is not logged in");
+          },
+        },
+        query: {
+          disableCookieCache: true,
+        },
+      });
+    },
   });
 };
