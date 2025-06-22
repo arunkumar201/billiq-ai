@@ -1,5 +1,5 @@
-import { ProxyDetails, proxyManager } from "@/lib/proxy/ProxyManager";
-import { NextRequest, NextResponse } from "next/server";
+import { type ProxyDetails, proxyManager } from "@/lib/proxy/ProxyManager";
+import { type NextRequest, NextResponse } from "next/server";
 import { STATIC_PROXIES } from "scripts/seedProxies";
 import { z } from "zod";
 
@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
       proxies = [...stats.proxies] as ProxyDetails[];
       console.log("Proxies:", proxies);
     }
-    const proxiesWithUrls = proxies!?.map((proxy) => ({
+    const proxiesWithUrls = proxies?.map((proxy) => ({
       ...proxy,
       url: constructProxyUrl(proxy),
       countryUrl: country ? constructProxyUrl(proxy, country) : undefined,

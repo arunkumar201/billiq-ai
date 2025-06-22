@@ -1,5 +1,5 @@
-import { Proxy as DbProxy, PrismaClient } from "@billiq/database";
-import { RedisClientType } from "redis";
+import { type Proxy as DbProxy, PrismaClient } from "@billiq/database";
+import type { Redis as RedisClientType } from "ioredis";
 import { v4 as uuidv4 } from "uuid";
 import { connectRedis, getRedisClient } from "../redis";
 
@@ -57,8 +57,7 @@ export class ProxyManager {
   public async initialize(): Promise<void> {
     await connectRedis();
     this.redis = await getRedisClient();
-    // Initialize Redis connection
-    if (this.redis && !this.redis.isOpen) {
+    if (this.redis) {
       await this.redis.connect();
     }
     await this.healthCheckAllProxies();
@@ -153,7 +152,8 @@ export class ProxyManager {
             lockedBy: this.instanceId,
             lockedUntil: lockedUntil.toISOString(),
           }),
-          { PX: this.PROXY_LOCK_DURATION },
+          "PX",
+          this.PROXY_LOCK_DURATION,
         );
 
         return {
