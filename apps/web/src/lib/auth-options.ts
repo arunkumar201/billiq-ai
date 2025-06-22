@@ -10,15 +10,17 @@ import {
   sendMagicLinkEmail,
   sendVerificationEmail,
 } from "./email/send-email";
+import { getRedisClient } from "./redis";
 
 export const authOptions = {
   database: prismaAdapter(db, {
     provider: "postgresql",
   }),
   session: {
+    expiresIn: 60 * 60 * 24 * 3, //3 days
     cookieCache: {
       enabled: true,
-      maxAge: 5,
+      maxAge: 60 * 0.3, //30 seconds
     },
   },
 
@@ -89,6 +91,36 @@ export const authOptions = {
       clientSecret: env.GOOGLE_CLIENT_SECRET,
     },
   },
+
+  // This is for the redis session storage
+  secondaryStorage: {
+    async get(key) {
+      let redisClient = await getRedisClient();
+      if (!redisClient) {
+        redisClient = await getRedisClient();
+      }
+      const value = await redisClient.get(key);
+      return value ? value : null;
+    },
+    async set(key, value, ttl) {
+      let redisClient = await getRedisClient();
+      if (!redisClient) {
+        redisClient = await getRedisClient();
+      }
+      if (ttl) {
+        await redisClient.set(key, value, "EX", ttl);
+      } else {
+        await redisClient.set(key, value);
+      }
+    },
+    async delete(key) {
+      let redisClient = await getRedisClient();
+      if (!redisClient) {
+        redisClient = await getRedisClient();
+      }
+      await redisClient.del(key);
+    },
+  },
   rateLimit: {
     enabled: true,
     window: 60,
@@ -107,6 +139,7 @@ export const authOptions = {
         max: 30,
       },
     },
+    storage: "secondary-storage",
   },
   plugins: [
     nextCookies(),
@@ -114,12 +147,13 @@ export const authOptions = {
       provider: "cloudflare-turnstile",
       secretKey: env.CLOUDFLARE_CAPTCHA_SECRET,
       endpoints: [
-        "*/sign-in/email",
-        "*/sign-in/social",
-        "*/sign-up",
-        "*/sign-in/email/verify",
-        "*/reset-password",
-        "*/api/v1/auth/*",
+        "/sign-in/email",
+        "/sign-in/social",
+        "/sign-up",
+        "/sign-in/email/verify",
+        "/reset-password",
+        "/api/v1/auth/*",
+        "/forgot-password",
       ],
     }),
     openAPI({

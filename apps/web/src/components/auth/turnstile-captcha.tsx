@@ -35,7 +35,6 @@ const TurnstileCaptcha = forwardRef<TurnstileCaptchaRef, TurnstileCaptchaProps>(
     const turnstileRef = useRef<TurnstileInstance>(null);
     const [token, setToken] = useState<string | null>(null);
 
-    // Expose methods to parent component
     useImperativeHandle(ref, () => ({
       reset: () => {
         if (turnstileRef.current) {

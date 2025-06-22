@@ -26,7 +26,8 @@
     "typescript": "5.8.2"
   },
   "dependencies": {
-    "@prisma/client": "^6.7.0"
+    "@prisma/client": "^6.7.0",
+    "uuid": "^11.1.0"
   },
   "prisma": {
     "schema": "prisma/schema.prisma"

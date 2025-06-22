@@ -72,3 +72,25 @@ model Verification {
 
   @@map("verification")
 }
+
+model Proxy {
+  id             String    @id @default(cuid())
+  url            String    @unique
+  protocol       String    // http, https, socks4, socks5
+  host           String
+  port           Int
+  username       String?
+  password       String?
+  healthy        Boolean   @default(true)
+  lastUsed       DateTime?
+  failureCount   Int       @default(0)
+  responseTime   Int?
+  lockedBy       String?
+  lockedUntil    DateTime?
+  lastHealthCheck DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([healthy])
+  @@index([lockedUntil])
+}
