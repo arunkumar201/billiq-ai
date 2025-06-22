@@ -123,12 +123,20 @@ export const authOptions = {
   },
   rateLimit: {
     enabled: true,
-    window: 30,
-    max: 4,
+    window: 60,
+    max: 40,
     customRules: {
       "/sign-in/email": {
-        window: 20,
+        window: 60,
+        max: 5,
+      },
+      "/sign-in/email/verify": {
+        window: 60,
         max: 2,
+      },
+      "/": {
+        window: 60,
+        max: 30,
       },
     },
     storage: "secondary-storage",
@@ -171,8 +179,8 @@ export const authOptions = {
       disableSignUp: true,
       expiresIn: 60 * 5, // 5 minutes
       rateLimit: {
-        window: 30,
-        max: 4,
+        window: 60,
+        max: 15,
       },
     }),
   ],

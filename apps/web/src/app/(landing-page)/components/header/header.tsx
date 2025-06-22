@@ -1,7 +1,8 @@
 "use client";
 
-import { authClient } from "@/lib/auth-client";
+import { useSessionQuery } from "@/hooks/query/useSessionQuery";
 import { Button } from "@billiq/ui/button";
+import { cn } from "@billiq/ui/lib/utils";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -106,8 +107,8 @@ export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
-  const { data, isPending } = authClient.useSession();
-  const session = data?.session;
+  const { data: userInfo, isPending } = useSessionQuery();
+  const session = userInfo?.data?.session;
   // Track scroll position to apply styles
   useMotionValueEvent(scrollY, "change", (latest) => {
     setIsScrolled(latest > 10);
@@ -296,13 +297,23 @@ export function Header() {
                 variant="link"
                 size="sm"
                 disabled={isPending}
-                className="h-9 bg-white hover:bg-gray-100 border border-gray-300 rounded-md px-6 shadow-sm transition-colors duration-200 rounded-full"
+                className={cn(
+                  "h-9 bg-white hover:bg-gray-100 border border-gray-300 rounded-md px-6 shadow-sm transition-colors duration-200 rounded-full",
+                  isPending ? "cursor-not-allowed opacity-50" : "hover:shadow-md",
+                )}
                 asChild
               >
                 {session ? (
-                  <Link href="/dashboard">Dashboard</Link>
+                  <Link href="/dashboard" className="text-sm font-medium">
+                    Dashboard
+                  </Link>
                 ) : (
-                  <Link href="/auth/sign-in">Sign In</Link>
+                  <Link
+                    href="/auth/sign-in"
+                    className="text-sm font-medium text-primary hover:underline"
+                  >
+                    Sign In
+                  </Link>
                 )}
               </Button>
             </motion.div>
