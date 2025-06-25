@@ -123,20 +123,26 @@ export const authOptions = {
   },
   rateLimit: {
     enabled: true,
-    window: 60,
-    max: 40,
     customRules: {
       "/sign-in/email": {
-        window: 60,
-        max: 5,
+        window: 30,
+        max: 10,
       },
       "/sign-in/email/verify": {
-        window: 60,
-        max: 2,
+        window: 30,
+        max: 10,
       },
-      "/": {
-        window: 60,
-        max: 30,
+      "/sign-in/magic-link": {
+        window: 30,
+        max: 10,
+      },
+      "/sign-up": {
+        window: 30,
+        max: 10,
+      },
+      "/reset-password": {
+        window: 30,
+        max: 10,
       },
     },
     storage: "secondary-storage",
@@ -152,7 +158,6 @@ export const authOptions = {
         "/sign-up",
         "/sign-in/email/verify",
         "/reset-password",
-        "/api/v1/auth/*",
         "/forgot-password",
       ],
     }),
@@ -179,8 +184,8 @@ export const authOptions = {
       disableSignUp: true,
       expiresIn: 60 * 5, // 5 minutes
       rateLimit: {
-        window: 60,
-        max: 15,
+        window: 30,
+        max: 5,
       },
     }),
   ],
