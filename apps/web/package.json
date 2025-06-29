@@ -56,7 +56,7 @@
     "@billiq/typescript-config": "workspace:*",
     "@prisma/nextjs-monorepo-workaround-plugin": "^6.7.0",
     "@types/leaflet": "^1.9.17",
-    "@types/node": "^22.14.0",
+    "@types/node": "^24.0.7",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.1",
     "autoprefixer": "^10.4.20",
