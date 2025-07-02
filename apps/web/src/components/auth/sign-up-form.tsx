@@ -59,7 +59,7 @@ export function SignUpForm() {
         password: data.password,
         name: `${data.firstName} ${data.lastName}`,
         termsAccepted: data.termsAccepted,
-        callbackURL: "/auth/signIn",
+        callbackURL: "/auth/sign-in",
         fetchOptions: {
           headers: {
             "x-captcha-response": turnstileToken,
@@ -67,7 +67,7 @@ export function SignUpForm() {
           onSuccess: () => {
             reset();
             startTransition(() => {
-              router.push("/dashboard");
+              router.push("/auth/sign-in");
             });
           },
           onError: ({ error }) => {
