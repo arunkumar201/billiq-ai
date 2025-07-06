@@ -1,5 +1,6 @@
 "use client";
 
+import BilliqAILogo from "@/components/common/billiqai-logo";
 import { useSessionQuery } from "@/hooks/query/useSessionQuery";
 import { Button } from "@billiq/ui/button";
 import { cn } from "@billiq/ui/lib/utils";
@@ -11,7 +12,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@billiq/ui/navigation-menu";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { type Variants, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import {
   BarChart3,
   BookOpen,
@@ -114,23 +115,6 @@ export function Header() {
     setIsScrolled(latest > 10);
   });
 
-  // Pulse animation for the logo
-  const logoPulse = {
-    initial: {
-      opacity: 0.8,
-      scale: 0.95,
-    },
-    animate: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 1.5,
-        repeat: Number.POSITIVE_INFINITY,
-        repeatType: "reverse",
-      },
-    },
-  };
-
   // Floating animation for nav items
   const floatingAnimation = {
     initial: { y: 0 },
@@ -157,21 +141,7 @@ export function Header() {
       <div className="mx-auto flex h-16 w-full max-w-screen-xl items-center justify-between px-4 md:px-8 lg:px-12">
         <div className="flex items-center gap-8">
           <Link href="/" className="flex items-center space-x-2">
-            <motion.div
-              variants={logoPulse as any}
-              initial="initial"
-              animate="animate"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative"
-            >
-              <div className="absolute -inset-1 rounded-lg bg-gradient-to-r from-blue-500 to-teal-500 opacity-20 blur-lg" />
-              <div className="relative z-10 px-3 py-1">
-                <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">
-                  Billiq
-                </span>
-              </div>
-            </motion.div>
+            <BilliqAILogo />
           </Link>
 
           {/* Desktop Navigation */}
@@ -181,7 +151,7 @@ export function Header() {
                 <NavMenuItem
                   trigger={
                     <motion.span
-                      variants={floatingAnimation as any}
+                      variants={floatingAnimation as unknown as Variants}
                       initial="initial"
                       whileHover="animate"
                       className="flex items-center gap-2"
@@ -228,7 +198,7 @@ export function Header() {
                 <NavMenuItem
                   trigger={
                     <motion.span
-                      variants={floatingAnimation as any}
+                      variants={floatingAnimation as unknown as Variants}
                       initial="initial"
                       whileHover="animate"
                       className="flex items-center gap-2"
@@ -298,7 +268,7 @@ export function Header() {
                 size="sm"
                 disabled={isPending}
                 className={cn(
-                  "h-9 bg-white hover:bg-gray-100 border border-gray-300 rounded-md px-6 shadow-sm transition-colors duration-200 rounded-full",
+                  "h-9 bg-white hover:bg-gray-100 border border-gray-300 px-6 shadow-sm transition-colors duration-200 rounded-full",
                   isPending ? "cursor-not-allowed opacity-50" : "hover:shadow-md",
                 )}
                 asChild

@@ -8,6 +8,7 @@ import {
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import BilliqAILogo from "../common/billiqai-logo";
 import { ThemeToggle } from "../ui/theme-toggle";
 
 interface AuthLayoutProps {
@@ -22,20 +23,24 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
 
   const features = [
     {
-      icon: <ChartBarStackedIcon />,
-      title: "chatDocs",
-      description: "Create chat interfaces for your PDFs, web pages, and other document content.",
-    },
-    {
       icon: <MessageSquareDiff />,
-      title: "Custom Chatbots",
-      description: "Build specialized chatbots with custom logic using our MCP server framework.",
+      title: "AI-Powered Chatbots",
+      description: "Create conversational agents for documents, web, and custom logic.",
     },
     {
       icon: <MoveDiagonal2Icon />,
-      title: "Multi-Model Support",
-      description:
-        "Leverage different LLM providers based on your specific needs and requirements.",
+      title: "Multi-Source Data Integration",
+      description: "Connect databases, APIs, files, and SaaS apps—no code required.",
+    },
+    {
+      icon: <SparklesIcon />,
+      title: "Automated Task Orchestration",
+      description: "Trigger actions, schedule jobs, and automate repetitive tasks.",
+    },
+    {
+      icon: <ChartBarStackedIcon />,
+      title: "Real-Time Analytics",
+      description: "Monitor workflows and chatbots with live dashboards and insights.",
     },
   ];
 
@@ -57,38 +62,37 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
 
       {/* Top navigation */}
       <header className="absolute top-0 left-0 w-full px-6 py-4 flex items-center justify-between z-50">
-        <Link href="/" className="flex items-center gap-2 group">
-          <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-700 dark:from-white dark:to-gray-300">
-            BilliqAI
-          </span>
-        </Link>
+        <BilliqAILogo />
         <ThemeToggle />
       </header>
 
-      {/* Main content - Two column layout with adjusted proportions */}
       <div className="flex w-full min-h-screen">
         {/* Left column - Features showcase (narrower) */}
-        <div className="hidden md:flex md:w-2/5 lg:w-1/3 bg-gradient-to-br from-gray-50 to-white dark:from-gray-950 dark:to-gray-900 p-8 lg:p-10 flex-col justify-center relative border-r border-gray-100 dark:border-gray-800">
-          <div className="max-w-md mx-auto space-y-10">
+        <div className="w-[720px] mx-w-fit hidden md:flex bg-gradient-to-br from-gray-50 to-white dark:from-gray-950 dark:to-gray-900 p-8 lg:p-10 flex-col justify-center relative border-r border-gray-100 dark:border-gray-800">
+          <div className="max-w-2xl mx-auto space-y-10">
             {/* Hero section with enhanced typography */}
-            <div className="space-y-4">
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl text-gray-900 dark:text-white">
-                AI chatbots{" "}
+            <div className="space-y-4 mt-5">
+              <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl text-gray-900 dark:text-white">
+                AI Workflows & Chatbots{" "}
                 <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 dark:from-blue-400 dark:via-purple-400 dark:to-indigo-400">
                   reimagined
                 </span>
               </h1>
-              <p className="text-lg md:text-xl text-gray-700 dark:text-gray-200 max-w-md leading-relaxed">
-                Build powerful AI chatbots that interact with your documents, web pages, and
-                knowledge bases.
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/80 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium mb-6 backdrop-blur-sm border border-blue-200/50 dark:border-blue-800/50">
+                <SparklesIcon className="w-4 h-4" />
+                Unified Automation & AI Platform
+              </div>
+              <p className="text-lg md:text-lg text-gray-700 dark:text-gray-200 max-w-md leading-relaxed">
+                Automate business processes, build intelligent chatbots, and connect your data—all
+                in one scalable platform.
               </p>
             </div>
 
             {/* Enhanced feature cards */}
             <div className="space-y-4">
-              {features.map((feature, i) => (
+              {features.map((feature) => (
                 <div
-                  key={i}
+                  key={feature.title}
                   className="group rounded-xl bg-white dark:bg-gray-900 p-6 hover:shadow-[0_0_30px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.04)] transition-all duration-300 border border-gray-100/80 dark:border-gray-800/80"
                 >
                   <div className="flex gap-5 items-start">
