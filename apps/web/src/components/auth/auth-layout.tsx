@@ -62,8 +62,12 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
 
       {/* Top navigation */}
       <header className="absolute top-0 left-0 w-full px-6 py-4 flex items-center justify-between z-50">
-        <BilliqAILogo />
-        <ThemeToggle />
+        <>
+          <Link href={"/"}>
+            <BilliqAILogo />
+          </Link>
+          <ThemeToggle />
+        </>
       </header>
 
       <div className="flex w-full min-h-screen">
