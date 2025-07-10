@@ -3,8 +3,13 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { Separator } from "@billiq/ui/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@billiq/ui/components/ui/sidebar";
+import type React from "react";
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <SidebarProvider>
       <AppSidebar />
