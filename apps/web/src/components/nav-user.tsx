@@ -150,13 +150,13 @@ export function NavUser(): JSX.Element {
     });
   }, [mutateAsync, router]);
 
-  if (isSessionPending || isSignOutPendingGlobally) {
+  if (isSessionPending || isSignOutPendingGlobally || !data?.data?.user) {
     return <NavUserSkeleton />;
   }
 
-  if (error && !isSignOutPending && !isTransitioning) {
-    return <NavUserError onRetry={handleRetry} />;
-  }
+  //   if (error && !isSignOutPending && !isTransitioning) {
+  //     return <NavUserError onRetry={handleRetry} />;
+  //   }
 
   if (!data?.data?.user && !isSignOutPending && !isTransitioning) {
     return <NavUserError onRetry={handleRetry} />;
