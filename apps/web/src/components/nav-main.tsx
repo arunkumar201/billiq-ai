@@ -103,7 +103,7 @@ export function NavMain({ items, level = 0 }: NavMainProps) {
 
             {hasChildren && state === "expanded" && isOpen && (
               <div className="ml-2 border-l pl-2">
-                <NavMain items={item.items!} level={level + 1} />
+                <NavMain items={item.items ?? []} level={level + 1} />
               </div>
             )}
           </div>
