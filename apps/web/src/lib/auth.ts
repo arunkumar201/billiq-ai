@@ -27,7 +27,6 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user, ctx) => {
-          console.log("before", user, ctx);
           return {
             data: {
               ...user,

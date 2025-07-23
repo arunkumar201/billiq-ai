@@ -11,6 +11,7 @@ const server = {
   RESEND_API_KEY: z.string().min(1),
   EMAIL_FROM: z.string().min(1),
   CLOUDFLARE_CAPTCHA_SECRET: z.string().min(1),
+  ARCJET_KEY: z.string().min(1),
 } as const;
 
 const client = {
@@ -41,5 +42,6 @@ export const env = createEnv({
     EMAIL_FROM: process.env.EMAIL_FROM,
     CLOUDFLARE_CAPTCHA_SECRET: process.env.CLOUDFLARE_CAPTCHA_SECRET,
     // NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_CLOUDFLARE_CAPTCHA_SITE_KEY,
+    ARCJET_KEY: process.env.ARCJET_KEY,
   },
 });
