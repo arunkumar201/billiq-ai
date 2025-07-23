@@ -46,7 +46,7 @@ export function Footer({ companyName, socialLinks, links }: FooterProps) {
     hover: {
       scale: 1.1,
       boxShadow: "0 0 12px rgba(var(--primary) / 0.3)",
-      transition: { type: "spring", stiffness: 400, damping: 10 },
+      transition: { type: "spring" as const, stiffness: 400, damping: 10 },
     },
   };
 
