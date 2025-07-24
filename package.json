@@ -20,6 +20,7 @@
     "setup-env": "npx tsx scripts/initialize.ts",
     "preinstall": "pnpm setup-env",
     "prepare": "husky install",
+    "clean:all": "rm -rf node_modules .turbo .next .pnpm-store .pnpm-lock.yaml",
     "postinstall": "cd packages/database && npx prisma generate && npx prisma migrate deploy"
   },
   "devDependencies": {

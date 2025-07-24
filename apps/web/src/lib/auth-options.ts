@@ -190,4 +190,4 @@ export const authOptions = {
       },
     }),
   ],
-} satisfies BetterAuthOptions;
+} as const satisfies BetterAuthOptions;
