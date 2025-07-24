@@ -19,7 +19,7 @@ export function HeroAnimation() {
         duration: 6,
         repeat: Number.POSITIVE_INFINITY,
         repeatType: "reverse" as const,
-        ease: "easeInOut",
+        ease: [0.42, 0, 0.58, 1],
       },
     },
   };
