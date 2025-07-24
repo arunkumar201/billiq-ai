@@ -70,9 +70,9 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
         </>
       </header>
 
-      <div className="flex w-full min-h-screen">
-        {/* Left column - Features showcase (narrower) */}
-        <div className="w-[720px] mx-w-fit hidden md:flex bg-gradient-to-br from-gray-50 to-white dark:from-gray-950 dark:to-gray-900 p-8 lg:p-10 flex-col justify-center relative border-r border-gray-100 dark:border-gray-800">
+      <div className="flex max-w-full w-[100%] min-h-screen">
+        {/* Left column - Features showcase (responsive) */}
+        <div className="hidden md:flex md:w-[350px] lg:w-[500px] xl:w-[720px] max-w-full bg-gradient-to-br from-gray-50 to-white dark:from-gray-950 dark:to-gray-900 p-8 lg:p-10 flex-col justify-center relative border-r border-gray-100 dark:border-gray-800">
           <div className="max-w-2xl mx-auto space-y-10">
             {/* Hero section with enhanced typography */}
             <div className="space-y-4 mt-5">

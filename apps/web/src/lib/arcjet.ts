@@ -18,7 +18,7 @@ export const arcjetInstance = arcjet({
 });
 export const emailOptions = {
   mode: "LIVE",
-  block: ["DISPOSABLE", "INVALID", "NO_MX_RECORDS", "FREE"],
+  block: ["DISPOSABLE", "INVALID", "NO_MX_RECORDS"],
 } satisfies EmailOptions;
 
 export const botOptions = {
