@@ -13,15 +13,7 @@ export function HeroAnimation() {
   // Floating animation for the 3D effect
   const floatingAnimation = {
     initial: { y: 0 },
-    animate: {
-      y: [0, -10, 0],
-      transition: {
-        duration: 6,
-        repeat: Number.POSITIVE_INFINITY,
-        repeatType: "reverse" as const,
-        ease: [0.42, 0, 0.58, 1],
-      },
-    },
+    animate: { y: [0, -10, 0] },
   };
 
   return (
@@ -74,6 +66,12 @@ export function HeroAnimation() {
                   variants={floatingAnimation}
                   initial="initial"
                   animate="animate"
+                  transition={{
+                    duration: 6,
+                    repeat: Number.POSITIVE_INFINITY,
+                    repeatType: "reverse",
+                    ease: [0.42, 0, 0.58, 1],
+                  }}
                   className="bg-accent/20 rounded-lg p-3 flex flex-col"
                 >
                   <div className="w-20 h-5 bg-accent/30 rounded-md mb-3" />
@@ -84,7 +82,13 @@ export function HeroAnimation() {
                   variants={floatingAnimation}
                   initial="initial"
                   animate="animate"
-                  transition={{ delay: 0.2 }}
+                  transition={{
+                    duration: 6,
+                    repeat: Number.POSITIVE_INFINITY,
+                    repeatType: "reverse",
+                    ease: [0.42, 0, 0.58, 1],
+                    delay: 0.2,
+                  }}
                   className="bg-accent/20 rounded-lg p-3 flex flex-col"
                 >
                   <div className="w-20 h-5 bg-accent/30 rounded-md mb-3" />
@@ -97,7 +101,13 @@ export function HeroAnimation() {
                 variants={floatingAnimation}
                 initial="initial"
                 animate="animate"
-                transition={{ delay: 0.4 }}
+                transition={{
+                  duration: 6,
+                  repeat: Number.POSITIVE_INFINITY,
+                  repeatType: "reverse",
+                  ease: [0.42, 0, 0.58, 1],
+                  delay: 0.4,
+                }}
                 className="h-32 bg-accent/20 rounded-lg p-3 flex flex-col gap-2"
               >
                 <div className="flex justify-between mb-1">
