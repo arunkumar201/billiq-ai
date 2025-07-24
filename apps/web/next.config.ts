@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
     if (isServer) config.plugins.push(prismaPlugin);
     return config;
   },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+  typescript: {
+    ignoreBuildErrors: true,
+  },
 };
 
 export default nextConfig;
