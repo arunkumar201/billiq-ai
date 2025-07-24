@@ -1,7 +1,6 @@
-import type { BetterAuthOptions } from "better-auth/types";
-
 import { env } from "@/env";
 import { db } from "@billiq/database";
+import type { BetterAuthOptions } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { captcha, haveIBeenPwned, magicLink, openAPI } from "better-auth/plugins";
@@ -190,4 +189,4 @@ export const authOptions = {
       },
     }),
   ],
-} as const satisfies BetterAuthOptions;
+} satisfies BetterAuthOptions;
