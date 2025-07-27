@@ -13,7 +13,7 @@ const server = {
   CLOUDFLARE_CAPTCHA_SECRET: z.string().min(1),
   ARCJET_KEY: z.string().min(1),
   RESEND_EMAIL_VERIFIED: z.boolean().default(false),
-  RESEND_CLIENT_EMAIL: z.string().min(5),
+  RESEND_CLIENT_EMAIL: z.email(),
 } as const;
 
 const client = {

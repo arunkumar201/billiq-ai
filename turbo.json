@@ -83,6 +83,8 @@
     "PROXY_SECRET",
     "REDIS_URL",
     "EDGE_CONFIG",
-    "ARCJET_KEY"
+    "ARCJET_KEY",
+    "RESEND_CLIENT_EMAIL",
+    "RESEND_EMAIL_VERIFIED"
   ]
 }
