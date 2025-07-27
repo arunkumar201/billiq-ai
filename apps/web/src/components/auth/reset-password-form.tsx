@@ -41,7 +41,8 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
   // const { mutateAsync: resetPassword, isPending } = useResetPasswordMutation();
 
   const form = useForm<ResetPasswordFormData>({
-    resolver: zodResolver(ZResetPasswordSchema),
+    // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+    resolver: zodResolver(ZResetPasswordSchema as unknown as any),
     defaultValues: {
       password: "",
       confirmPassword: "",
