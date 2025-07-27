@@ -1,4 +1,7 @@
 import { env } from "@/env";
+import { arcjetInstance, signupOptions } from "@/lib/arcjet";
+import ip from "@arcjet/ip";
+import { protectSignup } from "@arcjet/next";
 import { db } from "@billiq/database";
 import type { BetterAuthOptions } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
@@ -10,6 +13,47 @@ import {
   sendVerificationEmail,
 } from "./email/send-email";
 import { getRedisClient } from "./redis";
+
+export const emailValidationHook = {
+  id: "arcjet-email-validation",
+  name: "arcjet-email-validation",
+  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+  async beforeSignUp({ user, request }: { user: any; request: any }) {
+    if (!user.email) {
+      throw new Error("Email is required");
+    }
+
+    // Get IP address for Arcjet
+    const ipAddress = ip(request) || "127.0.0.1";
+
+    const decision = await arcjetInstance
+      .withRule(protectSignup(signupOptions))
+      .protect(request, { email: user.email, userId: ipAddress });
+
+    console.debug("🚀 ~ beforeSignUp ~ decision:", decision.conclusion);
+
+    if (decision.isDenied()) {
+      if (decision.reason.isEmail()) {
+        let message: string;
+
+        if (decision.reason.emailTypes.includes("INVALID")) {
+          message = "Email address format is invalid. Is there a typo?";
+        } else if (decision.reason.emailTypes.includes("DISPOSABLE")) {
+          message = "We do not allow disposable email addresses.";
+        } else if (decision.reason.emailTypes.includes("NO_MX_RECORDS")) {
+          message = "Your email domain does not have an MX record. Is there a typo?";
+        } else {
+          message = "Invalid email or seems to be a disposable email.";
+        }
+
+        throw new Error(message);
+      }
+      throw new Error("Signup blocked by security rules");
+    }
+
+    return { user };
+  },
+};
 
 export const authOptions = {
   database: prismaAdapter(db, {
@@ -188,5 +232,6 @@ export const authOptions = {
         max: 5,
       },
     }),
+    emailValidationHook,
   ],
 } satisfies BetterAuthOptions;

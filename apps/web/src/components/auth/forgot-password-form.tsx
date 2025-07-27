@@ -26,8 +26,7 @@ export function ForgotPasswordForm() {
     reset,
     getValues,
   } = useForm<TForgotPasswordSchema>({
-    // biome-ignore lint/suspicious/noExplicitAny: <explanation>
-    resolver: zodResolver(ZForgotPasswordSchema as unknown as any),
+    resolver: zodResolver(ZForgotPasswordSchema),
     defaultValues: {
       email: "",
     },

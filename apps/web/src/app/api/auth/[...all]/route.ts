@@ -1,7 +1,7 @@
-import { arcjetInstance, botOptions, rateLimitOptions, signupOptions } from "@/lib/arcjet";
+import { arcjetInstance, botOptions, rateLimitOptions } from "@/lib/arcjet";
 import { auth } from "@/lib/auth";
 import ip from "@arcjet/ip";
-import { type ArcjetDecision, detectBot, protectSignup, slidingWindow } from "@arcjet/next";
+import { type ArcjetDecision, detectBot, slidingWindow } from "@arcjet/next";
 import { toNextJsHandler } from "better-auth/next-js";
 import type { NextRequest } from "next/server";
 
@@ -25,21 +25,18 @@ async function protect(req: NextRequest): Promise<ArcjetDecision> {
   // If this is a signup then use the special protectSignup rule
   // See https://docs.arcjet.com/signup-protection/quick-start
   if (req.nextUrl.pathname.startsWith("/api/auth/sign-up")) {
-    // Better-Auth reads the body, so we need to clone the request preemptively
-    const body = await req.clone().json();
+    // For signup protection, we'll use a different approach that doesn't require
+    // reading the body multiple times. We'll use basic protection first,
+    // and let Better Auth handle the email validation through its own mechanisms.
 
-    // If the email is in the body of the request then we can run
-    // the email validation checks as well. See
-    // https://www.better-auth.com/docs/concepts/hooks#example-enforce-email-domain-restriction
-    if (typeof body.email === "string") {
-      return aj.withRule(protectSignup(signupOptions)).protect(req, { email: body.email, userId });
-    }
-    // Otherwise use rate limit and detect bot
+    // Use basic rate limiting and bot detection for signup endpoints
     return aj
       .withRule(detectBot(botOptions))
       .withRule(slidingWindow(rateLimitOptions))
       .protect(req, { userId });
   }
+
+  // For all other auth requests
   return aj.withRule(detectBot(botOptions)).protect(req, { userId });
 }
 
@@ -47,6 +44,7 @@ const authHandlers = toNextJsHandler(auth.handler);
 
 export const { GET } = authHandlers;
 
+// Wrap the POST handler with Arcjet protections
 export const POST = async (req: NextRequest) => {
   const decision = await protect(req);
 
@@ -66,7 +64,7 @@ export const POST = async (req: NextRequest) => {
       } else {
         // This is a catch all, but the above should be exhaustive based on the
         // configured rules.
-        message = "Invalid email or seems to be a disposable email.";
+        message = "Invalid email.";
       }
 
       return Response.json({ message }, { status: 400 });
