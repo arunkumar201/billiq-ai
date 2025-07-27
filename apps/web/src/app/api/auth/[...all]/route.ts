@@ -1,61 +1,52 @@
-import { env } from "@/env";
+import { arcjetInstance, botOptions, rateLimitOptions, signupOptions } from "@/lib/arcjet";
 import { auth } from "@/lib/auth";
 import ip from "@arcjet/ip";
-import arcjet, {
-  type ArcjetDecision,
-  type BotOptions,
-  type EmailOptions,
-  type ProtectSignupOptions,
-  type SlidingWindowRateLimitOptions,
-  detectBot,
-  protectSignup,
-  shield,
-  slidingWindow,
-} from "@arcjet/next";
+import { type ArcjetDecision, detectBot, protectSignup, slidingWindow } from "@arcjet/next";
 import { toNextJsHandler } from "better-auth/next-js";
 import { NextRequest } from "next/server";
 
-// The arcjet instance is created outside of the handler
-const aj = arcjet({
-  key: env.ARCJET_KEY, // Get your site key from https://app.arcjet.com
-  characteristics: ["userId"],
-  rules: [
-    // Protect against common attacks with Arcjet Shield. Other rules are
-    // added dynamically using `withRule`.
-    shield({
-      mode: "LIVE", // will block requests. Use "DRY_RUN" to log only
-    }),
-  ],
-});
+// // The arcjet instance is created outside of the handler
+// const aj = arcjet({
+//   key: env.ARCJET_KEY, // Get your site key from https://app.arcjet.com
+//   characteristics: ["userId"],
+//   rules: [
+//     // Protect against common attacks with Arcjet Shield. Other rules are
+//     // added dynamically using `withRule`.
+//     shield({
+//       mode: "LIVE", // will block requests. Use "DRY_RUN" to log only
+//     }),
+//   ],
+// });
 
-const emailOptions = {
-  mode: "LIVE", // will block requests. Use "DRY_RUN" to log only
-  // Block emails that are disposable, invalid, or have no MX records
-  block: ["DISPOSABLE", "INVALID", "NO_MX_RECORDS"],
-} satisfies EmailOptions;
+// const emailOptions = {
+//   mode: "LIVE", // will block requests. Use "DRY_RUN" to log only
+//   // Block emails that are disposable, invalid, or have no MX records
+//   block: ["DISPOSABLE", "INVALID", "NO_MX_RECORDS"],
+// } satisfies EmailOptions;
 
-const botOptions = {
-  mode: "LIVE",
-  // configured with a list of bots to allow from
-  // https://arcjet.com/bot-list
-  allow: [], // prevents bots from submitting the form
-} satisfies BotOptions;
+// const botOptions = {
+//   mode: "LIVE",
+//   // configured with a list of bots to allow from
+//   // https://arcjet.com/bot-list
+//   allow: [], // prevents bots from submitting the form
+// } satisfies BotOptions;
 
-const rateLimitOptions = {
-  mode: "LIVE",
-  interval: "1m", // counts requests over a 2 minute sliding window
-  max: 20, // allows 5 submissions within the window
-} satisfies SlidingWindowRateLimitOptions<[]>;
+// const rateLimitOptions = {
+//   mode: "LIVE",
+//   interval: "1m", // counts requests over a 2 minute sliding window
+//   max: 20, // allows 5 submissions within the window
+// } satisfies SlidingWindowRateLimitOptions<[]>;
 
-const signupOptions = {
-  email: emailOptions,
-  // uses a sliding window rate limit
-  bots: botOptions,
-  // It would be unusual for a form to be submitted more than 5 times in 10
-  // minutes from the same IP address
-  rateLimit: rateLimitOptions,
-} satisfies ProtectSignupOptions<[]>;
+// const signupOptions = {
+//   email: emailOptions,
+//   // uses a sliding window rate limit
+//   bots: botOptions,
+//   // It would be unusual for a form to be submitted more than 5 times in 10
+//   // minutes from the same IP address
+//   rateLimit: rateLimitOptions,
+// } satisfies ProtectSignupOptions<[]>;
 
+// biome-ignore lint/suspicious/noExplicitAny: <explanation>
 async function protect(req: NextRequest, body?: any): Promise<ArcjetDecision> {
   const session = await auth.api.getSession({
     headers: req.headers,
@@ -78,11 +69,13 @@ async function protect(req: NextRequest, body?: any): Promise<ArcjetDecision> {
     // the email validation checks as well. See
     // https://www.better-auth.com/docs/concepts/hooks#example-enforce-email-domain-restriction
     if (body && typeof body.email === "string") {
-      return aj.withRule(protectSignup(signupOptions)).protect(req, { email: body.email, userId });
+      return arcjetInstance
+        .withRule(protectSignup(signupOptions))
+        .protect(req, { email: body.email, userId });
       // biome-ignore lint/style/noUselessElse: <explanation>
     } else {
       // Otherwise use rate limit and detect bot
-      return aj
+      return arcjetInstance
         .withRule(detectBot(botOptions))
         .withRule(slidingWindow(rateLimitOptions))
         .protect(req, { userId });
@@ -90,7 +83,7 @@ async function protect(req: NextRequest, body?: any): Promise<ArcjetDecision> {
     // biome-ignore lint/style/noUselessElse: <explanation>
   } else {
     // For all other auth requests
-    return aj.withRule(detectBot(botOptions)).protect(req, { userId });
+    return arcjetInstance.withRule(detectBot(botOptions)).protect(req, { userId });
   }
 }
 
