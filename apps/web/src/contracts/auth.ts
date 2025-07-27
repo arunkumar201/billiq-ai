@@ -35,7 +35,7 @@ export type TSignUpSchema = z.infer<typeof ZSignUpSchema>;
 
 // Sign In Schema
 export const ZSignInSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
+  email: z.email("Please enter a valid email address"),
   password: z.string().min(1, "Password is required"),
 });
 
@@ -43,7 +43,7 @@ export type TSignInSchema = z.infer<typeof ZSignInSchema>;
 
 // Forgot Password Schema
 export const ZForgotPasswordSchema = z.object({
-  email: z.string().email("Please enter a valid email address"),
+  email: z.email("Please enter a valid email address"),
 });
 
 export type TForgotPasswordSchema = z.infer<typeof ZForgotPasswordSchema>;

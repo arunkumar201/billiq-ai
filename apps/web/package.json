@@ -28,7 +28,7 @@
     "@billiq/ai": "workspace:*",
     "@billiq/database": "workspace:*",
     "@billiq/ui": "workspace:*",
-    "@hookform/resolvers": "^5.0.1",
+    "@hookform/resolvers": "^5.2.0",
     "@marsidev/react-turnstile": "^1.1.0",
     "@react-email/components": "0.0.38",
     "@react-email/render": "1.1.0",
@@ -53,7 +53,7 @@
     "resend": "^4.5.1",
     "uuid": "^11.1.0",
     "winston": "^3.17.0",
-    "zod": "^3.24.3"
+    "zod": "^4.0.10"
   },
   "devDependencies": {
     "@billiq/typescript-config": "workspace:*",
