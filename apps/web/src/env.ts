@@ -12,6 +12,8 @@ const server = {
   EMAIL_FROM: z.string().min(1),
   CLOUDFLARE_CAPTCHA_SECRET: z.string().min(1),
   ARCJET_KEY: z.string().min(1),
+  RESEND_EMAIL_VERIFIED: z.boolean().default(false),
+  RESEND_CLIENT_EMAIL: z.string().min(5),
 } as const;
 
 const client = {
@@ -43,5 +45,7 @@ export const env = createEnv({
     CLOUDFLARE_CAPTCHA_SECRET: process.env.CLOUDFLARE_CAPTCHA_SECRET,
     // NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_CLOUDFLARE_CAPTCHA_SITE_KEY,
     ARCJET_KEY: process.env.ARCJET_KEY,
+    RESEND_CLIENT_EMAIL: process.env.RESEND_CLIENT_EMAIL,
+    RESEND_EMAIL_VERIFIED: process.env.RESEND_EMAIL_VERIFIED === "true",
   },
 });
