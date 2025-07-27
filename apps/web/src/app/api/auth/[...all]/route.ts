@@ -13,7 +13,7 @@ import arcjet, {
   slidingWindow,
 } from "@arcjet/next";
 import { toNextJsHandler } from "better-auth/next-js";
-import type { NextRequest } from "next/server";
+import { NextRequest } from "next/server";
 
 // The arcjet instance is created outside of the handler
 const aj = arcjet({
@@ -56,7 +56,7 @@ const signupOptions = {
   rateLimit: rateLimitOptions,
 } satisfies ProtectSignupOptions<[]>;
 
-async function protect(req: NextRequest): Promise<ArcjetDecision> {
+async function protect(req: NextRequest, body?: any): Promise<ArcjetDecision> {
   const session = await auth.api.getSession({
     headers: req.headers,
   });
@@ -74,13 +74,10 @@ async function protect(req: NextRequest): Promise<ArcjetDecision> {
   // If this is a signup then use the special protectSignup rule
   // See https://docs.arcjet.com/signup-protection/quick-start
   if (req.nextUrl.pathname.startsWith("/api/auth/sign-up")) {
-    // Better-Auth reads the body, so we need to clone the request preemptively
-    const body = await req.clone().json();
-
     // If the email is in the body of the request then we can run
     // the email validation checks as well. See
     // https://www.better-auth.com/docs/concepts/hooks#example-enforce-email-domain-restriction
-    if (typeof body.email === "string") {
+    if (body && typeof body.email === "string") {
       return aj.withRule(protectSignup(signupOptions)).protect(req, { email: body.email, userId });
       // biome-ignore lint/style/noUselessElse: <explanation>
     } else {
@@ -103,7 +100,29 @@ export const { GET } = authHandlers;
 
 // Wrap the POST handler with Arcjet protections
 export const POST = async (req: NextRequest) => {
-  const decision = await protect(req);
+  // Read the body once and store it
+  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
+  let body: any = null;
+  let bodyText = "";
+
+  try {
+    bodyText = await req.text();
+    if (bodyText) {
+      body = JSON.parse(bodyText);
+    }
+  } catch (error) {
+    // If parsing fails, continue with empty body
+    console.warn("Failed to parse request body:", error);
+  }
+
+  // Create a new request with the same properties but fresh body
+  const newReq = new NextRequest(req.url, {
+    method: req.method,
+    headers: req.headers,
+    body: bodyText || undefined,
+  });
+
+  const decision = await protect(newReq, body);
 
   console.log("Arcjet Decision:", decision);
 
@@ -133,5 +152,12 @@ export const POST = async (req: NextRequest) => {
     }
   }
 
-  return authHandlers.POST(req);
+  // Create another fresh request for the auth handler
+  const authReq = new NextRequest(req.url, {
+    method: req.method,
+    headers: req.headers,
+    body: bodyText || undefined,
+  });
+
+  return authHandlers.POST(authReq);
 };
