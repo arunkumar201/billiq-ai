@@ -50,7 +50,7 @@
         "useDefaultParameterLast": "warn",
         "noUselessElse": "warn",
         "noNonNullAssertion": "warn",
-        "useImportType": "warn"
+        "useImportType": "off"
       },
       "performance": {
         "recommended": true,

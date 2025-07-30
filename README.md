@@ -9,6 +9,7 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
 - **chatDocs**: Create chat interfaces for your documents, allowing natural language interaction with PDFs, web pages, and other content
 - **Custom Chatbots**: Build specialized chatbots with custom logic using our MCP server framework
 - **Multi-Model Support**: Leverage different LLM providers based on your needs
+- **Modern API**: NestJS backend with comprehensive documentation and scalable architecture
 
 ## Repository Structure
 
@@ -16,7 +17,7 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
 /
 ├── apps/                  # Application packages
 │   ├── web/               # Next.js frontend application
-│   ├── api/               # Main API service
+│   ├── api/               # NestJS API backend
 │   └── worker/            # Background task processor
 ├── packages/              # Shared packages
 │   ├── database/          # Database schemas and client
@@ -34,6 +35,7 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
 ### Prerequisites
 
 - Node.js 20+
+- pnpm 8+
 - Docker and Docker Compose
 - AWS Account (for production deployment)
 
@@ -49,7 +51,7 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
 2. Install dependencies:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 3. Set up environment variables:
@@ -62,12 +64,53 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
 4. Start the development environment:
 
    ```bash
-   npm run dev
+   # Start all services
+   pnpm run dev:all
+   
+   # Or start specific services
+   pnpm run dev:web    # Start web frontend only
+   pnpm run dev:api    # Start API backend only
    ```
 
 5. Access the application:
    - Web UI: http://localhost:3000
-   - API: http://localhost:4000
+   - API: http://localhost:3001
+   - API Documentation: http://localhost:3001/docs
+
+## Available Scripts
+
+### Root Level Commands
+
+- `pnpm run dev:all` - Start all services in parallel
+- `pnpm run dev:web` - Start web frontend only
+- `pnpm run dev:api` - Start API backend only
+- `pnpm run build` - Build all packages
+- `pnpm run lint` - Lint all packages
+- `pnpm run format` - Format all code
+- `pnpm run test` - Run tests across all packages
+
+### API Specific Commands
+
+- `pnpm run dev:api` - Start API in development mode
+- `pnpm run start:api` - Start API in production mode
+- `cd apps/api && pnpm run build` - Build API only
+- `cd apps/api && pnpm run test` - Test API only
+
+## API Documentation
+
+The NestJS API provides comprehensive documentation through Swagger UI:
+
+- **Swagger UI**: http://localhost:3001/docs
+- **API Base URL**: http://localhost:3001/api/v1
+
+### Available Endpoints
+
+- `GET /api/v1/users` - Get all users (with pagination)
+- `GET /api/v1/users/:id` - Get user by ID
+- `GET /api/v1/users/email/:email` - Get user by email
+- `POST /api/v1/users` - Create a new user
+- `PUT /api/v1/users/:id` - Update user
+- `DELETE /api/v1/users/:id` - Delete user
 
 ## Git Workflow
 

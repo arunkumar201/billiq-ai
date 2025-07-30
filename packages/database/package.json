@@ -4,14 +4,15 @@
   "description": "Database utilities and models for Billiq - provides database access, schema, and migrations",
   "private": true,
   "license": "MIT",
-  "main": "./index.ts",
+  "main": "./index.cjs",
   "types": "./index.ts",
   "scripts": {
     "lint": "biome check .",
     "format": "biome format",
     "format:write": "biome format --write .",
     "check-types": "tsc --noEmit",
-    "build": "npx prisma generate --no-hints --schema=./prisma/schema.prisma",
+    "build": "tsup ./index.ts",
+    "dev": "tsup ./index.ts --watch",
     "preinstall": "npx prisma generate",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push --skip-generate",
@@ -23,6 +24,7 @@
   "devDependencies": {
     "@billiq/typescript-config": "workspace:*",
     "prisma": "^6.8.0",
+    "tsup": "^8.5.0",
     "typescript": "5.8.2"
   },
   "dependencies": {
@@ -33,7 +35,7 @@
     "schema": "prisma/schema.prisma"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./db": "./src/index.ts"
+    "./db": "./index.ts",
+    ".": "./dist/index.js"
   }
 }
