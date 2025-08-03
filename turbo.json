@@ -121,6 +121,8 @@
     "JWT_EXPIRES_IN",
     "THROTTLE_TTL",
     "THROTTLE_LIMIT",
-    "LOG_LEVEL"
+    "LOG_LEVEL",
+    "JWT_EXPIRES_IN",
+    "JWT_SECRET"
   ]
 }
