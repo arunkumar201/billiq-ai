@@ -105,9 +105,9 @@ export function Integrations() {
 
       {/* Floating decorative elements */}
       <div className="absolute inset-0 pointer-events-none">
-        {Array.from({ length: 5 }).map((_, i) => (
+        {Array.from({ length: 5 }, (_, i) => `particle-${i}`).map((id) => (
           <motion.div
-            key={`particle-${i}`}
+            key={id}
             className="absolute w-2 h-2 rounded-full bg-primary/50"
             style={{
               top: `${Math.random() * 100}%`,

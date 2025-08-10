@@ -228,7 +228,7 @@ export default function SupportPage() {
             <div className="flex-1 flex flex-col sm:flex-row gap-6">
               {statusUpdates.map((update, index) => (
                 <Link
-                  key={index}
+                  key={update.link}
                   href={update.link}
                   className="flex items-center gap-3 hover:underline"
                 >
@@ -254,7 +254,7 @@ export default function SupportPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {selfHelpResources.map((resource, index) => (
               <Link
-                key={index}
+                key={resource.link}
                 href={resource.link}
                 className="flex flex-col items-center text-center p-6 rounded-xl border border-border/50 hover:border-border hover:shadow-md transition-all bg-card"
               >
@@ -277,7 +277,10 @@ export default function SupportPage() {
 
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <div key={index} className="border border-border/50 rounded-xl overflow-hidden">
+              <div
+                key={faq.question}
+                className="border border-border/50 rounded-xl overflow-hidden"
+              >
                 <details className="group">
                   <summary className="flex justify-between items-center p-6 cursor-pointer list-none">
                     <div className="flex items-center gap-3">

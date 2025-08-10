@@ -84,9 +84,9 @@ export function Cta({ title, subtitle, primaryCta, secondaryCta }: CtaProps) {
               </div>
 
               {/* Animated circles */}
-              {[...Array(3)].map((_, i) => (
+              {Array.from({ length: 3 }, (_, i) => `circle-${i}`).map((id, i) => (
                 <motion.div
-                  key={`circle-${i}`}
+                  key={id}
                   className="absolute rounded-full bg-gradient-to-r from-primary/20 via-accent/10 to-chart-4/20"
                   style={{
                     width: `${80 + i * 30}px`,

@@ -255,7 +255,7 @@ export default function ResourcesPage() {
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
           {resourceCategories.map((category, index) => (
             <Card
-              key={index}
+              key={category.title}
               className="border border-border/50 hover:border-border hover:shadow-md transition-all rounded-xl overflow-hidden"
             >
               <div className="p-6">
@@ -269,8 +269,7 @@ export default function ResourcesPage() {
 
                 <ul className="space-y-3 mb-6">
                   {category.resources.map((resource, idx) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
-                    <li key={idx}>
+                    <li key={resource.link}>
                       <Link
                         href={resource.link}
                         className="flex items-start gap-2 hover:text-primary transition-colors"

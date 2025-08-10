@@ -144,7 +144,7 @@ export default function SecurityPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {securityFeatures.map((feature, index) => (
               <Card
-                key={index}
+                key={feature.title}
                 className="overflow-hidden backdrop-blur-sm border border-border/10 hover:shadow-md hover:border-border/20 transition-all"
               >
                 <CardContent className="p-6">

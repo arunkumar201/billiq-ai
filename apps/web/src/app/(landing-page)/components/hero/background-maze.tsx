@@ -50,6 +50,8 @@ function DotPattern({
 
 export function BackgroundMaze() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const particleIds = Array.from({ length: 30 }, (_, i) => `particle-${i}`);
+  const lineIds = Array.from({ length: 8 }, (_, i) => `line-${i}`);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -113,9 +115,9 @@ export function BackgroundMaze() {
 
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {Array.from({ length: 30 }).map((_, i) => (
+        {particleIds.map((id, i) => (
           <motion.div
-            key={`particle-${i}`}
+            key={id}
             className={`absolute rounded-full ${
               i % 5 === 0
                 ? "w-2 h-2 bg-blue-400/20"
@@ -144,9 +146,9 @@ export function BackgroundMaze() {
 
       {/* Floating subtle lines */}
       <div className="absolute inset-0 overflow-hidden">
-        {Array.from({ length: 8 }).map((_, i) => (
+        {lineIds.map((id, i) => (
           <motion.div
-            key={`line-${i}`}
+            key={id}
             className={`absolute h-px ${
               i % 2 === 0 ? "w-20 bg-gradient-to-r" : "w-16 bg-gradient-to-l"
             } from-transparent via-primary/20 to-transparent`}

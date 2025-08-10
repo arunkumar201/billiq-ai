@@ -29,6 +29,7 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
 
   // Animated text highlighting
   const titleWords = title.split(" ");
+  const sparkleIds = ["sparkle-0", "sparkle-1", "sparkle-2", "sparkle-3", "sparkle-4"];
 
   return (
     <section className="relative overflow-hidden py-24 sm:py-32">
@@ -62,7 +63,7 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
               >
                 {titleWords.map((word, i) => (
                   <motion.span
-                    key={`word-${i}`}
+                    key={word}
                     className={i === 0 || i === 3 ? "inline-block relative" : "inline-block"}
                   >
                     {i === 0 || i === 3 ? (
@@ -178,9 +179,9 @@ export function Hero({ title, subtitle, primaryCta, secondaryCta }: HeroProps) {
             </motion.div>
 
             {/* Sparkles */}
-            {[...Array(5)].map((_, i) => (
+            {sparkleIds.map((id) => (
               <motion.div
-                key={`sparkle-${i}`}
+                key={id}
                 className="absolute w-1 h-1 rounded-full bg-primary/70"
                 style={{
                   top: `${15 + Math.random() * 70}%`,

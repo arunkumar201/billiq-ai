@@ -151,7 +151,7 @@ export default function ActionPrompt({
                     </Text>
 
                     {content.benefits.map((benefit, index) => (
-                      <Row key={index} className="mb-3">
+                      <Row key={benefit} className="mb-3">
                         <Column width="24px" className="pr-0">
                           <Text className="text-[#7c3aed] text-base m-0">✓</Text>
                         </Column>
