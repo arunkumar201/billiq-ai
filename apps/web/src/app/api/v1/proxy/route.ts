@@ -110,12 +110,16 @@ export async function POST(req: NextRequest) {
         message: "Proxy released successfully",
       },
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error("Error in proxy API:", error);
+    const message =
+      typeof error === "object" && error !== null && "message" in error
+        ? String((error as { message?: unknown }).message)
+        : "Internal server error";
     return NextResponse.json(
       {
         status: "error",
-        error: error?.message || "Internal server error",
+        error: message,
         timestamp: new Date().toISOString(),
       },
       { status: 500 },

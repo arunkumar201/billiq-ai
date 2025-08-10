@@ -2,11 +2,10 @@ import type { z } from "zod";
 
 type ValidationPair<T> = [T, z.ZodType<T>];
 
-export function validateInputs<T extends ValidationPair<any>[]>(
+export function validateInputs<T extends ValidationPair<unknown>[]>(
   ...pairs: T
 ): { [K in keyof T]: T[K] extends ValidationPair<infer U> ? U : never } {
-  // biome-ignore lint/suspicious/noExplicitAny: <explanation>
-  const parsedData: any[] = [];
+  const parsedData: unknown[] = [];
 
   for (const [value, schema] of pairs) {
     const inputValidation = schema.safeParse(value);

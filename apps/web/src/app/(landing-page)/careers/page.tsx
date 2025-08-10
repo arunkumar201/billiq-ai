@@ -293,7 +293,7 @@ export default function CareersPage() {
                     "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=60&h=60",
                   ].map((img, i) => (
                     <div
-                      key={i}
+                      key={img}
                       className="relative w-10 h-10 rounded-full border-2 border-background overflow-hidden"
                     >
                       <Image
@@ -339,7 +339,7 @@ export default function CareersPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {values.map((value, index) => (
               <div
-                key={index}
+                key={value.title}
                 className="p-6 rounded-xl border border-border/50 hover:border-border hover:shadow-md transition-all bg-card"
               >
                 <div className="p-2 rounded-lg bg-primary/10 text-primary inline-block mb-4">
@@ -374,7 +374,7 @@ export default function CareersPage() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {benefits.map((benefit, index) => (
-                  <div key={index} className="flex gap-3">
+                  <div key={benefit.title} className="flex gap-3">
                     <div className="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
                       {benefit.icon}
                     </div>

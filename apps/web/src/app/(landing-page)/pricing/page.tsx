@@ -243,7 +243,7 @@ export default function PricingPage() {
               },
             ].map((faq, index) => (
               <div
-                key={index}
+                key={faq.question}
                 className="p-6 rounded-xl bg-muted/50 hover:bg-muted/70 transition-colors"
               >
                 <h3 className="text-lg font-medium mb-2 flex items-center gap-2">
