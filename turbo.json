@@ -113,7 +113,7 @@
     "EDGE_CONFIG",
     "ARCJET_KEY",
     "RESEND_CLIENT_EMAIL",
-    "RESEND_EMAIL_VERIFIED",
+    "RESEND_EMAIL_VERIFED",
     "PORT",
     "NODE_ENV",
     "ALLOWED_ORIGINS",
@@ -124,5 +124,5 @@
     "LOG_LEVEL",
     "JWT_EXPIRES_IN",
     "JWT_SECRET"
-  ]
+    ]
 }

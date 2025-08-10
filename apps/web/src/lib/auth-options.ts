@@ -42,7 +42,7 @@ export const authOptions = {
     sendResetPassword: async ({ user, token }) => {
       try {
         await sendForgotPasswordMagicLinkEmail({
-          to: env.RESEND_EMAIL_VERIFIED ? user.email : env.RESEND_CLIENT_EMAIL,
+          to: env.RESEND_EMAIL_VERIFED ? user.email : env.RESEND_CLIENT_EMAIL,
           subject: "Reset Password",
           firstName: user.name,
           token,
@@ -65,7 +65,7 @@ export const authOptions = {
     async sendVerificationEmail(data) {
       try {
         const { error } = await sendVerificationEmail({
-          to: env.RESEND_EMAIL_VERIFIED ? data.user.email : env.RESEND_CLIENT_EMAIL,
+          to: env.RESEND_EMAIL_VERIFED ? data.user.email : env.RESEND_CLIENT_EMAIL,
           subject: "Verify Email",
           firstName: data.user.name,
           token: data.token,

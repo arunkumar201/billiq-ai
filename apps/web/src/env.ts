@@ -12,7 +12,7 @@ const server = {
   EMAIL_FROM: z.string().min(1),
   CLOUDFLARE_CAPTCHA_SECRET: z.string().min(1),
   ARCJET_KEY: z.string().min(1),
-  RESEND_EMAIL_VERIFIED: z.boolean().default(false),
+  RESEND_EMAIL_VERIFED: z.boolean().default(false),
   RESEND_CLIENT_EMAIL: z.email(),
   JWT_SECRET: z.string().min(1),
   JWT_EXPIRES_IN: z.string().default("2min"),
@@ -48,7 +48,7 @@ export const env = createEnv({
     // NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_CLOUDFLARE_CAPTCHA_SITE_KEY,
     ARCJET_KEY: process.env.ARCJET_KEY,
     RESEND_CLIENT_EMAIL: process.env.RESEND_CLIENT_EMAIL,
-    RESEND_EMAIL_VERIFIED: process.env.RESEND_EMAIL_VERIFIED === "true",
+    RESEND_EMAIL_VERIFED: process.env.RESEND_EMAIL_VERIFED === "true",
     // JWT Configuration
     JWT_SECRET: process.env.JWT_SECRET,
     JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN,
