@@ -14,10 +14,12 @@ const server = {
   ARCJET_KEY: z.string().min(1),
   RESEND_EMAIL_VERIFIED: z.boolean().default(false),
   RESEND_CLIENT_EMAIL: z.email(),
+  JWT_SECRET: z.string().min(1),
+  JWT_EXPIRES_IN: z.string().default("2min"),
 } as const;
 
 const client = {
-  NEXT_PUBLIC_WEB_URL: z.string().min(1).url(),
+  NEXT_PUBLIC_WEB_URL: z.url().min(1),
   NEXT_PUBLIC_NODE_ENV: z.enum(["development", "production", "test"]),
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: z.string().min(1),
   NEXT_PUBLIC_API_URL: z.string().min(1).url(),
@@ -47,5 +49,8 @@ export const env = createEnv({
     ARCJET_KEY: process.env.ARCJET_KEY,
     RESEND_CLIENT_EMAIL: process.env.RESEND_CLIENT_EMAIL,
     RESEND_EMAIL_VERIFIED: process.env.RESEND_EMAIL_VERIFIED === "true",
+    // JWT Configuration
+    JWT_SECRET: process.env.JWT_SECRET,
+    JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN,
   },
 });

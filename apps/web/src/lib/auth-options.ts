@@ -3,7 +3,7 @@ import { db } from "@billiq/database";
 import type { BetterAuthOptions } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
-import { captcha, haveIBeenPwned, magicLink, openAPI } from "better-auth/plugins";
+import { bearer, captcha, haveIBeenPwned, jwt, magicLink, openAPI } from "better-auth/plugins";
 import {
   sendForgotPasswordMagicLinkEmail,
   sendMagicLinkEmail,
@@ -148,6 +148,32 @@ export const authOptions = {
   },
   plugins: [
     nextCookies(),
+    bearer(),
+    jwt({
+      jwt: {
+        expirationTime: env.JWT_EXPIRES_IN,
+        issuer: "billiq-ai",
+        audience: "billiq-services",
+        definePayload: async ({ user, session }) => {
+          return {
+            userId: user.id,
+            email: user.email,
+            name: user.name,
+            termsAccepted: session.termsAccepted,
+            permissions: user.permissions || [],
+            role: user.role || "user",
+          };
+        },
+        getSubject: ({ user }) => user.id,
+      },
+      jwks: {
+        keyPairConfig: {
+          alg: "EdDSA",
+          crv: "Ed25519",
+        },
+        disablePrivateKeyEncryption: true,
+      },
+    }),
     captcha({
       provider: "cloudflare-turnstile",
       secretKey: env.CLOUDFLARE_CAPTCHA_SECRET,

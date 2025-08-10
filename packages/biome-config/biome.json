@@ -5,6 +5,7 @@
     "clientKind": "git",
     "useIgnoreFile": true
   },
+
   "files": {
     "ignore": [
       "node_modules",
@@ -50,7 +51,7 @@
         "useDefaultParameterLast": "warn",
         "noUselessElse": "warn",
         "noNonNullAssertion": "warn",
-        "useImportType": "warn"
+        "useImportType": "off"
       },
       "performance": {
         "recommended": true,
@@ -85,6 +86,9 @@
       "quoteStyle": "single",
       "trailingCommas": "all",
       "semicolons": "always"
+    },
+    "parser": {
+      "unsafeParameterDecoratorsEnabled": true
     }
   },
   "json": {
