@@ -14,8 +14,13 @@ async function bootstrap() {
   app.enableCors({
     origin: process.env.ALLOWED_ORIGINS?.split(',') || [
       'http://localhost:3000',
+      'http://localhost:3001',
+      'http://127.0.0.1:3000',
+      'http://127.0.0.1:3001',
     ],
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'Accept'],
   });
 
   // Use global exception filter (if it's lightweight)
@@ -74,6 +79,9 @@ async function bootstrap() {
   if (process.env.NODE_ENV !== 'production') {
     console.log(`🚀 App running at: http://localhost:${port}`);
     console.log(`📚 Docs at:       http://localhost:${port}/docs`);
+    console.log(
+      `📚 Auth Docs at:       http://localhost:${port}/api/v1/auth/docs`,
+    );
   }
 }
 

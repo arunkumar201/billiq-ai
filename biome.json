@@ -1,5 +1,6 @@
 {
   "extends": ["./packages/biome-config/biome.json"],
+  
   "formatter": {
     "enabled": true,
     "formatWithErrors": true,
