@@ -3,9 +3,72 @@ import { z } from 'zod';
 export const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']),
   PORT: z.coerce.number().default(3001),
-  DATABASE_URL: z.string().url(),
+  DATABASE_URL: z.url(),
   ALLOWED_ORIGINS: z.string().optional(),
   WEB_URL: z.url().optional().default('http:localhost:3000'),
+
+  // JWT Configuration
+  JWT_SECRET: z.string().min(32),
+  JWT_EXPIRES_IN: z.string().default('7d'),
+  JWT_REFRESH_SECRET: z.string().min(32).optional(),
+  JWT_REFRESH_EXPIRES_IN: z.string().default('30d'),
+
+  // Redis / BullMQ configuration
+  REDIS_HOST: z.string().default('127.0.0.1'),
+  REDIS_PORT: z.coerce.number().default(6379),
+  REDIS_USERNAME: z.string().optional(),
+  REDIS_PASSWORD: z.string().optional(),
+  REDIS_DB: z.coerce.number().default(0),
+  REDIS_TLS: z.coerce.boolean().default(false),
+  REDIS_CLUSTER_ENABLED: z.coerce.boolean().default(false),
+  REDIS_CLUSTER_NODES: z.string().optional(),
+
+  // BullMQ Configuration
+  BULLMQ_PREFIX: z.string().default('billiq'),
+  BULLMQ_MAX_COMPLETED: z.coerce.number().default(1000),
+  BULLMQ_MAX_FAILED: z.coerce.number().default(1000),
+  BULLMQ_DEFAULT_JOB_OPTIONS_DELAY: z.coerce.number().default(0),
+  BULLMQ_DEFAULT_JOB_OPTIONS_ATTEMPTS: z.coerce.number().default(3),
+  BULLMQ_DEFAULT_JOB_OPTIONS_BACKOFF_TYPE: z.string().default('exponential'),
+  BULLMQ_DEFAULT_JOB_OPTIONS_BACKOFF_DELAY: z.coerce.number().default(2000),
+
+  // Rate Limiting
+  THROTTLE_TTL: z.coerce.number().default(60),
+  THROTTLE_LIMIT: z.coerce.number().default(100),
+
+  // Logging
+  LOG_LEVEL: z
+    .enum(['error', 'warn', 'info', 'debug', 'verbose'])
+    .default('info'),
+  LOG_FORMAT: z.enum(['json', 'pretty']).default('json'),
+
+  // Health Check
+  HEALTH_CHECK_ENABLED: z.coerce.boolean().default(true),
+  HEALTH_CHECK_DATABASE_TIMEOUT: z.coerce.number().default(5000),
+  HEALTH_CHECK_REDIS_TIMEOUT: z.coerce.number().default(3000),
+
+  // Metrics & Monitoring
+  METRICS_ENABLED: z.coerce.boolean().default(true),
+  METRICS_PORT: z.coerce.number().default(9090),
+
+  // Cache Configuration
+  CACHE_TTL: z.coerce.number().default(300), // 5 minutes
+  CACHE_MAX_ITEMS: z.coerce.number().default(1000),
+
+  // API Configuration
+  API_RATE_LIMIT_WINDOW: z.coerce.number().default(900000), // 15 minutes
+  API_RATE_LIMIT_MAX_REQUESTS: z.coerce.number().default(1000),
+  API_TIMEOUT: z.coerce.number().default(30000), // 30 seconds
+
+  // Security
+  CORS_ENABLED: z.coerce.boolean().default(false),
+  HELMET_ENABLED: z.coerce.boolean().default(false),
+
+  // Worker Configuration
+  WORKER_CONCURRENCY: z.coerce.number().default(5),
+  WORKER_MAX_STALLED_COUNT: z.coerce.number().default(1),
+  WORKER_STALLED_INTERVAL: z.coerce.number().default(30000),
+  HOST: z.string().default('localhost'),
 });
 
 export type EnvVars = z.infer<typeof envSchema>;
