@@ -172,8 +172,6 @@ async function bootstrap(): Promise<INestApplication> {
         .addBearerAuth()
         .addTag('Authentication', 'User authentication and authorization')
         .addTag('Users', 'User management endpoints')
-        .addTag('Queue Management', 'Bull MQ queue management')
-        .addTag('Health & Monitoring', 'System health and monitoring')
         .addServer('http://localhost:3001', 'Development server')
         .addServer('https://api.billiq.ai', 'Production server')
         .build();

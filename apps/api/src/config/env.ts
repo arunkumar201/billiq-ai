@@ -7,21 +7,13 @@ export const envSchema = z.object({
   ALLOWED_ORIGINS: z.string().optional(),
   WEB_URL: z.url().optional().default('http:localhost:3000'),
 
-  // JWT Configuration
-  JWT_SECRET: z.string().min(32),
-  JWT_EXPIRES_IN: z.string().default('7d'),
-  JWT_REFRESH_SECRET: z.string().min(32).optional(),
-  JWT_REFRESH_EXPIRES_IN: z.string().default('30d'),
-
   // Redis / BullMQ configuration
   REDIS_HOST: z.string().default('127.0.0.1'),
   REDIS_PORT: z.coerce.number().default(6379),
   REDIS_USERNAME: z.string().optional(),
   REDIS_PASSWORD: z.string().optional(),
   REDIS_DB: z.coerce.number().default(0),
-  REDIS_TLS: z.coerce.boolean().default(false),
-  REDIS_CLUSTER_ENABLED: z.coerce.boolean().default(false),
-  REDIS_CLUSTER_NODES: z.string().optional(),
+  REDIS_TLS: z.preprocess((val) => val === 'true', z.boolean()).default(false),
 
   // BullMQ Configuration
   BULLMQ_PREFIX: z.string().default('billiq'),
