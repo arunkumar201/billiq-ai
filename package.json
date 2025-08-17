@@ -28,7 +28,7 @@
     "postinstall": "cd packages/database && npx prisma generate && npx prisma migrate deploy"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.9.4",
+    "@biomejs/biome": "2.2.0",
     "@commitlint/cli": "^18.4.3",
     "@commitlint/config-conventional": "^19.8.0",
     "@types/node": "^22.14.1",
