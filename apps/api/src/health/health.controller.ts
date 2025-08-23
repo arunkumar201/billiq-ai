@@ -1,4 +1,5 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller,Get } from '@nestjs/common';
+import { CacheService } from '../modules/cache/cache.service';
 import { PrismaService } from '../modules/prisma/prisma.service';
 import { RedisService } from '../modules/redis';
 
@@ -7,32 +8,58 @@ export class HealthController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
+    private readonly cache: CacheService,
   ) {}
 
   @Get()
   async check() {
-    const [dbHealth, redisHealth] = await Promise.all([
+    const [dbHealth,redisHealth,cacheHealth] = await Promise.all([
       this.prisma.healthCheck(),
       this.redis.healthCheck(),
+      this.cache.healthCheck(),
     ]);
 
+    const allHealthy = dbHealth && redisHealth && cacheHealth;
+
     return {
-      status: 'ok',
+      status: allHealthy ? 'ok' : 'degraded',
       timestamp: new Date().toISOString(),
       services: {
-        database: dbHealth,
-        redis: redisHealth,
+        database: dbHealth ? 'healthy' : 'unhealthy',
+        redis: redisHealth ? 'healthy' : 'unhealthy',
+        cache: cacheHealth ? 'healthy' : 'unhealthy',
+      },
+      cluster: {
+        mode: this.redis.isCluster() ? 'cluster' : 'single-node',
       },
     };
   }
 
   @Get('db')
   async databaseHealth() {
-    return this.prisma.healthCheck();
+    const isHealthy = await this.prisma.healthCheck();
+    return {
+      status: isHealthy ? 'healthy' : 'unhealthy',
+      timestamp: new Date().toISOString(),
+    };
   }
 
   @Get('redis')
   async redisHealth() {
-    return this.redis.healthCheck();
+    const isHealthy = await this.redis.healthCheck();
+    return {
+      status: isHealthy ? 'healthy' : 'unhealthy',
+      mode: this.redis.isCluster() ? 'cluster' : 'single-node',
+      timestamp: new Date().toISOString(),
+    };
+  }
+
+  @Get('cache')
+  async cacheHealth() {
+    const isHealthy = await this.cache.healthCheck();
+    return {
+      status: isHealthy ? 'healthy' : 'unhealthy',
+      timestamp: new Date().toISOString(),
+    };
   }
 }

@@ -1,9 +1,10 @@
-import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
-import Redis, { Cluster } from 'ioredis';
-import { RedisConfig, createRedisConnectionOptions } from '../../config/redis';
-
+import { env } from '@/config/load-env';
+import { getRedisConnectionConfig } from '@/config/redis';
+import { Injectable,Logger,OnModuleDestroy,OnModuleInit } from '@nestjs/common';
+import Redis,{ Cluster } from 'ioredis';
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
+  private readonly logger = new Logger(RedisService.name);
   private redisClient: Redis | Cluster;
   private isClusterMode: boolean = false;
 
@@ -13,7 +14,12 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
 
   async onModuleDestroy() {
     if (this.redisClient) {
-      await this.redisClient.quit();
+      try {
+        await this.redisClient.quit();
+        this.logger.log('🚮 Redis client disconnected successfully');
+      } catch (error) {
+        this.logger.error('Failed to disconnect Redis client:',error);
+      }
     }
   }
 
@@ -22,42 +28,89 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    */
   private async initializeRedis(): Promise<void> {
     try {
-      await this.initializeSingleNode();
+      const config = getRedisConnectionConfig();
+
+      if (config.isCluster) {
+        this.initializeCluster();
+      } else {
+        this.initializeSingleNode();
+      }
+      this.logger.log('Redis service initialized successfully');
     } catch (error) {
-      console.error('Failed to initialize Redis connection:', error);
-      throw error;
+      this.logger.error('Failed to initialize Redis connection:',error);
+      // Don't throw error to prevent app startup failure
+      this.logger.warn('Redis connection will be established lazily on first use');
     }
+  }
+
+  /**
+   * Initialize Redis cluster connection
+   */
+  private initializeCluster(): void {
+    const config = getRedisConnectionConfig();
+    this.redisClient = new Cluster(config.nodes,config.options);
+    this.isClusterMode = env.REDIS_CLUSTER_ENABLED;
+
+    this.redisClient.on('connect',() => {
+      this.logger.log('Redis cluster connected successfully');
+    });
+
+    this.redisClient.on('error',(error) => {
+      this.logger.error('Redis cluster error:',error);
+    });
+
+    this.redisClient.on('close',() => {
+      this.logger.log('Redis cluster connection closed');
+    });
+
+    this.redisClient.on('node error',(error,node) => {
+      const nodeHost = node.split(':')[0]
+      const nodePort = node.split(':')[1]
+      this.logger.error(`Redis cluster node error on ${nodeHost}:${nodePort}:`,error);
+    });
+
+    this.redisClient.on('ready',() => {
+      this.logger.log('Redis cluster is ready');
+    });
   }
 
   /**
    * Initialize single node Redis connection
    */
-  private async initializeSingleNode(): Promise<void> {
-    const options = createRedisConnectionOptions();
-    this.redisClient = new Redis(options);
+  private initializeSingleNode(): void {
+    const config = getRedisConnectionConfig();
+    this.redisClient = new Redis(config.options);
     this.isClusterMode = false;
 
     this.redisClient.on('connect', () => {
-      console.log('Redis single node connected successfully');
+      this.logger.log('Redis single node connected successfully');
     });
 
     this.redisClient.on('error', (error) => {
-      console.error('Redis single node error:', error);
+      this.logger.error('Redis single node error:',error);
     });
 
     this.redisClient.on('close', () => {
-      console.log('Redis single node connection closed');
+      this.logger.log('Redis single node connection closed');
     });
 
-    // Wait for connection to be ready
-    await this.redisClient.ping();
+    this.redisClient.on('ready',() => {
+      this.logger.log('Redis single node is ready');
+    });
   }
   /**
    * Get the Redis client instance
    */
   getClient(): Redis | Cluster {
     if (!this.redisClient) {
-      throw new Error('Redis client not initialized');
+      this.logger.warn('Redis client not initialized, initializing now...');
+      // Initialize synchronously for immediate use
+      const config = getRedisConnectionConfig();
+      if (config.isCluster) {
+        this.initializeCluster();
+      } else {
+        this.initializeSingleNode();
+      }
     }
     return this.redisClient;
   }
@@ -72,8 +125,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
   /**
    * Get Redis configuration
    */
-  getConfig(): RedisConfig {
-    return RedisConfig;
+  getConfig(): Redis | Cluster {
+    return this.redisClient;
   }
 
   /**
@@ -81,13 +134,15 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
    */
   async healthCheck(): Promise<boolean> {
     try {
-      if (this.redisClient) {
-        await this.redisClient.ping();
-        return true;
+      if (!this.redisClient) {
+        this.logger.warn('Redis client not initialized for health check');
+        return false;
       }
-      return false;
+
+      const result = await this.redisClient.ping();
+      return result === 'PONG';
     } catch (error) {
-      console.error('Redis health check failed:', error);
+      this.logger.error('Redis health check failed:',error);
       return false;
     }
   }

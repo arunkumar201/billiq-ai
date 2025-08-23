@@ -1,15 +1,15 @@
 import { CacheModule } from '@nestjs/cache-manager';
-import { Global, Module } from '@nestjs/common';
-import { getCacheRedisConfig } from '../../config/redis';
+import { Global,Module } from '@nestjs/common';
+import { CacheService } from './cache.service';
 
 @Global()
 @Module({
   imports: [
     CacheModule.register({
-      ...getCacheRedisConfig(),
       isGlobal: true,
     }),
   ],
-  exports: [CacheModule],
+  providers: [CacheService],
+  exports: [CacheModule,CacheService],
 })
 export class AppCacheModule {}

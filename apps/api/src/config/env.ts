@@ -13,7 +13,14 @@ export const envSchema = z.object({
   REDIS_USERNAME: z.string().optional(),
   REDIS_PASSWORD: z.string().optional(),
   REDIS_DB: z.coerce.number().default(0),
-  REDIS_TLS: z.preprocess((val) => val === 'true', z.boolean()).default(false),
+  REDIS_TLS: z.coerce.boolean().default(false),
+  REDIS_CLUSTER_ENABLED: z.coerce.boolean().default(false),
+  REDIS_CLUSTER_NODES: z.string().optional(),
+  REDIS_CLUSTER_RETRY_ATTEMPTS: z.coerce.number().default(3),
+  REDIS_CLUSTER_RETRY_DELAY: z.coerce.number().default(100),
+  REDIS_CLUSTER_MAX_REDIRECTIONS: z.coerce.number().default(16),
+  REDIS_CLUSTER_ENABLE_READY_CHECK: z.coerce.boolean().default(true),
+  REDIS_CLUSTER_SCALE_READS: z.enum(['master','slave','all']).default('slave'),
 
   // BullMQ Configuration
   BULLMQ_PREFIX: z.string().default('billiq'),
@@ -30,7 +37,7 @@ export const envSchema = z.object({
 
   // Logging
   LOG_LEVEL: z
-    .enum(['error', 'warn', 'info', 'debug', 'verbose'])
+    .enum(['error','warn','info','debug','verbose'])
     .default('info'),
   LOG_FORMAT: z.enum(['json', 'pretty']).default('json'),
 
@@ -53,7 +60,7 @@ export const envSchema = z.object({
   API_TIMEOUT: z.coerce.number().default(30000), // 30 seconds
 
   // Security
-  CORS_ENABLED: z.coerce.boolean().default(false),
+  CORS_ENABLED: z.coerce.boolean().default(true),
   HELMET_ENABLED: z.coerce.boolean().default(false),
 
   // Worker Configuration
