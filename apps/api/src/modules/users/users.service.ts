@@ -84,7 +84,7 @@ export class UsersService {
     ]);
 
     return {
-      data: users,
+      users,
       meta: {
         page,
         limit,

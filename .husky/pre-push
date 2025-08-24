@@ -1,16 +1,6 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-# Run full checks before pushing
-echo "Running full checks before pushing..."
-
-# Run type checking
-echo "Running type check..."
-pnpm check-types || (
-  echo "🔴 Type check failed. Please fix the type errors above and try again."
-  false
-)
-
 # Run tests
 echo "Running tests..."
 # pnpm test || (

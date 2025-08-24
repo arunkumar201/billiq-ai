@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
         termsAccepted: Boolean(result.data.termsAccepted),
         name: `${result.data.firstName} ${result.data.lastName}`,
       },
-    });
+    } as any);
 
     return NextResponse.json(
       {

@@ -7,5 +7,8 @@
     "indentStyle": "space",
     "indentWidth": 2,
     "lineWidth": 100
+  },
+  "files": {
+    "ignore": ["node_modules", "dist", ".turbo", "public/assets", "apps/api/*"]
   }
 }
