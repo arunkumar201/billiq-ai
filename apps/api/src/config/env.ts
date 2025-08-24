@@ -72,6 +72,12 @@ export const envSchema = z.object({
   WORKER_MAX_STALLED_COUNT: z.coerce.number().default(1),
   WORKER_STALLED_INTERVAL: z.coerce.number().default(30000),
   HOST: z.string().default('localhost'),
+
+  // Observability Configuration
+  OBSERVABILITY_ENABLED: z.coerce.boolean().default(true),
+  METRICS_ENDPOINT: z.string().default('/metrics'),
+  TRACING_ENABLED: z.coerce.boolean().default(true),
+  LOG_RETENTION_DAYS: z.coerce.number().default(30),
 });
 
 export type EnvVars = z.infer<typeof envSchema>;

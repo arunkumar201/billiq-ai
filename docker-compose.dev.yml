@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+  billiq-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: production
+    image: billiq-api-dev:latest
+    ports:
+      - "3001:3001"
+      - "9091:9091"
+    env_file:
+      - .env.dev
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - HOST=0.0.0.0
+      - LOG_LEVEL=info
+      - LOG_FORMAT=json
+      - METRICS_ENABLED=true
+      - DATABASE_URL=postgresql://user:password@postgres:5432/billiq
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - ENVIRONMENT=dev
+      - REDIS_CLUSTER_ENABLED=false
+      - CORS_ENABLED=true
+      - HELMET_ENABLED=false
+      - WEB_URL=http://localhost:3000
+      - ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001
+    volumes:
+      - ./observability/logs:/app/logs
+      - app_logs:/var/log/app
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/api/v1/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 15s
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  postgres:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=billiq
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d billiq"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  redis_data:
+  postgres_data:
+  app_logs:

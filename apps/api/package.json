@@ -6,11 +6,11 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "build": "nest build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "format:write": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "db:build": "cd .. && cd .. && cd packages/database && pnpm build",
+    "build": "pnpm db:build && nest build",
     "start:dev": "pnpm db:build && nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main.js",
@@ -22,7 +22,13 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "observability:setup": "chmod +x scripts/*.sh && ./scripts/setup-observability.sh",
+    "observability:start": "./scripts/start-observability.sh",
+    "observability:stop": "./scripts/stop-observability.sh",
+    "deploy:prod": "./scripts/deploy-production.sh",
+    "docker:build": "cd ../.. && docker build -f apps/api/Dockerfile.production -t billiq-api:latest .",
+    "docker:run": "docker run -p 3001:3001 -p 9091:9091 billiq-api:latest"
   },
   "dependencies": {
     "@billiq/database": "workspace:*",
@@ -52,6 +58,7 @@
     "class-validator": "^0.14.1",
     "compression": "^1.7.4",
     "dotenv": "^17.2.1",
+    "express-prom-bundle": "^7.0.0",
     "helmet": "^8.1.0",
     "ioredis": "^5.7.0",
     "nestjs-pino": "^4.1.0",
@@ -59,10 +66,13 @@
     "passport-jwt": "^4.0.1",
     "pino-http": "^10.3.0",
     "pino-pretty": "^13.0.0",
+    "prom-client": "^15.1.3",
     "reflect-metadata": "^0.2.2",
+    "response-time": "^2.3.4",
     "rxjs": "^7.8.1",
     "uuid": "^11.0.3",
     "winston": "^3.17.0",
+    "winston-daily-rotate-file": "^5.0.0",
     "zod": "^4.0.14"
   },
   "devDependencies": {
@@ -80,6 +90,7 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.10.7",
     "@types/passport-jwt": "^4.0.1",
+    "@types/response-time": "^2.3.9",
     "@types/supertest": "^6.0.2",
     "@types/uuid": "^10.0.0",
     "eslint": "^9.18.0",

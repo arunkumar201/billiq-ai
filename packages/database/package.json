@@ -11,15 +11,14 @@
     "format": "biome format",
     "format:write": "biome format --write .",
     "check-types": "tsc --noEmit",
-    "build": "tsup ./index.ts",
     "dev": "tsup ./index.ts --watch",
-    "preinstall": "npx prisma generate",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push --skip-generate",
     "db:migrate": "npx prisma migrate dev",
     "db:studio": "npx prisma studio",
     "db:better-auth": "cd ../../apps/web && npx @better-auth/cli@latest generate --config=./src/lib/auth.ts --output=../../packages/database/prisma/schema.prisma",
-    "postinstall": "npx prisma generate"
+    "build": "tsup ./index.ts",
+    "build:full": "pnpm db:better-auth && pnpm db:push && tsup ./index.ts"
   },
   "devDependencies": {
     "@billiq/typescript-config": "workspace:*",
