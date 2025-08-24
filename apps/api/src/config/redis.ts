@@ -51,7 +51,6 @@ export const parseClusterNodes = (): ClusterNode[] => {
 const createBaseRedisOptions = (): Partial<RedisOptions> => {
   const options: Partial<RedisOptions> = {
     keepAlive: 30000,
-    commandTimeout: 5000,
     connectTimeout: 20000,
     lazyConnect: true,
     maxRetriesPerRequest: 3,

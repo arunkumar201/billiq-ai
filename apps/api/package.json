@@ -26,6 +26,9 @@
   },
   "dependencies": {
     "@billiq/database": "workspace:*",
+    "@bull-board/api": "^6.12.5",
+    "@bull-board/express": "^6.12.5",
+    "@bull-board/nestjs": "^6.12.5",
     "@nest-middlewares/helmet": "^10.0.0",
     "@nestjs/axios": "^4.0.1",
     "@nestjs/bullmq": "^11.0.3",

@@ -24,15 +24,18 @@ export class RequestLoggingInterceptor implements NestInterceptor {
 
     // Log request start (only in debug mode)
     if (process.env.LOG_LEVEL === 'debug') {
-      this.logger.debug(`Incoming Request: ${method} ${url}`, {
-        method,
-        url,
-        userAgent,
-        ip,
-        query,
-        params,
-        bodySize: JSON.stringify(body || {}).length,
-      });
+      this.logger.debug(
+        `Incoming Request: ${method} ${url}`,
+        JSON.stringify({
+          method,
+          url,
+          userAgent,
+          ip,
+          query,
+          params,
+          bodySize: JSON.stringify(body || {}).length,
+        }),
+      );
     }
 
     return next.handle().pipe(

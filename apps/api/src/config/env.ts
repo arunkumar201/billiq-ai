@@ -63,7 +63,9 @@ export const envSchema = z.object({
 
   // Security
   CORS_ENABLED: z.coerce.boolean().default(true),
-  HELMET_ENABLED: z.coerce.boolean().default(false),
+  HELMET_ENABLED: z
+    .preprocess((value) => value === true, z.boolean())
+    .default(false),
 
   // Worker Configuration
   WORKER_CONCURRENCY: z.coerce.number().default(5),

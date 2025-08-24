@@ -42,13 +42,19 @@ async function bootstrap(): Promise<INestApplication> {
       helmet({
         contentSecurityPolicy: {
           directives: {
-            defaultSrc: ["'self'"],
+            defaultSrc: ['self'],
             styleSrc: [
               "'self'",
               "'unsafe-inline'",
+              'https://cdn.jsdelivr.net',
               ...(webDomain ? [webDomain] : []),
             ],
-            scriptSrc: ["'self'", ...(webDomain ? [webDomain] : [])],
+            scriptSrc: [
+              "'self'",
+              "'unsafe-inline'",
+              'https://cdn.jsdelivr.net',
+              ...(webDomain ? [webDomain] : []),
+            ],
             imgSrc: [
               "'self'",
               'data:',
@@ -75,8 +81,7 @@ async function bootstrap(): Promise<INestApplication> {
   if (corsEnabled) {
     const allowedOrigins = configService.get('ALLOWED_ORIGINS');
     const origins = allowedOrigins
-      ? // eslint-disable-next-line @typescript-eslint/no-unsafe-call
-        allowedOrigins?.split(',').map((origin: string) => origin.trim())
+      ? allowedOrigins?.split(',').map((origin: string) => origin.trim())
       : [
           'http://localhost:3000',
           'http://localhost:3001',
@@ -166,12 +171,16 @@ async function bootstrap(): Promise<INestApplication> {
       const config = new DocumentBuilder()
         .setTitle('Billiq AI API')
         .setDescription(
-          'Enterprise-level Billiq AI API with Bull MQ integration',
+          'Enterprise-level Billiq AI API with BullMQ integration.\n\n' +
+            'Useful links:\n' +
+            '- Bull Board (Queue Console): http://localhost:3001/api/v1/admin/queues\n' +
+            '- Health: http://localhost:3001/api/v1/health',
         )
         .setVersion('1.0.0')
         .addBearerAuth()
         .addTag('Authentication', 'User authentication and authorization')
         .addTag('Users', 'User management endpoints')
+        .addTag('Queues', 'Bull Board (Queue Console) at /api/v1/admin/queues')
         .addServer('http://localhost:3001', 'Development server')
         .addServer('https://api.billiq.ai', 'Production server')
         .build();
@@ -215,17 +224,26 @@ async function bootstrap(): Promise<INestApplication> {
   // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
   await app.listen(portNumber, host);
 
-  // Log startup information
-  logger.log('🚀 Application started successfully');
-  logger.log(`🌍 Environment: ${nodeEnv}`);
-  logger.log(
-    `🔗 Server running on: http://${host === '0.0.0.0' ? 'localhost' : host}:${port}`,
-  );
+  // Modern startup banner
+  const baseHost = host === '0.0.0.0' ? 'localhost' : host;
+  const baseUrl = `http://${baseHost}:${portNumber}`;
+  const apiBase = `${baseUrl}/api/v1`;
 
-  if (nodeEnv !== 'production') {
-    logger.log(`📚 API Documentation: http://localhost:${port}/docs`);
-    logger.log(`🏥 Auth Doc http://${host}:${port}/api/v1/auth/docs`);
-  }
+  const banner = [
+    '────────────────────────────────────────────────────────────',
+    `🚀 Billiq AI API started`,
+    `   env: ${String(nodeEnv)}  pid: ${process.pid}`,
+    '────────────────────────────────────────────────────────────',
+    `• Base URL        → ${baseUrl}`,
+    `• API Base        → ${apiBase}`,
+    `• Swagger Docs    → ${baseUrl}/docs`,
+    `• Bull Board UI   → ${apiBase}/admin/queues`,
+    `• Health          → ${apiBase}/health`,
+    `• Auth Docs       → ${apiBase}/auth/docs`,
+    '────────────────────────────────────────────────────────────',
+  ].join('\n');
+
+  logger.log(banner);
 
   return app;
 }
