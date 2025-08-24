@@ -1,5 +1,5 @@
 import { CacheModule } from '@nestjs/cache-manager';
-import { Global,Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { CacheService } from './cache.service';
 
 @Global()
@@ -10,6 +10,6 @@ import { CacheService } from './cache.service';
     }),
   ],
   providers: [CacheService],
-  exports: [CacheModule,CacheService],
+  exports: [CacheModule, CacheService],
 })
 export class AppCacheModule {}

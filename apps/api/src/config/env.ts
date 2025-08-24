@@ -20,7 +20,9 @@ export const envSchema = z.object({
   REDIS_CLUSTER_RETRY_DELAY: z.coerce.number().default(100),
   REDIS_CLUSTER_MAX_REDIRECTIONS: z.coerce.number().default(16),
   REDIS_CLUSTER_ENABLE_READY_CHECK: z.coerce.boolean().default(true),
-  REDIS_CLUSTER_SCALE_READS: z.enum(['master','slave','all']).default('slave'),
+  REDIS_CLUSTER_SCALE_READS: z
+    .enum(['master', 'slave', 'all'])
+    .default('slave'),
 
   // BullMQ Configuration
   BULLMQ_PREFIX: z.string().default('billiq'),
@@ -37,7 +39,7 @@ export const envSchema = z.object({
 
   // Logging
   LOG_LEVEL: z
-    .enum(['error','warn','info','debug','verbose'])
+    .enum(['error', 'warn', 'info', 'debug', 'verbose'])
     .default('info'),
   LOG_FORMAT: z.enum(['json', 'pretty']).default('json'),
 

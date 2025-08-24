@@ -1,4 +1,4 @@
-import { Controller,Get } from '@nestjs/common';
+import { Controller, Get } from '@nestjs/common';
 import { CacheService } from '../modules/cache/cache.service';
 import { PrismaService } from '../modules/prisma/prisma.service';
 import { RedisService } from '../modules/redis';
@@ -13,7 +13,7 @@ export class HealthController {
 
   @Get()
   async check() {
-    const [dbHealth,redisHealth,cacheHealth] = await Promise.all([
+    const [dbHealth, redisHealth, cacheHealth] = await Promise.all([
       this.prisma.healthCheck(),
       this.redis.healthCheck(),
       this.cache.healthCheck(),

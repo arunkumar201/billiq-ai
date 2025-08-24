@@ -19,7 +19,10 @@ import { UsersModule } from './modules/users/users.module';
       validate: (config) => {
         const result = envSchema.safeParse(config);
         if (!result.success) {
-          console.error('❌ Invalid environment variables:',result.error.flatten().fieldErrors);
+          console.error(
+            '❌ Invalid environment variables:',
+            result.error.flatten().fieldErrors,
+          );
           throw new Error('Invalid environment configuration');
         }
         return result.data;

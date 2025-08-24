@@ -1,7 +1,9 @@
-import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import { Inject,Injectable,Logger } from '@nestjs/common';
+/* eslint-disable @typescript-eslint/no-unsafe-return */
 
-import { Cache,Store } from 'cache-manager';
+import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+
+import { Cache, Store } from 'cache-manager';
 
 @Injectable()
 export class CacheService {
@@ -60,7 +62,7 @@ export class CacheService {
   async mget<T>(...keys: string[]): Promise<(T | undefined)[]> {
     try {
       const results = await Promise.all(
-        keys.map(key => this.cacheManager.get<T>(key))
+        keys.map((key) => this.cacheManager.get<T>(key)),
       );
       return results;
     } catch (error) {
@@ -72,12 +74,14 @@ export class CacheService {
   /**
    * Set multiple values in cache
    */
-  async mset<T>(keyValuePairs: Array<{ key: string; value: T; ttl?: number }>): Promise<void> {
+  async mset<T>(
+    keyValuePairs: Array<{ key: string; value: T; ttl?: number }>,
+  ): Promise<void> {
     try {
       await Promise.all(
-        keyValuePairs.map(({ key, value, ttl }) => 
-          this.cacheManager.set(key, value, ttl)
-        )
+        keyValuePairs.map(({ key, value, ttl }) =>
+          this.cacheManager.set(key, value, ttl),
+        ),
       );
     } catch (error) {
       this.logger.error('Failed to set multiple cache keys:', error);
@@ -100,7 +104,7 @@ export class CacheService {
   /**
    * Get cache store for advanced operations
    */
-	getStore(): Store {
+  getStore(): Store {
     return this.cacheManager.store;
   }
 
@@ -111,11 +115,11 @@ export class CacheService {
     try {
       const testKey = 'health-check';
       const testValue = 'ok';
-      
+
       await this.set(testKey, testValue, 1);
       const result = await this.get(testKey);
       await this.del(testKey);
-      
+
       return result === testValue;
     } catch (error) {
       this.logger.error('Cache health check failed:', error);

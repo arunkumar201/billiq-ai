@@ -15,7 +15,7 @@ export async function signUpAction(data: TSignUpSchema) {
         password: data.password,
         termsAccepted: data.termsAccepted,
       },
-    });
+    } as any);
 
     return {
       success: true,
