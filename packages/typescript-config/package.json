@@ -1,9 +1,13 @@
 {
   "name": "@billiq/typescript-config",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Shared TypeScript configuration for Billiq projects - ensures consistent type checking and compiler options",
   "private": true,
   "license": "MIT",
+  "main": "index.js",
+  "files": [
+    "*.json"
+  ],
   "publishConfig": {
     "access": "public"
   }

@@ -4,7 +4,7 @@ services:
   billiq-api:
     build:
       context: .
-      dockerfile: Dockerfile.production
+      dockerfile: docker/api/Dockerfile.production
       target: production
     image: billiq-api-prod:latest
     ports:
@@ -32,12 +32,6 @@ services:
       - ./apps/api/logs:/app/logs
       - ./apps/api/observability/logs:/app/observability/logs
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/api/v1/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
-      interval: 30s
-      timeout: 5s
-      retries: 5
-      start_period: 30s
     depends_on:
       postgres:
         condition: service_healthy

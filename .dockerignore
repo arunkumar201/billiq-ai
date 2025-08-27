@@ -1,6 +1,14 @@
 # Dependencies
 node_modules
 .pnpm-store
+**/node_modules
+**/dist
+**/.turbo
+.git
+*.md
+.env*
+Dockerfile
+.dockerignore
 
 # Build outputs
 dist

@@ -1,5 +1,4 @@
 services:
-  # Log generator for testing (optional)
   log-generator:
     image: alpine:latest
     container_name: billiq-log-generator

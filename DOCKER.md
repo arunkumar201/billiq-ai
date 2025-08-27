@@ -21,7 +21,7 @@ docker-compose -f docker-compose.dev.yml up --build -d
 ./scripts/docker-build.sh latest production
 
 # Or manually
-docker build -f Dockerfile.production -t billiq-api:latest .
+docker build -f docker/api/Dockerfile.production -t billiq-api:latest .
 ```
 
 ## 📋 Prerequisites
@@ -33,18 +33,18 @@ docker build -f Dockerfile.production -t billiq-api:latest .
 
 ## 🏗️ Build Configurations
 
-### Development Build (`Dockerfile.dev`)
+### Development Build (`docker/api/Dockerfile.dev`)
 - Multi-stage build with development dependencies
 - Optimized layer caching with pnpm cache mounts
 - Proper Prisma client generation for Alpine Linux
 - Non-root user for security
 - Built-in health checks
 
-### Production Build (`Dockerfile.production`)
-- Minimal runtime image (~200MB smaller)
-- Production dependencies only
-- Optimized for deployment
-- Security hardened
+### Production Build (`docker/api/Dockerfile.production`)
+- Minimal distroless runtime image (significantly smaller and more secure)
+- Production dependencies only via a dedicated prod-deps stage
+- Prisma client generated during build with correct engine targets
+- Security hardened (distroless, non-root)
 
 ## 🔧 Configuration
 
@@ -77,9 +77,20 @@ HELMET_ENABLED=false
 ## 🗄️ Database & Prisma
 
 ### Prisma Configuration
-- Binary targets optimized for Alpine Linux containers
+- Binary targets include Linux ARM64 OpenSSL 3 for production
 - Generated client path: `packages/database/generated/client`
 - Supports both development and production environments
+
+Ensure `packages/database/prisma/schema.prisma` contains:
+
+```prisma
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+  binaryTargets   = ["native", "linux-musl", "linux-arm64-openssl-3.0.x"]
+  output          = "../generated/client"
+}
+```
 
 ### Database Operations
 
@@ -170,6 +181,9 @@ OBSERVABILITY_ENABLED=true
 # Build with version tag
 ./scripts/docker-build.sh v1.0.0 production
 
+# Alternatively using compose
+docker compose -f docker-compose.prod.yml build --no-cache billiq-api
+
 # Tag for registry
 docker tag billiq-api-prod:v1.0.0 ghcr.io/your-org/billiq-api:v1.0.0
 
@@ -229,10 +243,11 @@ Enable observability:
 
 ### Common Issues
 
-1. **Prisma Client Not Found**
+1. **Prisma Client/Engine Mismatch**
+   - Ensure `binaryTargets` in `packages/database/prisma/schema.prisma` include `linux-arm64-openssl-3.0.x`.
+   - Rebuild the image to regenerate Prisma client inside Docker:
    ```bash
-   # Regenerate Prisma client
-   docker-compose exec billiq-api sh -c "cd packages/database && pnpm exec prisma generate"
+   docker compose -f docker-compose.prod.yml build --no-cache billiq-api
    ```
 
 2. **Database Connection Issues**
@@ -255,15 +270,7 @@ Enable observability:
 
 ### Health Checks
 
-The containers include built-in health checks:
-
-```bash
-# Check container health
-docker-compose ps
-
-# View health check logs
-docker inspect billiq-api | jq '.[0].State.Health'
-```
+Production image uses a distroless base (no shell/node tooling). If you need container health checks, prefer external monitoring (Prometheus) or add a lightweight sidecar. Dev compose retains a Node-based health check.
 
 ## 📈 Performance Optimization
 
@@ -273,22 +280,20 @@ docker inspect billiq-api | jq '.[0].State.Health'
 - Layer caching optimizes rebuild times
 
 ### Runtime Optimization
-- Non-root user reduces security surface
-- dumb-init handles process signals properly
-- Health checks enable proper orchestration
+- Non-root user reduces security surface (distroless default)
+- Distroless base minimizes attack surface and size
 
 ## 🔒 Security Features
 
-- Non-root user execution
-- Minimal base image (Alpine Linux)
-- No unnecessary packages
-- Proper signal handling
+- Non-root user execution (distroless `nonroot`)
+- Minimal base image (Distroless Node.js 20 Debian 12)
+- No shell or package manager in final image
 - Security headers (configurable)
 
 ## 📝 Logs & Monitoring
 
 Logs are available in:
-- Container logs: `docker-compose logs -f billiq-api`
+- Container logs: `docker-compose logs -f docker/api`
 - File logs: `./apps/api/logs/`
 - Health metrics: `http://localhost:3001/api/v1/health`
 

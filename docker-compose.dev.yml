@@ -4,7 +4,7 @@ services:
   billiq-api:
     build:
       context: .
-      dockerfile: Dockerfile.dev
+      dockerfile: docker/api/Dockerfile.dev
       target: production
     image: billiq-api-dev:latest
     ports:

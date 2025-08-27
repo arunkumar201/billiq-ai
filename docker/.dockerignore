@@ -1,0 +1,70 @@
+# Dependencies
+node_modules
+.pnpm-store
+**/node_modules
+**/dist
+**/.turbo
+.git
+*.md
+.env*
+Dockerfile
+.dockerignore
+
+# Build outputs
+dist
+build
+.next
+coverage
+
+# Environment files (except production)
+.env
+.env.local
+.env.development
+.env.test
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+*.md
+docs/
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# IDE
+.vscode
+.idea
+.cursor
+.windsurf
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs
+*.log
+observability/logs/
+
+# Database
+prisma/dev.db
+*.db
+
+# Observability (exclude from build context)
+observability/
+scripts/
+.github/
+.husky/
+
+# Test files
+**/*.test.ts
+**/*.spec.ts
+test/
+tests/
