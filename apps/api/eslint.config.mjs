@@ -32,6 +32,7 @@ export default tseslint.config(
       '@typescript-eslint/no-invalid-this': 'off',
       '@typescript-eslint/no-floating-promises': 'off',
       '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-base-to-string': 'off',
     },
   },
 );

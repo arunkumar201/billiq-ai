@@ -1,13 +1,13 @@
 {
   "extends": "@billiq/typescript-config/nestjs.json",
   "compilerOptions": {
+    "module": "commonjs",
     "baseUrl": "./",
     "outDir": "./dist",
     "paths": {
       "@/*": ["src/*"],
       "@config/*": ["src/config/*"]
     },
-    "types": ["jest", "node"]
   },
   "include": ["src/**/*", "test/**/*"],
   "exclude": ["node_modules", "dist", "test"]

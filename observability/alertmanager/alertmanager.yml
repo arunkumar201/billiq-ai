@@ -1,0 +1,62 @@
+global:
+  smtp_smarthost: '${SMTP_HOST:-localhost:587}'
+  smtp_from: '${ALERT_FROM:-alertmanager@billiq.ai}'
+  smtp_auth_username: '${SMTP_USERNAME:-alertmanager@billiq.ai}'
+  smtp_auth_password: '${SMTP_PASSWORD:-password}'
+
+route:
+  group_by: ['alertname', 'environment']
+  group_wait: 10s
+  group_interval: 10s
+  repeat_interval: 1h
+  receiver: 'default'
+  routes:
+    - match:
+        environment: 'prod'
+      receiver: 'prod-alerts'
+    - match:
+        environment: 'dev'
+      receiver: 'dev-alerts'
+
+receivers:
+  - name: 'default'
+    email_configs:
+      - to: '${ALERT_TO:-admin@billiq.ai}'
+        subject: '[{{ .GroupLabels.environment | upper }}] BilliqAI Alert: {{ .GroupLabels.alertname }}'
+        body: |
+          Environment: {{ .GroupLabels.environment }}
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Severity: {{ .Labels.severity }}
+          {{ end }}
+
+  - name: 'prod-alerts'
+    email_configs:
+      - to: '${PROD_ALERT_TO:-admin@billiq.ai}'
+        subject: '[PROD] CRITICAL - BilliqAI Alert: {{ .GroupLabels.alertname }}'
+        body: |
+          🚨 PRODUCTION ALERT 🚨
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          Severity: {{ .Labels.severity }}
+          {{ end }}
+
+  - name: 'dev-alerts'
+    email_configs:
+      - to: '${DEV_ALERT_TO:-dev@billiq.ai}'
+        subject: '[DEV] BilliqAI Alert: {{ .GroupLabels.alertname }}'
+        body: |
+          Development Environment Alert
+          {{ range .Alerts }}
+          Alert: {{ .Annotations.summary }}
+          Description: {{ .Annotations.description }}
+          {{ end }}
+
+inhibit_rules:
+  - source_match:
+      severity: 'critical'
+    target_match:
+      severity: 'warning'
+    equal: ['alertname', 'environment', 'instance']

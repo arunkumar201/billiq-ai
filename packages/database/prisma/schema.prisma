@@ -1,7 +1,7 @@
 generator client {
   provider        = "prisma-client-js"
   previewFeatures = ["driverAdapters"]
-  binaryTargets   = ["native", "rhel-openssl-3.0.x", "linux-musl"]
+  binaryTargets   = ["native", "linux-musl", "linux-arm64-openssl-3.0.x"]
 
   output = "../generated/client"
 }

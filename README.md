@@ -57,15 +57,15 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
 3. Set up environment variables:
 
    ```bash
-   cp .env.example .env
-   # Edit .env with your configuration
+   cp .env.example .env.dev
+   # Edit .env.dev with your configuration
    ```
 
 4. Start the development environment:
 
    ```bash
-   # Start all services
-   pnpm run dev:all
+   # Using Docker (Recommended)
+   pnpm run docker:dev
    
    # Or start specific services
    pnpm run dev:web    # Start web frontend only
@@ -76,6 +76,26 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
    - Web UI: http://localhost:3000
    - API: http://localhost:3001
    - API Documentation: http://localhost:3001/docs
+
+### Docker Development
+
+For a complete development environment with all services:
+
+```bash
+# Start development stack
+pnpm run docker:dev
+
+# View logs
+pnpm run docker:dev:logs
+
+# Stop services
+pnpm run docker:dev:down
+
+# Clean up
+pnpm run docker:clean
+```
+
+See [DOCKER.md](./DOCKER.md) for detailed Docker setup and deployment instructions.
 
 ## Available Scripts
 
@@ -88,6 +108,18 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
 - `pnpm run lint` - Lint all packages
 - `pnpm run format` - Format all code
 - `pnpm run test` - Run tests across all packages
+
+### Docker Commands
+
+- `pnpm run docker:dev` - Start development environment
+- `pnpm run docker:dev:down` - Stop development environment
+- `pnpm run docker:dev:logs` - View development logs
+- `pnpm run docker:prod` - Start production environment
+- `pnpm run docker:prod:down` - Stop production environment
+- `pnpm run docker:prod:observability` - Start production with monitoring
+- `pnpm run docker:build:dev` - Build development image
+- `pnpm run docker:build:prod` - Build production image
+- `pnpm run docker:clean` - Clean up Docker resources
 
 ### API Specific Commands
 

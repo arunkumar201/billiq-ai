@@ -1,7 +1,11 @@
-import { Module } from '@nestjs/common';
+import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { MetricsController } from './common/controllers/metrics.controller';
+import { RequestLoggingInterceptor } from './common/interceptors/request-logging.interceptor';
+import { MonitoringMiddleware } from './common/middleware/monitoring.middleware';
+import { ObservabilityModule } from './common/modules/observability.module';
 import { envSchema } from './config/env';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './modules/auth/auth.module';
@@ -28,6 +32,7 @@ import { UsersModule } from './modules/users/users.module';
         return result.data;
       },
     }),
+    ObservabilityModule,
     DatabaseModule,
     RedisModule,
     AppCacheModule,
@@ -36,7 +41,11 @@ import { UsersModule } from './modules/users/users.module';
     HealthModule,
     BullmqModule,
   ],
-  controllers: [AppController],
-  providers: [AppService],
+  controllers: [AppController, MetricsController],
+  providers: [AppService, RequestLoggingInterceptor],
 })
-export class AppModule {}
+export class AppModule implements NestModule {
+  configure(consumer: MiddlewareConsumer) {
+    consumer.apply(MonitoringMiddleware).forRoutes('*');
+  }
+}

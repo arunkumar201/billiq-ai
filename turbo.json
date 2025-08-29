@@ -4,13 +4,12 @@
   "tasks": {
     "build": {
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "dependsOn": ["^build", "^db:generate"],
+      "dependsOn": ["^build"],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
-        "node_modules/.prisma/**",
-        "node_modules/@prisma/client/**",
-        "dist/**"
+        "dist/**",
+        "generated/**"
       ]
     },
     "format": {
@@ -83,7 +82,8 @@
       "cache": false
     },
     "db:generate": {
-      "cache": false
+      "cache": false,
+      "outputs": ["generated/**", "node_modules/.prisma/**"]
     },
     "db:migrate": {
       "cache": false,
@@ -123,6 +123,12 @@
     "THROTTLE_LIMIT",
     "LOG_LEVEL",
     "JWT_EXPIRES_IN",
-    "JWT_SECRET"
+    "JWT_SECRET",
+    "REDIS_CLUSTER_ENABLED",
+    "REDIS_CLUSTER_NODES",
+    "REDIS_CLUSTER_RETRY_ATTEMPTS",
+    "REDIS_CLUSTER_RETRY_DELAY",
+    "REDIS_CLUSTER_MAX_REDIRECTIONS",
+    "REDIS_CLUSTER_SCALE_READS"
     ]
 }

@@ -1,4 +1,6 @@
-import { INestApplication, Logger, ValidationPipe } from '@nestjs/common';
+/* eslint-disable @typescript-eslint/no-unsafe-argument */
+
+import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import compression from 'compression';
@@ -8,7 +10,10 @@ import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { RequestLoggingInterceptor } from './common/interceptors/request-logging.interceptor';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
+import { CustomLoggerService } from './common/services/logger.service';
+import { MetricsService } from './common/services/metrics.service';
 import { EnvVars } from './config/env';
+import responseTime from 'response-time';
 
 interface TimeoutResponse {
   statusCode: number;
@@ -23,13 +28,25 @@ async function bootstrap(): Promise<INestApplication> {
     bufferLogs: true,
   });
 
-  // Get configuration service
+  // Get services
   const configService = app.get(ConfigService<EnvVars>);
-  const logger = new Logger('Bootstrap');
+  const logger = app.get(CustomLoggerService);
+  const metricsService = app.get(MetricsService);
+
+  // Set logger context and use it for the app
+  logger.setContext('Bootstrap');
+  app.useLogger(logger);
 
   // Enable compression
   app.use(compression());
 
+  // Add response time middleware for metrics
+  app.use(
+    responseTime((req: Request, res: Response, time: number) => {
+      const route = req.route?.path || req.url || '/';
+      metricsService.recordHttpRequest(req.method, route, res.statusCode, time);
+    }),
+  );
   // Security middleware
   const helmetEnabled = configService.get('HELMET_ENABLED');
 
@@ -113,7 +130,7 @@ async function bootstrap(): Promise<INestApplication> {
   // Global interceptors
   app.useGlobalInterceptors(
     new TransformInterceptor(),
-    new RequestLoggingInterceptor(),
+    app.get(RequestLoggingInterceptor),
   );
 
   // Global validation pipe
@@ -186,7 +203,7 @@ async function bootstrap(): Promise<INestApplication> {
         .build();
 
       const document = SwaggerModule.createDocument(app, config, {
-        operationIdFactory: (controllerKey: string, methodKey: string) =>
+        operationIdFactory: (_controllerKey: string, methodKey: string) =>
           methodKey,
       });
 
@@ -205,7 +222,7 @@ async function bootstrap(): Promise<INestApplication> {
         `,
       });
     } catch (error) {
-      logger.warn('Failed to setup Swagger documentation', error);
+      logger.warn('Failed to setup Swagger documentation', String(error));
     }
   }
 
@@ -221,7 +238,6 @@ async function bootstrap(): Promise<INestApplication> {
     throw new Error(`Invalid port number: ${port}`);
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
   await app.listen(portNumber, host);
 
   // Modern startup banner
@@ -251,7 +267,7 @@ async function bootstrap(): Promise<INestApplication> {
 // Graceful shutdown handlers
 async function gracefulShutdown(
   app: INestApplication,
-  logger: Logger,
+  logger: CustomLoggerService,
   signal: string,
 ): Promise<void> {
   logger.log(`${signal} received, shutting down gracefully`);
@@ -260,7 +276,7 @@ async function gracefulShutdown(
     logger.log('Application closed successfully');
     process.exit(0);
   } catch (error) {
-    logger.error('Error during shutdown:', error);
+    logger.error('Error during shutdown:', error as string);
     process.exit(1);
   }
 }
@@ -269,7 +285,8 @@ async function gracefulShutdown(
 async function main(): Promise<void> {
   try {
     const app = await bootstrap();
-    const logger = new Logger('Main');
+    const logger = app.get(CustomLoggerService);
+    logger.setContext('Main');
 
     // Setup graceful shutdown handlers
     process.on('SIGTERM', () => {
@@ -284,14 +301,16 @@ async function main(): Promise<void> {
     process.on(
       'unhandledRejection',
       (reason: unknown, promise: Promise<unknown>) => {
-        logger.error('Unhandled Rejection at:', promise, 'reason:', reason);
+        logger.error(
+          `Unhandled Rejection at: ${String(promise)} reason: ${String(reason)}`,
+        );
         process.exit(1);
       },
     );
 
     // Handle uncaught exceptions
     process.on('uncaughtException', (error: Error) => {
-      logger.error('Uncaught Exception:', error);
+      logger.error(`Uncaught Exception: ${error.message}`, error.stack);
       process.exit(1);
     });
   } catch (error) {

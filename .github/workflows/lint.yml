@@ -40,6 +40,9 @@ jobs:
       - name: 📦 Install dependencies
         run: pnpm install
 
+      - name: 🧩 Generate Prisma Client (database)
+        run: pnpm -C packages/database db:generate
+
       - name: 🔍 Run Type Check and Lint
         run: pnpm check-types
         continue-on-error: false

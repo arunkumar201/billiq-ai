@@ -1,16 +1,27 @@
 {
 	"cSpell.words": [
+		"alertmanager",
+		"alertmanagers",
+		"alertname",
 		"ARCJET",
 		"billiq",
 		"BULLMQ",
+		"cadvisor",
 		"cmdk",
 		"cuid",
 		"embla",
+		"healthcheck",
 		"hsts",
+		"ipcountry",
+		"kmsg",
 		"libquery",
 		"marsidev",
+		"piechart",
+		"promtail",
 		"quickbooks",
 		"randomuser",
+		"rootfs",
+		"smarthost",
 		"sonner",
 		"topbar",
 		"toplevel",
@@ -19,11 +30,16 @@
 		"Turborepo",
 		"vaul",
 		"vercel",
+		"worldmap",
 		"Xero"
 	],
 	"editor.formatOnSave": true,
 	"editor.codeActionsOnSave": {
 		"source.fixAll": "explicit",
 		"source.organizeImports": "explicit"
-	}
+	},
+	"kiroAgent.agentAutonomy": "Supervised",
+	"kiroAgent.enableTabAutocomplete": true,
+	"files.autoSave": "afterDelay",
+	"editor.wordWrap": "on"
 }
