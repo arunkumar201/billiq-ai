@@ -11,7 +11,7 @@
     "lint": "biome check .",
     "format": "biome format",
     "format:write": "biome format --write .",
-    "check-types": "tsc --noEmit",
+    "check-types": "pnpm db:generate && tsc --noEmit",
     "dev": "tsup ./index.ts --watch",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push --skip-generate",
