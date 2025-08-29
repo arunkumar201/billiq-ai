@@ -18,6 +18,7 @@
     "db:migrate": "npx prisma migrate dev",
     "db:studio": "npx prisma studio",
     "db:better-auth": "cd ../../apps/web && npx @better-auth/cli@latest generate --config=./src/lib/auth.ts --output=../../packages/database/prisma/schema.prisma",
+    "prepare": "pnpm db:generate && pnpm build",
     "prebuild": "pnpm db:generate",
     "build": "tsup ./index.ts",
     "build:full": "pnpm db:better-auth && pnpm db:push && tsup ./index.ts"

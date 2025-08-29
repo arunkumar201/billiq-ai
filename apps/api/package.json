@@ -6,9 +6,9 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "db:build":"cd ../.. && cd packages/database && pnpm build",
+    "db:build":"pnpm -C ../../packages/database db:generate && pnpm -C ../../packages/database build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
-    "postinstall": "pnpm db:build",
+    "postinstall": "if [ -z \"$CI\" ]; then pnpm db:build; fi",
     "format:write": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "pnpm db:build && nest start",
     "build": "pnpm db:build && nest build",
