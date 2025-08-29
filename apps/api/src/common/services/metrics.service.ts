@@ -1,11 +1,11 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import { env } from '@/config/load-env';
+import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import * as client from 'prom-client';
-import { EnvVars } from '../../config/env';
 
 @Injectable()
-export class MetricsService implements OnModuleInit {
+export class MetricsService implements OnModuleInit, OnModuleDestroy {
   private readonly registry: client.Registry;
+  private systemMetricsTimer?: ReturnType<typeof setInterval>;
 
   // HTTP Metrics
   private readonly httpRequestsTotal: client.Counter<string>;
@@ -33,14 +33,13 @@ export class MetricsService implements OnModuleInit {
     client.Counter<string> | client.Gauge<string> | client.Histogram<string>
   >;
 
-  constructor(private configService: ConfigService<EnvVars>) {
+  constructor() {
     this.registry = new client.Registry();
     this.customMetrics = new Map();
 
     // Collect default metrics (CPU, memory, etc.)
     client.collectDefaultMetrics({
       register: this.registry,
-      prefix: 'billiq_',
     });
 
     // Initialize HTTP metrics
@@ -136,10 +135,19 @@ export class MetricsService implements OnModuleInit {
   }
 
   onModuleInit() {
-    // Set up periodic collection of system metrics
-    setInterval(() => {
-      this.collectSystemMetrics();
-    }, 30000); // Every 30 seconds
+    const observabilityEnabled = env.OBSERVABILITY_ENABLED;
+    if (observabilityEnabled) {
+      this.systemMetricsTimer = setInterval(() => {
+        this.collectSystemMetrics();
+      }, 30000); // Every 30 seconds
+    }
+  }
+
+  onModuleDestroy() {
+    if (this.systemMetricsTimer) {
+      clearInterval(this.systemMetricsTimer);
+      this.systemMetricsTimer = undefined;
+    }
   }
 
   // HTTP Metrics

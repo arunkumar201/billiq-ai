@@ -74,7 +74,7 @@ export const envSchema = z.object({
   HOST: z.string().default('localhost'),
 
   // Observability Configuration
-  OBSERVABILITY_ENABLED: z.coerce.boolean().default(true),
+  OBSERVABILITY_ENABLED: z.coerce.boolean().default(false),
   METRICS_ENDPOINT: z.string().default('/metrics'),
   TRACING_ENABLED: z.coerce.boolean().default(true),
   LOG_RETENTION_DAYS: z.coerce.number().default(30),

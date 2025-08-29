@@ -69,12 +69,12 @@ case $ACTION in
         
     "db:migrate")
         echo -e "${YELLOW}🗄️ Running database migrations...${NC}"
-        docker-compose -f docker-compose.dev.yml exec billiq-api sh -c "cd packages/database && pnpm exec npx prisma migrate dev"
+        docker-compose -f docker-compose.dev.yml exec -T billiq-api sh -c "cd packages/database && pnpm exec prisma migrate dev"
         echo -e "${GREEN}✅ Database migrations completed${NC}"
         ;;
     "db:push")
         echo -e "${YELLOW}🗄️ Pushing database migrations...${NC}"
-        docker-compose -f docker-compose.dev.yml exec billiq-api sh -c "cd packages/database && pnpm exec npx prisma db push"
+        docker-compose -f docker-compose.dev.yml exec -T billiq-api sh -c "cd packages/database && pnpm exec prisma db push"
         echo -e "${GREEN}✅ Database migrations pushed${NC}"
         ;;
         

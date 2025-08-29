@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Injectable, NestMiddleware } from '@nestjs/common';
+import { randomBytes, randomUUID } from 'crypto';
 import { NextFunction, Request, Response } from 'express';
 import { CustomLoggerService } from '../services/logger.service';
 import { MetricsService } from '../services/metrics.service';
@@ -27,8 +28,8 @@ export class MonitoringMiddleware implements NestMiddleware {
     res.on('finish', () => {
       const duration = Date.now() - startTime;
 
-      // Record detailed metrics
-      this.recordRequestMetrics(req, res, duration);
+      // HTTP metrics are recorded by RequestLoggingInterceptor.metrics.recordHttpRequest.
+      // Avoid duplicating emission here; this middleware only handles perf logging and business metrics.
 
       // Log performance metrics
       if (duration > 1000) {
@@ -225,9 +226,9 @@ export class MonitoringMiddleware implements NestMiddleware {
   }
 
   private generateTraceId(): string {
-    return (
-      Math.random().toString(36).substring(2, 15) +
-      Math.random().toString(36).substring(2, 15)
-    );
+    if (typeof randomUUID === 'function') {
+      return randomUUID();
+    }
+    return randomBytes(16).toString('hex');
   }
 }
