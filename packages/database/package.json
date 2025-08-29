@@ -4,8 +4,8 @@
   "description": "Database utilities and models for Billiq - provides database access, schema, and migrations",
   "private": true,
   "license": "MIT",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "scripts": {
     "lint": "biome check .",
     "format": "biome format",
@@ -17,8 +17,8 @@
     "db:migrate": "npx prisma migrate dev",
     "db:studio": "npx prisma studio",
     "db:better-auth": "cd ../../apps/web && npx @better-auth/cli@latest generate --config=./src/lib/auth.ts --output=../../packages/database/prisma/schema.prisma",
-    "build": "tsup ./index.ts",
-    "build:full": "pnpm db:better-auth && pnpm db:push && tsup ./index.ts"
+    "build": "tsup ./index.ts && tsc --emitDeclarationOnly --declaration --project tsconfig.json --outDir dist && cp -R ./generated ./dist/generated",
+    "build:full": "pnpm db:better-auth && pnpm db:push && tsup ./index.ts && tsc --emitDeclarationOnly --declaration --project tsconfig.json --outDir dist && cp -R ./generated ./dist/generated"
   },
   "devDependencies": {
     "@billiq/typescript-config": "workspace:*",
@@ -26,12 +26,7 @@
     "tsup": "^8.5.0",
     "typescript": "5.8.2"
   },
-  "files": [
-    "dist",
-    "prisma",
-    "generated",
-    "package.json"
-  ],
+  "files": ["dist", "prisma", "generated", "package.json"],
   "dependencies": {
     "@prisma/client": "^6.8.0",
     "uuid": "^11.1.0"
@@ -40,7 +35,7 @@
     "schema": "prisma/schema.prisma"
   },
   "exports": {
-    "./db": "./index.ts",
-    ".": "./dist/index.js"
+    ".": "./dist/index.js",
+    "./db": "./dist/index.js"
   }
 }

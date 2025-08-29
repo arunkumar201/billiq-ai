@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { env } from '@/config/load-env';
 import { getRedisConnectionConfig } from '@/config/redis';
 import {
