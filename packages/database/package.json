@@ -12,6 +12,8 @@
     "format": "biome format",
     "format:write": "biome format --write .",
     "check-types": "pnpm db:generate && tsc --noEmit",
+    "prepare": "pnpm db:generate",
+    "prebuild": "pnpm db:generate",
     "dev": "tsup ./index.ts --watch",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push --skip-generate",
