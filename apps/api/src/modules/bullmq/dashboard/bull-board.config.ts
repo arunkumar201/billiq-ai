@@ -15,8 +15,6 @@ export class BullBoardConfig {
   private queues: Map<string, Queue> = new Map();
 
   private constructor() {
-    /* eslint-disable @typescript-eslint/no-unsafe-return */
-
     this.serverAdapter = new ExpressAdapter();
     // Use global prefix so assets resolve when visiting /api/v1/admin/queues
 
