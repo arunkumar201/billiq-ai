@@ -6,17 +6,7 @@ import { QueueMetricsService } from '../services/queue-metrics.service';
 
 @Global()
 @Module({
-  providers: [
-    CustomLoggerService,
-    MetricsService,
-    QueueMetricsService,
-    MonitoringMiddleware,
-  ],
-  exports: [
-    CustomLoggerService,
-    MetricsService,
-    QueueMetricsService,
-    MonitoringMiddleware,
-  ],
+  providers: [CustomLoggerService, MetricsService, QueueMetricsService, MonitoringMiddleware],
+  exports: [CustomLoggerService, MetricsService, QueueMetricsService, MonitoringMiddleware],
 })
 export class ObservabilityModule {}

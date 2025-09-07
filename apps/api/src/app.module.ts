@@ -9,8 +9,10 @@ import { ObservabilityModule } from './common/modules/observability.module';
 import { envSchema } from './config/env';
 import { HealthModule } from './health/health.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { AwsModule } from './modules/aws/aws.module';
 import { BullmqModule } from './modules/bullmq/bullmq.module';
 import { AppCacheModule } from './modules/cache';
+import { EmailModule } from './modules/email/email.module';
 import { DatabaseModule } from './modules/prisma/prisma.module';
 import { RedisModule } from './modules/redis';
 import { UsersModule } from './modules/users/users.module';
@@ -23,10 +25,7 @@ import { UsersModule } from './modules/users/users.module';
       validate: (config) => {
         const result = envSchema.safeParse(config);
         if (!result.success) {
-          console.error(
-            '❌ Invalid environment variables:',
-            result.error.flatten().fieldErrors,
-          );
+          console.error('❌ Invalid environment variables:', result.error.flatten().fieldErrors);
           throw new Error('Invalid environment configuration');
         }
         return result.data;
@@ -40,6 +39,8 @@ import { UsersModule } from './modules/users/users.module';
     UsersModule,
     HealthModule,
     BullmqModule,
+    AwsModule,
+    EmailModule,
   ],
   controllers: [AppController, MetricsController],
   providers: [AppService, RequestLoggingInterceptor],

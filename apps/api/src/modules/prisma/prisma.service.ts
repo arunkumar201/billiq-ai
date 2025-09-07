@@ -1,10 +1,5 @@
 import { db } from '@billiq/database';
-import {
-  Injectable,
-  Logger,
-  type OnModuleDestroy,
-  type OnModuleInit,
-} from '@nestjs/common';
+import { Injectable, Logger, type OnModuleDestroy, type OnModuleInit } from '@nestjs/common';
 
 @Injectable()
 export class PrismaService implements OnModuleInit, OnModuleDestroy {

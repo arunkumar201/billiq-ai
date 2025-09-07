@@ -22,10 +22,7 @@ export class EmailQueue {
       attempts?: number;
     },
   ): Promise<void> {
-    const jobConfig = getJobConfig(
-      QUEUE_NAMES.EMAIL,
-      JOB_TYPES.EMAIL.SEND_TRANSACTIONAL,
-    );
+    const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, JOB_TYPES.EMAIL.SEND_TRANSACTIONAL);
 
     await this.queue.add(
       JOB_TYPES.EMAIL.SEND_TRANSACTIONAL,
@@ -56,10 +53,7 @@ export class EmailQueue {
       attempts?: number;
     },
   ): Promise<void> {
-    const jobConfig = getJobConfig(
-      QUEUE_NAMES.EMAIL,
-      JOB_TYPES.EMAIL.SEND_MARKETING,
-    );
+    const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, JOB_TYPES.EMAIL.SEND_MARKETING);
 
     await this.queue.add(
       JOB_TYPES.EMAIL.SEND_MARKETING,
@@ -90,10 +84,7 @@ export class EmailQueue {
       attempts?: number;
     },
   ): Promise<void> {
-    const jobConfig = getJobConfig(
-      QUEUE_NAMES.EMAIL,
-      JOB_TYPES.EMAIL.SEND_NOTIFICATION,
-    );
+    const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, JOB_TYPES.EMAIL.SEND_NOTIFICATION);
 
     await this.queue.add(
       JOB_TYPES.EMAIL.SEND_NOTIFICATION,
@@ -124,10 +115,7 @@ export class EmailQueue {
       attempts?: number;
     },
   ): Promise<void> {
-    const jobConfig = getJobConfig(
-      QUEUE_NAMES.EMAIL,
-      JOB_TYPES.EMAIL.SEND_WELCOME,
-    );
+    const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, JOB_TYPES.EMAIL.SEND_WELCOME);
 
     await this.queue.add(
       JOB_TYPES.EMAIL.SEND_WELCOME,
@@ -158,10 +146,7 @@ export class EmailQueue {
       attempts?: number;
     },
   ): Promise<void> {
-    const jobConfig = getJobConfig(
-      QUEUE_NAMES.EMAIL,
-      JOB_TYPES.EMAIL.SEND_PASSWORD_RESET,
-    );
+    const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, JOB_TYPES.EMAIL.SEND_PASSWORD_RESET);
 
     await this.queue.add(
       JOB_TYPES.EMAIL.SEND_PASSWORD_RESET,
@@ -192,10 +177,7 @@ export class EmailQueue {
       attempts?: number;
     },
   ): Promise<void> {
-    const jobConfig = getJobConfig(
-      QUEUE_NAMES.EMAIL,
-      JOB_TYPES.EMAIL.SEND_VERIFICATION,
-    );
+    const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, JOB_TYPES.EMAIL.SEND_VERIFICATION);
 
     await this.queue.add(
       JOB_TYPES.EMAIL.SEND_VERIFICATION,
@@ -226,10 +208,7 @@ export class EmailQueue {
       attempts?: number;
     },
   ): Promise<void> {
-    const jobConfig = getJobConfig(
-      QUEUE_NAMES.EMAIL,
-      JOB_TYPES.EMAIL.SEND_INVOICE,
-    );
+    const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, JOB_TYPES.EMAIL.SEND_INVOICE);
 
     await this.queue.add(
       JOB_TYPES.EMAIL.SEND_INVOICE,
@@ -260,10 +239,7 @@ export class EmailQueue {
       attempts?: number;
     },
   ): Promise<void> {
-    const jobConfig = getJobConfig(
-      QUEUE_NAMES.EMAIL,
-      JOB_TYPES.EMAIL.SEND_RECEIPT,
-    );
+    const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, JOB_TYPES.EMAIL.SEND_RECEIPT);
 
     await this.queue.add(
       JOB_TYPES.EMAIL.SEND_RECEIPT,
@@ -294,10 +270,10 @@ export class EmailQueue {
       priority?: JobPriority;
       attempts?: number;
     },
-  ): Promise<void> {
+  ) {
     const jobConfig = getJobConfig(QUEUE_NAMES.EMAIL, jobType);
 
-    await this.queue.add(
+    const job = await this.queue.add(
       jobType,
       {
         ...data,
@@ -313,6 +289,8 @@ export class EmailQueue {
     this.logger.debug(
       `Email job (${jobType}) added for: ${Array.isArray(data.to) ? data.to.map((r) => r.email).join(', ') : data.to.email}`,
     );
+
+    return job;
   }
 
   /**
@@ -333,12 +311,7 @@ export class EmailQueue {
       completed: completed.length,
       failed: failed.length,
       delayed: delayed.length,
-      total:
-        waiting.length +
-        active.length +
-        completed.length +
-        failed.length +
-        delayed.length,
+      total: waiting.length + active.length + completed.length + failed.length + delayed.length,
     };
   }
 

@@ -36,8 +36,7 @@ export class HealthController {
         this.checkCacheHealth(),
       ]);
 
-      const allHealthy =
-        dbHealth.healthy && redisHealth.healthy && cacheHealth.healthy;
+      const allHealthy = dbHealth.healthy && redisHealth.healthy && cacheHealth.healthy;
       const duration = Date.now() - startTime;
 
       // Record health check metrics
@@ -92,10 +91,7 @@ export class HealthController {
       return result;
     } catch (error) {
       const duration = Date.now() - startTime;
-      const errorToLog =
-        error instanceof Error
-          ? error
-          : new Error(String(JSON.stringify(error)));
+      const errorToLog = error instanceof Error ? error : new Error(String(JSON.stringify(error)));
       this.logger.logError(errorToLog, 'HealthController', { duration });
       this.metrics.recordError('health_check_error', 'critical');
 

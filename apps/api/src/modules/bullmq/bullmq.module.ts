@@ -1,6 +1,7 @@
 import { BullModule, BullModule as Bullmq } from '@nestjs/bullmq';
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { bullmqConnection } from 'src/config/redis';
+import { EmailModule } from '../email/email.module';
 import { BullmqController } from './bullmq.controller';
 import { BullmqService } from './bullmq.service';
 import { getAllQueueNames } from './constants/queue-names';
@@ -15,12 +16,11 @@ const envFilter = process.env.WORKER_QUEUES?.split(',')
   .filter(Boolean);
 
 const enabledQueues =
-  envFilter?.length > 0
-    ? allQueues.filter((q) => envFilter.includes(q))
-    : allQueues;
+  envFilter?.length > 0 ? allQueues.filter((q) => envFilter.includes(q)) : allQueues;
 
 @Module({
   imports: [
+    forwardRef(() => EmailModule),
     Bullmq.forRoot({
       ...bullmqConnection,
     }),
@@ -29,5 +29,6 @@ const enabledQueues =
   ],
   controllers: [BullmqController],
   providers: [BullmqService, EmailQueue, EmailProcessor],
+  exports: [EmailQueue],
 })
 export class BullmqModule {}

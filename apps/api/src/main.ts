@@ -72,12 +72,7 @@ async function bootstrap(): Promise<INestApplication> {
               'https://cdn.jsdelivr.net',
               ...(webDomain ? [webDomain] : []),
             ],
-            imgSrc: [
-              "'self'",
-              'data:',
-              'https:',
-              ...(webDomain ? [webDomain] : []),
-            ],
+            imgSrc: ["'self'", 'data:', 'https:', ...(webDomain ? [webDomain] : [])],
             fontSrc: ["'self'", ...(webDomain ? [webDomain] : [])],
             connectSrc: ["'self'", ...(webDomain ? [webDomain] : [])],
             objectSrc: ["'none'"],
@@ -110,13 +105,7 @@ async function bootstrap(): Promise<INestApplication> {
       origin: origins,
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-      allowedHeaders: [
-        'Content-Type',
-        'Authorization',
-        'Accept',
-        'X-Requested-With',
-        'Origin',
-      ],
+      allowedHeaders: ['Content-Type', 'Authorization', 'Accept', 'X-Requested-With', 'Origin'],
       maxAge: 86400, // 24 hours
     });
   }
@@ -128,10 +117,7 @@ async function bootstrap(): Promise<INestApplication> {
   app.useGlobalFilters(new HttpExceptionFilter());
 
   // Global interceptors
-  app.useGlobalInterceptors(
-    new TransformInterceptor(),
-    app.get(RequestLoggingInterceptor),
-  );
+  app.useGlobalInterceptors(new TransformInterceptor(), app.get(RequestLoggingInterceptor));
 
   // Global validation pipe
   const nodeEnv = configService.get('NODE_ENV');
@@ -152,9 +138,7 @@ async function bootstrap(): Promise<INestApplication> {
   if (timeout) {
     const timeoutMs = Number(timeout);
     if (Number.isNaN(timeoutMs) || timeoutMs <= 0) {
-      logger.warn(
-        `Invalid API_TIMEOUT value: ${timeout}, skipping timeout middleware`,
-      );
+      logger.warn(`Invalid API_TIMEOUT value: ${timeout}, skipping timeout middleware`);
     } else {
       app.use((req: Request, res: Response, next: NextFunction) => {
         const timer = setTimeout(() => {
@@ -181,9 +165,7 @@ async function bootstrap(): Promise<INestApplication> {
   // Swagger documentation (non-production only)
   if (nodeEnv !== 'production') {
     try {
-      const { DocumentBuilder, SwaggerModule } = await import(
-        '@nestjs/swagger'
-      );
+      const { DocumentBuilder, SwaggerModule } = await import('@nestjs/swagger');
 
       const config = new DocumentBuilder()
         .setTitle('Billiq AI API')
@@ -203,8 +185,7 @@ async function bootstrap(): Promise<INestApplication> {
         .build();
 
       const document = SwaggerModule.createDocument(app, config, {
-        operationIdFactory: (_controllerKey: string, methodKey: string) =>
-          methodKey,
+        operationIdFactory: (_controllerKey: string, methodKey: string) => methodKey,
       });
 
       SwaggerModule.setup('docs', app, document, {
@@ -298,15 +279,10 @@ async function main(): Promise<void> {
     });
 
     // Handle unhandled promise rejections
-    process.on(
-      'unhandledRejection',
-      (reason: unknown, promise: Promise<unknown>) => {
-        logger.error(
-          `Unhandled Rejection at: ${String(promise)} reason: ${String(reason)}`,
-        );
-        process.exit(1);
-      },
-    );
+    process.on('unhandledRejection', (reason: unknown, promise: Promise<unknown>) => {
+      logger.error(`Unhandled Rejection at: ${String(promise)} reason: ${String(reason)}`);
+      process.exit(1);
+    });
 
     // Handle uncaught exceptions
     process.on('uncaughtException', (error: Error) => {

@@ -64,11 +64,7 @@ export class MonitoringMiddleware implements NestMiddleware {
     next();
   }
 
-  private recordRequestMetrics(
-    req: Request,
-    res: Response,
-    duration: number,
-  ): void {
+  private recordRequestMetrics(req: Request, res: Response, duration: number): void {
     const route = this.extractRoute(req);
     const method = req.method;
     const statusCode = res.statusCode;
@@ -91,9 +87,7 @@ export class MonitoringMiddleware implements NestMiddleware {
 
     // Record route-specific metrics
     const routeMetric =
-      this.metrics.getCustomMetric(
-        `route_${route.replace(/[^a-zA-Z0-9]/g, '_')}_requests`,
-      ) ||
+      this.metrics.getCustomMetric(`route_${route.replace(/[^a-zA-Z0-9]/g, '_')}_requests`) ||
       this.metrics.createCounter(
         `route_${route.replace(/[^a-zA-Z0-9]/g, '_')}_requests`,
         `Requests to ${route}`,
@@ -104,11 +98,7 @@ export class MonitoringMiddleware implements NestMiddleware {
     }
   }
 
-  private recordBusinessMetrics(
-    req: Request,
-    _res: Response,
-    _duration: number,
-  ): void {
+  private recordBusinessMetrics(req: Request, _res: Response, _duration: number): void {
     // Record API endpoint usage
     const endpoint = this.extractEndpoint(req);
     if (endpoint) {
@@ -128,11 +118,7 @@ export class MonitoringMiddleware implements NestMiddleware {
     if (userAgent) {
       const userAgentMetric =
         this.metrics.getCustomMetric('user_agent_requests') ||
-        this.metrics.createCounter(
-          'user_agent_requests',
-          'Requests by user agent',
-          ['user_agent'],
-        );
+        this.metrics.createCounter('user_agent_requests', 'Requests by user agent', ['user_agent']);
       if (userAgentMetric && 'inc' in userAgentMetric) {
         userAgentMetric.inc({ user_agent: userAgent });
       }
@@ -143,11 +129,7 @@ export class MonitoringMiddleware implements NestMiddleware {
     if (country) {
       const geoMetric =
         this.metrics.getCustomMetric('requests_by_country') ||
-        this.metrics.createCounter(
-          'requests_by_country',
-          'Requests by country',
-          ['country'],
-        );
+        this.metrics.createCounter('requests_by_country', 'Requests by country', ['country']);
       if (geoMetric && 'inc' in geoMetric) {
         geoMetric.inc({ country: country.toString() });
       }
@@ -192,13 +174,11 @@ export class MonitoringMiddleware implements NestMiddleware {
     // Categorize user agents
     if (userAgent.includes('Chrome')) return 'Chrome';
     if (userAgent.includes('Firefox')) return 'Firefox';
-    if (userAgent.includes('Safari') && !userAgent.includes('Chrome'))
-      return 'Safari';
+    if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) return 'Safari';
     if (userAgent.includes('Edge')) return 'Edge';
     if (userAgent.includes('curl')) return 'curl';
     if (userAgent.includes('Postman')) return 'Postman';
-    if (userAgent.includes('bot') || userAgent.includes('crawler'))
-      return 'Bot';
+    if (userAgent.includes('bot') || userAgent.includes('crawler')) return 'Bot';
 
     return 'Other';
   }

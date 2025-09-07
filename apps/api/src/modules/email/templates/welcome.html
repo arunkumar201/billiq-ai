@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to BilliqAI!</title>
+    <style>
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            background-color: #f8fafc; 
+            line-height: 1.6;
+        }
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            background: white; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+        }
+        .header { 
+            background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); 
+            padding: 40px 20px; 
+            text-align: center; 
+            color: white; 
+        }
+        .header h1 { 
+            margin: 0; 
+            font-size: 24px; 
+            font-weight: bold; 
+        }
+        .content { 
+            padding: 40px 30px; 
+        }
+        .button { 
+            display: inline-block; 
+            background: #7c3aed; 
+            color: white; 
+            padding: 14px 28px; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-weight: bold; 
+            margin: 20px 0; 
+        }
+        .button:hover { 
+            background: #6d28d9; 
+        }
+        .footer { 
+            text-align: center; 
+            padding: 20px; 
+            color: #64748b; 
+            font-size: 12px; 
+            border-top: 1px solid #e2e8f0;
+        }
+        .feature-list { 
+            list-style: none; 
+            padding: 0; 
+        }
+        .feature-list li { 
+            padding: 10px 0; 
+            border-bottom: 1px solid #e2e8f0; 
+        }
+        .feature-list li:last-child { 
+            border-bottom: none; 
+        }
+        .greeting { 
+            font-size: 16px; 
+            margin-bottom: 20px; 
+        }
+        .message { 
+            font-size: 14px; 
+            color: #374151; 
+            margin-bottom: 20px; 
+        }
+        .cta-section { 
+            text-align: center; 
+            margin: 30px 0; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Welcome to BilliqAI!</h1>
+        </div>
+        <div class="content">
+            <div class="greeting">Hi {{firstName}},</div>
+            <div class="message">Welcome to BilliqAI! We're excited to have you on board. Get started by exploring our features and setting up your first project.</div>
+            
+            <div class="cta-section">
+                <a href="{{dashboardUrl}}" class="button">Get Started</a>
+            </div>
+            
+            <h3>What you can do with BilliqAI:</h3>
+            <ul class="feature-list">
+                <li>📊 Automatically categorize and track your bills</li>
+                <li>🤖 AI-powered bill analysis and insights</li>
+                <li>📅 Smart payment reminders and scheduling</li>
+                <li>💰 Budget tracking and expense optimization</li>
+                <li>📈 Financial reports and analytics</li>
+            </ul>
+        </div>
+        <div class="footer">
+            <p>Need help? Contact us at {{supportEmail}}</p>
+            <p>&copy; 2024 BilliqAI. All rights reserved.</p>
+        </div>
+    </div>
+</body>
+</html>

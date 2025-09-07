@@ -11,14 +11,7 @@ import {
   Put,
   Query,
 } from '@nestjs/common';
-import {
-  ApiBody,
-  ApiOperation,
-  ApiParam,
-  ApiQuery,
-  ApiResponse,
-  ApiTags,
-} from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiParam, ApiQuery, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CreateUserDto, UpdateUserDto } from './dto';
 // biome-ignore lint/style/useImportType: <explanation>
 import { UsersService } from './users.service';
@@ -31,8 +24,7 @@ export class UsersController {
   @Get()
   @ApiOperation({
     summary: 'Get all users',
-    description:
-      'Retrieve a list of all users with their sessions and accounts',
+    description: 'Retrieve a list of all users with their sessions and accounts',
   })
   @ApiQuery({
     name: 'page',
@@ -154,10 +146,7 @@ export class UsersController {
     status: 404,
     description: 'User not found',
   })
-  async update(
-    @Param('id', ParseUUIDPipe) id: string,
-    @Body() updateUserDto: UpdateUserDto,
-  ) {
+  async update(@Param('id', ParseUUIDPipe) id: string, @Body() updateUserDto: UpdateUserDto) {
     return this.usersService.update(id, updateUserDto);
   }
 

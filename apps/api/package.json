@@ -32,6 +32,7 @@
     "docker:run": "docker run -p 3001:3001 -p 9091:9091 billiq-api:latest"
   },
   "dependencies": {
+    "@billiq-ai/aws-clients": "workspace:*",
     "@billiq/database": "workspace:*",
     "@bull-board/api": "^6.12.5",
     "@bull-board/express": "^6.12.5",

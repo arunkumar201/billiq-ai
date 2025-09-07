@@ -1,9 +1,4 @@
-import {
-  CallHandler,
-  ExecutionContext,
-  Injectable,
-  NestInterceptor,
-} from '@nestjs/common';
+import { CallHandler, ExecutionContext, Injectable, NestInterceptor } from '@nestjs/common';
 import { Request, Response } from 'express';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
@@ -87,21 +82,11 @@ export class RequestLoggingInterceptor implements NestInterceptor {
           const statusCode = Number(error?.status) || 500;
 
           // Record error metrics
-          this.metrics.recordHttpRequest(
-            method,
-            route,
-            statusCode,
-            duration,
-            requestSize,
-          );
-          this.metrics.recordError(
-            'http_error',
-            this.getErrorSeverity(statusCode),
-          );
+          this.metrics.recordHttpRequest(method, route, statusCode, duration, requestSize);
+          this.metrics.recordError('http_error', this.getErrorSeverity(statusCode));
 
           // Log error requests
-          const errorToLog =
-            error instanceof Error ? error : new Error(String(error));
+          const errorToLog = error instanceof Error ? error : new Error(String(error));
           this.logger.logError(errorToLog, 'RequestLoggingInterceptor', {
             method,
             url,
@@ -148,14 +133,11 @@ export class RequestLoggingInterceptor implements NestInterceptor {
 
   private generateTraceId(): string {
     return (
-      Math.random().toString(36).substring(2, 15) +
-      Math.random().toString(36).substring(2, 15)
+      Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15)
     );
   }
 
-  private getErrorSeverity(
-    statusCode: number,
-  ): 'low' | 'medium' | 'high' | 'critical' {
+  private getErrorSeverity(statusCode: number): 'low' | 'medium' | 'high' | 'critical' {
     if (statusCode >= 500) return 'critical';
     if (statusCode >= 400) return 'high';
     if (statusCode >= 300) return 'medium';

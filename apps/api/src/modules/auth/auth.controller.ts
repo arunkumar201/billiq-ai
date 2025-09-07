@@ -22,8 +22,7 @@ export class AuthController {
           timeout: 30000,
           headers: {
             'User-Agent': 'NestJS-Server/1.0',
-            Accept:
-              'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
           },
         }),
       );
@@ -33,29 +32,17 @@ export class AuthController {
       // Fix base URLs to point to the original server
       const baseUrlPattern = /<base href="[^"]*">/g;
       if (baseUrlPattern.test(htmlContent)) {
-        htmlContent = htmlContent.replace(
-          baseUrlPattern,
-          `<base href="${authDocsUrl}/">`,
-        );
+        htmlContent = htmlContent.replace(baseUrlPattern, `<base href="${authDocsUrl}/">`);
       } else {
         // Add base tag if it doesn't exist
-        htmlContent = htmlContent.replace(
-          '<head>',
-          `<head>\n  <base href="${authDocsUrl}/">`,
-        );
+        htmlContent = htmlContent.replace('<head>', `<head>\n  <base href="${authDocsUrl}/">`);
       }
 
       // Fix relative asset URLs (CSS, JS, images)
       htmlContent = htmlContent
         .replace(/src="(?!http|\/\/|data:)([^"]*)"/g, `src="${authDocsUrl}/$1"`)
-        .replace(
-          /href="(?!http|\/\/|#|mailto:)([^"]*)"/g,
-          `href="${authDocsUrl}/$1"`,
-        )
-        .replace(
-          /url\('(?!http|\/\/|data:)([^']+)'\)/g,
-          `url('${authDocsUrl}/$1')`,
-        );
+        .replace(/href="(?!http|\/\/|#|mailto:)([^"]*)"/g, `href="${authDocsUrl}/$1"`)
+        .replace(/url\('(?!http|\/\/|data:)([^']+)'\)/g, `url('${authDocsUrl}/$1')`);
 
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       res.setHeader('Cache-Control', 'no-cache');

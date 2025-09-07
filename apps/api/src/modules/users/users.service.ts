@@ -1,8 +1,4 @@
-import {
-  ConflictException,
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/modules/prisma/prisma.service';
 import type { CreateUserDto, UpdateUserDto } from './dto';
 
@@ -28,13 +24,9 @@ export class UsersService {
 
   async create(createUserDto: CreateUserDto) {
     // Check if user already exists
-    const existingUser = await this.databaseService.findUserByEmail(
-      createUserDto.email,
-    );
+    const existingUser = await this.databaseService.findUserByEmail(createUserDto.email);
     if (existingUser) {
-      throw new ConflictException(
-        `User with email ${createUserDto.email} already exists`,
-      );
+      throw new ConflictException(`User with email ${createUserDto.email} already exists`);
     }
 
     return this.databaseService.createUser(createUserDto);
@@ -45,13 +37,9 @@ export class UsersService {
 
     // If email is being updated, check for conflicts
     if (updateUserDto.email) {
-      const existingUser = await this.databaseService.findUserByEmail(
-        updateUserDto.email,
-      );
+      const existingUser = await this.databaseService.findUserByEmail(updateUserDto.email);
       if (existingUser && existingUser.id !== id) {
-        throw new ConflictException(
-          `User with email ${updateUserDto.email} already exists`,
-        );
+        throw new ConflictException(`User with email ${updateUserDto.email} already exists`);
       }
     }
 

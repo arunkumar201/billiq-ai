@@ -6,9 +6,10 @@
     "outDir": "./dist",
     "paths": {
       "@/*": ["src/*"],
-      "@config/*": ["src/config/*"]
-    },
+      "@config/*": ["src/config/*"],
+      "@email/*": ["src/modules/email/*"]
+    }
   },
-  "include": ["src/**/*", "test/**/*"],
-  "exclude": ["node_modules", "dist", "test"]
+  "exclude": ["node_modules", "dist", "test"],
+  "include": ["src/**/*", "test/**/*"]
 }

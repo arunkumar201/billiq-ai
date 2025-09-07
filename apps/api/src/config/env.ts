@@ -7,6 +7,17 @@ export const envSchema = z.object({
   ALLOWED_ORIGINS: z.string().optional(),
   WEB_URL: z.url().optional().default('http:localhost:3000'),
 
+  // AWS Configuration
+  APP_NAME: z.string().default('billiq-ai'),
+  AWS_REGION: z.string().default('ap-south-1'),
+  AWS_ACCOUNT_ID: z.string().optional(),
+  AWS_KMS_KEY_ID: z.string().optional(),
+  DEFAULT_FROM_EMAIL: z.string().email().optional(),
+  // Optional credentials if not using default provider chain
+  AWS_ACCESS_KEY_ID: z.string().optional(),
+  AWS_SECRET_ACCESS_KEY: z.string().optional(),
+  AWS_SESSION_TOKEN: z.string().optional(),
+
   // Redis / BullMQ configuration
   REDIS_HOST: z.string().default('127.0.0.1'),
   REDIS_PORT: z.coerce.number().default(6379),
@@ -20,9 +31,7 @@ export const envSchema = z.object({
   REDIS_CLUSTER_RETRY_DELAY: z.coerce.number().default(100),
   REDIS_CLUSTER_MAX_REDIRECTIONS: z.coerce.number().default(16),
   REDIS_CLUSTER_ENABLE_READY_CHECK: z.coerce.boolean().default(true),
-  REDIS_CLUSTER_SCALE_READS: z
-    .enum(['master', 'slave', 'all'])
-    .default('slave'),
+  REDIS_CLUSTER_SCALE_READS: z.enum(['master', 'slave', 'all']).default('slave'),
 
   // BullMQ Configuration
   BULLMQ_PREFIX: z.string().default('billiq'),
@@ -38,9 +47,7 @@ export const envSchema = z.object({
   THROTTLE_LIMIT: z.coerce.number().default(100),
 
   // Logging
-  LOG_LEVEL: z
-    .enum(['error', 'warn', 'info', 'debug', 'verbose'])
-    .default('info'),
+  LOG_LEVEL: z.enum(['error', 'warn', 'info', 'debug', 'verbose']).default('info'),
   LOG_FORMAT: z.enum(['json', 'pretty']).default('json'),
 
   // Health Check
@@ -63,9 +70,7 @@ export const envSchema = z.object({
 
   // Security
   CORS_ENABLED: z.coerce.boolean().default(true),
-  HELMET_ENABLED: z
-    .preprocess((value) => value === true, z.boolean())
-    .default(false),
+  HELMET_ENABLED: z.preprocess((value) => value === true, z.boolean()).default(false),
 
   // Worker Configuration
   WORKER_CONCURRENCY: z.coerce.number().default(5),

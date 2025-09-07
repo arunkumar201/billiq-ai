@@ -85,7 +85,5 @@ export const getJobConfig = (queueName: string, jobType: string) => {
   const queueConfig = getQueueConfig(queueName);
   if (!queueConfig) return null;
 
-  return queueConfig.jobTypeConfigs[
-    jobType as keyof typeof queueConfig.jobTypeConfigs
-  ];
+  return queueConfig.jobTypeConfigs[jobType as keyof typeof queueConfig.jobTypeConfigs];
 };

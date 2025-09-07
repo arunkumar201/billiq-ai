@@ -59,9 +59,7 @@ export class CacheService {
    */
   async mget<T>(...keys: string[]): Promise<(T | undefined)[]> {
     try {
-      const results = await Promise.all(
-        keys.map((key) => this.cacheManager.get<T>(key)),
-      );
+      const results = await Promise.all(keys.map((key) => this.cacheManager.get<T>(key)));
       return results;
     } catch (error) {
       this.logger.error(`Failed to get multiple cache keys:`, error);
@@ -72,14 +70,10 @@ export class CacheService {
   /**
    * Set multiple values in cache
    */
-  async mset<T>(
-    keyValuePairs: Array<{ key: string; value: T; ttl?: number }>,
-  ): Promise<void> {
+  async mset<T>(keyValuePairs: Array<{ key: string; value: T; ttl?: number }>): Promise<void> {
     try {
       await Promise.all(
-        keyValuePairs.map(({ key, value, ttl }) =>
-          this.cacheManager.set(key, value, ttl),
-        ),
+        keyValuePairs.map(({ key, value, ttl }) => this.cacheManager.set(key, value, ttl)),
       );
     } catch (error) {
       this.logger.error('Failed to set multiple cache keys:', error);

@@ -1,0 +1,30 @@
+{
+  "name": "@billiq-ai/infra",
+  "version": "1.0.0",
+  "description": "CDK infrastructure for AWS resources",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "build:packages": "pnpm run build",
+    "watch": "tsc -w",
+    "cdk": "cdk",
+    "synth": "cdk synth",
+    "deploy:dev": "cdk deploy --all --context env=dev",
+    "deploy:prod": "cdk deploy --all --context env=prod",
+    "diff": "cdk diff",
+    "destroy": "cdk destroy --all",
+    "bootstrap": "cdk bootstrap"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.150.0",
+    "constructs": "^10.3.0",
+    "@billiq-ai/aws-clients": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "aws-cdk": "^2.150.0",
+    "typescript": "^5.5.0",
+    "ts-node": "^10.9.2"
+  }
+}
