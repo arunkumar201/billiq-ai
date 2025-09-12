@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { SendEmailCommand } from '@billiq-ai/aws-clients';
+import { SES } from '@billiq-ai/aws-clients';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AwsService } from '../aws/aws.service';
@@ -68,7 +68,7 @@ export class EmailService {
     const recipients = Array.isArray(options.to) ? options.to : [options.to];
     const fromEmail = options.from || this.defaultFromEmail;
 
-    const command = new SendEmailCommand({
+    const command = new SES.SendEmailCommand({
       Source: fromEmail,
       Destination: {
         ToAddresses: recipients,
@@ -93,7 +93,8 @@ export class EmailService {
     });
 
     try {
-      const result = await this.awsService.sesClient.send(command);
+       
+      const result = (await this.awsService.sesClient.send(command));
       this.logger.log(`Email sent successfully. MessageId: ${result.MessageId}`);
 
       return {

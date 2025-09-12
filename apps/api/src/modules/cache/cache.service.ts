@@ -1,7 +1,7 @@
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 
-import { Cache, Store } from 'cache-manager';
+import type { Cache, Store } from 'cache-manager';
 
 @Injectable()
 export class CacheService {
