@@ -10,13 +10,14 @@
     "format:write": "biome format --write .",
     "check-types": "pnpm db:generate && tsc --noEmit",
     "dev": "tsup ./index.ts --watch",
+    "prebuild": "pnpm db:generate",
     "db:generate": "npx prisma generate",
     "db:push": "npx prisma db push --skip-generate",
     "db:migrate": "npx prisma migrate dev",
     "db:studio": "npx prisma studio",
     "db:better-auth": "cd ../../apps/web && npx @better-auth/cli@latest generate --config=./src/lib/auth.ts --output=../../packages/database/prisma/schema.prisma",
-    "build": "tsup ./index.ts && tsc --emitDeclarationOnly --declaration --project tsconfig.json --outDir dist",
-    "build:types": "tsc --emitDeclarationOnly --declaration --project tsconfig.json --outDir dist",
+    "build": "pnpm db:generate && tsup ./index.ts && tsc --emitDeclarationOnly --declaration --project tsconfig.json --outDir dist",
+    "build:types": "pnpm db:generate && tsc --emitDeclarationOnly --declaration --project tsconfig.json --outDir dist",
     "build:full": "pnpm db:better-auth && pnpm db:push && tsup ./index.ts && tsc --emitDeclarationOnly --declaration --project tsconfig.json --outDir dist"
   },
   "devDependencies": {
