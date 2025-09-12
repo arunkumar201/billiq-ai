@@ -1,9 +1,4 @@
-import Redis, {
-  Cluster,
-  ClusterNode,
-  ClusterOptions,
-  RedisOptions,
-} from 'ioredis';
+import Redis, { Cluster, ClusterNode, ClusterOptions, RedisOptions } from 'ioredis';
 import { env } from './load-env';
 
 /**
@@ -107,8 +102,7 @@ export const createRedisClusterOptions = (): ClusterOptions => {
  * Get Redis connection configuration based on cluster mode
  */
 export const getRedisConnectionConfig = () => {
-  const hasValidClusterNodes =
-    env.REDIS_CLUSTER_NODES && env.REDIS_CLUSTER_NODES.trim().length > 0;
+  const hasValidClusterNodes = env.REDIS_CLUSTER_NODES && env.REDIS_CLUSTER_NODES.trim().length > 0;
 
   if (env.REDIS_CLUSTER_ENABLED && hasValidClusterNodes) {
     return {
@@ -131,9 +125,7 @@ export const bullmqJobOptions = {
   delay: env.BULLMQ_DEFAULT_JOB_OPTIONS_DELAY,
   attempts: env.BULLMQ_DEFAULT_JOB_OPTIONS_ATTEMPTS,
   backoff: {
-    type: env.BULLMQ_DEFAULT_JOB_OPTIONS_BACKOFF_TYPE as
-      | 'exponential'
-      | 'fixed',
+    type: env.BULLMQ_DEFAULT_JOB_OPTIONS_BACKOFF_TYPE as 'exponential' | 'fixed',
     delay: env.BULLMQ_DEFAULT_JOB_OPTIONS_BACKOFF_DELAY,
   },
 };

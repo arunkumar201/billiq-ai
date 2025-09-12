@@ -1,16 +1,32 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": [".env"],
+  "globalDependencies": [".env", ".env.local", ".env.production"],
   "tasks": {
     "build": {
-      "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*",
+        "src/**",
+        "components/**",
+        "lib/**",
+        "styles/**",
+        "public/**",
+        "package.json",
+        "tsconfig.json",
+        "next.config.js",
+        "tailwind.config.js",
+        "postcss.config.js"
+      ],
+      "dependsOn": ["^build", "^db:generate"],
       "outputs": [
         ".next/**",
         "!.next/cache/**",
         "dist/**",
-        "generated/**"
-      ]
+        "lib/**",
+        "generated/**",
+        "node_modules/.prisma/**"
+      ],
+      "env": ["NODE_ENV", "DATABASE_URL", "NEXT_PUBLIC_*"]
     },
     "format": {
       "outputs": [],
@@ -27,6 +43,7 @@
       "cache": false
     },
     "check-types": {
+      "dependsOn": ["^build"],
       "outputs": [],
       "cache": false
     },
@@ -82,14 +99,48 @@
       "cache": false
     },
     "db:generate": {
-      "cache": false,
-      "outputs": ["generated/**", "node_modules/.prisma/**"]
+      "inputs": ["prisma/schema.prisma", "package.json"],
+      "outputs": ["generated/**", "node_modules/.prisma/**", "dist/**"],
+      "cache": true,
+      "env": ["DATABASE_URL"]
     },
     "db:migrate": {
+      "dependsOn": ["db:generate"],
       "cache": false,
-      "persistent": true
+      "persistent": true,
+      "env": ["DATABASE_URL"]
     },
     "db:deploy": {
+      "dependsOn": ["db:generate"],
+      "cache": false,
+      "env": ["DATABASE_URL"]
+    },
+    "build:packages": {
+      "inputs": ["src/**", "lib/**", "components/**", "package.json", "tsconfig.json"],
+      "dependsOn": ["^build:packages"],
+      "outputs": ["dist/**", "lib/**", "generated/**"]
+    },
+    "synth": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "outputs": ["cdk.out/**"]
+    },
+    "deploy:dev": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
+    "deploy:prod": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
+    "diff": {
+      "dependsOn": ["build"],
+      "cache": false
+    },
+    "destroy": {
+      "cache": false
+    },
+    "bootstrap": {
       "cache": false
     }
   },
@@ -113,7 +164,7 @@
     "EDGE_CONFIG",
     "ARCJET_KEY",
     "RESEND_CLIENT_EMAIL",
-    "RESEND_EMAIL_VERIFED",
+    "RESEND_EMAIL_VERIFIED",
     "PORT",
     "NODE_ENV",
     "ALLOWED_ORIGINS",
@@ -129,6 +180,13 @@
     "REDIS_CLUSTER_RETRY_ATTEMPTS",
     "REDIS_CLUSTER_RETRY_DELAY",
     "REDIS_CLUSTER_MAX_REDIRECTIONS",
-    "REDIS_CLUSTER_SCALE_READS"
-    ]
+    "REDIS_CLUSTER_SCALE_READS",
+    "AWS_REGION",
+    "AWS_ACCOUNT_ID",
+    "CDK_DEFAULT_ACCOUNT",
+    "CDK_DEFAULT_REGION",
+    "DEFAULT_FROM_EMAIL",
+    "NOTIFICATION_EMAIL",
+    "AWS_KMS_KEY_ID"
+  ]
 }

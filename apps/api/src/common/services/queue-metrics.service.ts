@@ -36,15 +36,13 @@ export class QueueMetricsService implements OnModuleInit {
   private async collectQueueMetrics(): Promise<void> {
     for (const [queueName, queue] of this.queues) {
       try {
-        const [waiting, active, completed, failed, delayed] = await Promise.all(
-          [
-            queue.getWaiting(),
-            queue.getActive(),
-            queue.getCompleted(),
-            queue.getFailed(),
-            queue.getDelayed(),
-          ],
-        );
+        const [waiting, active, completed, failed, delayed] = await Promise.all([
+          queue.getWaiting(),
+          queue.getActive(),
+          queue.getCompleted(),
+          queue.getFailed(),
+          queue.getDelayed(),
+        ]);
 
         // Record queue job counts
         this.metrics.setQueueJobs(
@@ -58,51 +56,36 @@ export class QueueMetricsService implements OnModuleInit {
         // Record delayed jobs separately
         const delayedMetric =
           this.metrics.getCustomMetric('queue_delayed_jobs') ||
-          this.metrics.createGauge(
-            'queue_delayed_jobs',
-            'Number of delayed jobs in queue',
-            ['queue'],
-          );
+          this.metrics.createGauge('queue_delayed_jobs', 'Number of delayed jobs in queue', [
+            'queue',
+          ]);
         if (delayedMetric && 'set' in delayedMetric) {
           delayedMetric.set({ queue: queueName }, delayed.length);
         }
 
         // Log queue status
-        this.logger.logWithMetadata(
-          'debug',
-          `Queue metrics collected for ${queueName}`,
-          {
-            waiting: waiting.length,
-            active: active.length,
-            completed: completed.length,
-            failed: failed.length,
-            delayed: delayed.length,
-          },
-        );
+        this.logger.logWithMetadata('debug', `Queue metrics collected for ${queueName}`, {
+          waiting: waiting.length,
+          active: active.length,
+          completed: completed.length,
+          failed: failed.length,
+          delayed: delayed.length,
+        });
 
         // Check for queue health issues
         if (waiting.length > 100) {
-          this.logger.logWithMetadata(
-            'warn',
-            `High number of waiting jobs in queue ${queueName}`,
-            {
-              waiting: waiting.length,
-            },
-          );
+          this.logger.logWithMetadata('warn', `High number of waiting jobs in queue ${queueName}`, {
+            waiting: waiting.length,
+          });
         }
 
         if (failed.length > 50) {
-          this.logger.logWithMetadata(
-            'warn',
-            `High number of failed jobs in queue ${queueName}`,
-            {
-              failed: failed.length,
-            },
-          );
+          this.logger.logWithMetadata('warn', `High number of failed jobs in queue ${queueName}`, {
+            failed: failed.length,
+          });
         }
       } catch (error) {
-        const errorToLog =
-          error instanceof Error ? error : new Error(String(error));
+        const errorToLog = error instanceof Error ? error : new Error(String(error));
         this.logger.logError(errorToLog, 'QueueMetricsService', {
           queueName,
           operation: 'collectMetrics',
@@ -112,26 +95,18 @@ export class QueueMetricsService implements OnModuleInit {
     }
   }
 
-  recordJobProcessingTime(
-    queueName: string,
-    jobType: string,
-    duration: number,
-  ): void {
+  recordJobProcessingTime(queueName: string, jobType: string, duration: number): void {
     this.metrics.recordQueueProcessingTime(queueName, jobType, duration);
   }
 
-  recordJobCompletion(
-    queueName: string,
-    jobType: string,
-    success: boolean,
-  ): void {
+  recordJobCompletion(queueName: string, jobType: string, success: boolean): void {
     const jobCompletionMetric =
       this.metrics.getCustomMetric('queue_job_completions') ||
-      this.metrics.createCounter(
-        'queue_job_completions',
-        'Queue job completions',
-        ['queue', 'job_type', 'status'],
-      );
+      this.metrics.createCounter('queue_job_completions', 'Queue job completions', [
+        'queue',
+        'job_type',
+        'status',
+      ]);
 
     if (jobCompletionMetric && 'inc' in jobCompletionMetric) {
       jobCompletionMetric.inc({
@@ -142,17 +117,10 @@ export class QueueMetricsService implements OnModuleInit {
     }
   }
 
-  recordJobRetry(
-    queueName: string,
-    jobType: string,
-    attemptNumber: number,
-  ): void {
+  recordJobRetry(queueName: string, jobType: string, attemptNumber: number): void {
     const jobRetryMetric =
       this.metrics.getCustomMetric('queue_job_retries') ||
-      this.metrics.createCounter('queue_job_retries', 'Queue job retries', [
-        'queue',
-        'job_type',
-      ]);
+      this.metrics.createCounter('queue_job_retries', 'Queue job retries', ['queue', 'job_type']);
 
     if (jobRetryMetric && 'inc' in jobRetryMetric) {
       jobRetryMetric.inc({

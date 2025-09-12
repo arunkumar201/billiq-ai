@@ -1,11 +1,6 @@
 import { env } from '@/config/load-env';
 import { getRedisConnectionConfig } from '@/config/redis';
-import {
-  Injectable,
-  Logger,
-  OnModuleDestroy,
-  OnModuleInit,
-} from '@nestjs/common';
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import Redis, { Cluster } from 'ioredis';
 @Injectable()
 export class RedisService implements OnModuleInit, OnModuleDestroy {
@@ -44,9 +39,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     } catch (error) {
       this.logger.error('Failed to initialize Redis connection:', error);
       // Don't throw error to prevent app startup failure
-      this.logger.warn(
-        'Redis connection will be established lazily on first use',
-      );
+      this.logger.warn('Redis connection will be established lazily on first use');
     }
   }
 
@@ -73,10 +66,7 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     this.redisClient.on('node error', (error, node) => {
       const nodeHost = node.split(':')[0];
       const nodePort = node.split(':')[1];
-      this.logger.error(
-        `Redis cluster node error on ${nodeHost}:${nodePort}:`,
-        error,
-      );
+      this.logger.error(`Redis cluster node error on ${nodeHost}:${nodePort}:`, error);
     });
 
     this.redisClient.on('ready', () => {

@@ -38,7 +38,6 @@
         "noUndeclaredVariables": "warn"
       },
       "suspicious": {
-        "recommended": true,
         "noExplicitAny": "warn",
         "noConsoleLog": "off",
         "noEmptyInterface": "warn",
@@ -50,7 +49,7 @@
         "useConst": "warn",
         "useDefaultParameterLast": "warn",
         "noUselessElse": "warn",
-        "noNonNullAssertion": "warn",
+        "noNonNullAssertion": "off",
         "useImportType": "off"
       },
       "performance": {

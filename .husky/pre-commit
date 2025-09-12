@@ -2,4 +2,4 @@
 . "$(dirname -- "$0")/_/husky.sh"
 
 # Run lint-staged to lint and format staged files
-# npx lint-staged
+npx lint-staged

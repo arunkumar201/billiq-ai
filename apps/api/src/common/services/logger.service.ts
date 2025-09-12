@@ -25,19 +25,17 @@ export class CustomLoggerService implements LoggerService {
       }),
       winston.format.errors({ stack: true }),
       winston.format.json(),
-      winston.format.printf(
-        ({ timestamp, level, message, context, trace, ...meta }) => {
-          const logEntry = {
-            timestamp: String(timestamp),
-            level: String(level),
-            message: String(message),
-            context: String(context || this.context),
-            ...(trace && { trace: String(trace) }),
-            ...meta,
-          };
-          return JSON.stringify(logEntry);
-        },
-      ),
+      winston.format.printf(({ timestamp, level, message, context, trace, ...meta }) => {
+        const logEntry = {
+          timestamp: String(timestamp),
+          level: String(level),
+          message: String(message),
+          context: String(context || this.context),
+          ...(trace && { trace: String(trace) }),
+          ...meta,
+        };
+        return JSON.stringify(logEntry);
+      }),
     );
 
     // Pretty format for development
@@ -46,15 +44,11 @@ export class CustomLoggerService implements LoggerService {
       winston.format.timestamp({
         format: 'YYYY-MM-DD HH:mm:ss.SSS',
       }),
-      winston.format.printf(
-        ({ timestamp, level, message, context, ...meta }) => {
-          const ctx = String(context || this.context);
-          const metaStr = Object.keys(meta).length
-            ? JSON.stringify(meta, null, 2)
-            : '';
-          return `${String(timestamp)} [${String(level)}] ${ctx ? `[${ctx}] ` : ''}${String(message)} ${metaStr}`;
-        },
-      ),
+      winston.format.printf(({ timestamp, level, message, context, ...meta }) => {
+        const ctx = String(context || this.context);
+        const metaStr = Object.keys(meta).length ? JSON.stringify(meta, null, 2) : '';
+        return `${String(timestamp)} [${String(level)}] ${ctx ? `[${ctx}] ` : ''}${String(message)} ${metaStr}`;
+      }),
     );
 
     const transports: winston.transport[] = [];
@@ -115,13 +109,9 @@ export class CustomLoggerService implements LoggerService {
     });
 
     // Handle uncaught exceptions and rejections
-    this.logger.exceptions.handle(
-      new winston.transports.File({ filename: 'logs/exceptions.log' }),
-    );
+    this.logger.exceptions.handle(new winston.transports.File({ filename: 'logs/exceptions.log' }));
 
-    this.logger.rejections.handle(
-      new winston.transports.File({ filename: 'logs/rejections.log' }),
-    );
+    this.logger.rejections.handle(new winston.transports.File({ filename: 'logs/rejections.log' }));
   }
 
   setContext(context: string): void {
@@ -176,11 +166,7 @@ export class CustomLoggerService implements LoggerService {
     });
   }
 
-  logError(
-    error: Error,
-    context?: string,
-    metadata?: Record<string, any>,
-  ): void {
+  logError(error: Error, context?: string, metadata?: Record<string, any>): void {
     this.logger.error(error.message, {
       context: context || this.context,
       stack: error.stack,
@@ -189,11 +175,7 @@ export class CustomLoggerService implements LoggerService {
     });
   }
 
-  logMetric(
-    metricName: string,
-    value: number,
-    labels?: Record<string, string>,
-  ): void {
+  logMetric(metricName: string, value: number, labels?: Record<string, string>): void {
     this.logger.info('Metric', {
       context: 'METRICS',
       metricName,

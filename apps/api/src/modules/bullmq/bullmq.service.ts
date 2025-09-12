@@ -25,9 +25,7 @@ export class BullmqService implements OnModuleInit {
       const filter = process.env.WORKER_QUEUES?.split(',')
         .map((s) => s.trim())
         .filter(Boolean);
-      const names = filter?.length
-        ? all.filter((n) => filter.includes(n))
-        : all;
+      const names = filter?.length ? all.filter((n) => filter.includes(n)) : all;
 
       const map = new Map<string, Queue>();
       for (const name of names) {

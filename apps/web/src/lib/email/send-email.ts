@@ -1,10 +1,4 @@
-import {
-  EmailTemplateForgotPassword,
-  EmailTemplateMagicLink,
-  EmailTemplateVerification,
-} from "@/components/email-templates";
-import { env } from "@/env";
-import { resend } from "./index";
+import { emailService } from "./email-service";
 export async function sendForgotPasswordMagicLinkEmail({
   to,
   subject,
@@ -18,17 +12,12 @@ export async function sendForgotPasswordMagicLinkEmail({
   token: string;
   url: string;
 }) {
-  return await resend.emails.send({
-    from: env.EMAIL_FROM,
+  return await emailService.sendEmail("forgot-password", {
     to,
     subject,
-    react: EmailTemplateForgotPassword({
-      email: to,
-      firstName,
-      token,
-      url,
-      webUrl: env.NEXT_PUBLIC_WEB_URL,
-    }),
+    firstName,
+    token,
+    url,
   });
 }
 
@@ -45,17 +34,12 @@ export async function sendVerificationEmail({
   token: string;
   url: string;
 }) {
-  return await resend.emails.send({
-    from: env.EMAIL_FROM,
+  return await emailService.sendEmail("email-verification", {
     to,
     subject,
-    react: EmailTemplateVerification({
-      email: to,
-      firstName,
-      token,
-      url,
-      webUrl: env.NEXT_PUBLIC_WEB_URL,
-    }),
+    firstName,
+    token,
+    url,
   });
 }
 
@@ -74,16 +58,11 @@ export async function sendMagicLinkEmail({
 }) {
   const safeToken = token || "magic-link-token";
 
-  return await resend.emails.send({
-    from: env.EMAIL_FROM,
+  return await emailService.sendEmail("magic-link-signin", {
     to,
     subject,
-    react: EmailTemplateMagicLink({
-      email: to,
-      firstName,
-      token: safeToken,
-      url,
-      webUrl: env.NEXT_PUBLIC_WEB_URL,
-    }),
+    firstName,
+    token: safeToken,
+    url,
   });
 }

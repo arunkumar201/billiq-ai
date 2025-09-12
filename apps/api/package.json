@@ -6,7 +6,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "db:build":"pnpm -C ../../packages/database db:generate && pnpm -C ../../packages/database build",
+    "db:build": "pnpm -C ../../packages/database db:generate && pnpm -C ../../packages/database build",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "postinstall": "if [ -z \"$CI\" ]; then pnpm -C ../../packages/database db:generate; fi",
     "format:write": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
@@ -32,6 +32,7 @@
     "docker:run": "docker run -p 3001:3001 -p 9091:9091 billiq-api:latest"
   },
   "dependencies": {
+    "@billiq-ai/aws-clients": "workspace:*",
     "@billiq/database": "workspace:*",
     "@bull-board/api": "^6.12.5",
     "@bull-board/express": "^6.12.5",
@@ -62,7 +63,7 @@
     "express-prom-bundle": "^7.0.0",
     "helmet": "^8.1.0",
     "ioredis": "^5.7.0",
-    "nestjs-pino": "^4.1.0",
+    "nestjs-pino": "^4.4.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "pino-http": "^10.3.0",

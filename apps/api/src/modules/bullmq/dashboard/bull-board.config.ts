@@ -37,9 +37,7 @@ export class BullBoardConfig {
   initializeBullBoard(queues: Map<string, Queue>): void {
     this.queues = queues;
 
-    const queueAdapters = Array.from(queues.values()).map(
-      (queue) => new BullMQAdapter(queue),
-    );
+    const queueAdapters = Array.from(queues.values()).map((queue) => new BullMQAdapter(queue));
 
     createBullBoard({
       queues: queueAdapters,
@@ -129,12 +127,7 @@ export class BullBoardConfig {
         completed: completed.length,
         failed: failed.length,
         delayed: delayed.length,
-        total:
-          waiting.length +
-          active.length +
-          completed.length +
-          failed.length +
-          delayed.length,
+        total: waiting.length + active.length + completed.length + failed.length + delayed.length,
       });
     }
 

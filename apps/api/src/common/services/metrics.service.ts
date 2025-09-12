@@ -202,15 +202,8 @@ export class MetricsService implements OnModuleInit, OnModuleDestroy {
     this.queueJobs.set({ queue, state: 'failed' }, failed);
   }
 
-  recordQueueProcessingTime(
-    queue: string,
-    jobType: string,
-    duration: number,
-  ): void {
-    this.queueProcessingTime.observe(
-      { queue, job_type: jobType },
-      duration / 1000,
-    );
+  recordQueueProcessingTime(queue: string, jobType: string, duration: number): void {
+    this.queueProcessingTime.observe({ queue, job_type: jobType }, duration / 1000);
   }
 
   // Cache Metrics
@@ -222,10 +215,7 @@ export class MetricsService implements OnModuleInit, OnModuleDestroy {
   }
 
   // Error Metrics
-  recordError(
-    type: string,
-    severity: 'low' | 'medium' | 'high' | 'critical',
-  ): void {
+  recordError(type: string, severity: 'low' | 'medium' | 'high' | 'critical'): void {
     this.errorRate.inc({ type, severity });
   }
 
@@ -234,11 +224,7 @@ export class MetricsService implements OnModuleInit, OnModuleDestroy {
   }
 
   // Custom Metrics
-  createCounter(
-    name: string,
-    help: string,
-    labelNames?: string[],
-  ): client.Counter<string> {
+  createCounter(name: string, help: string, labelNames?: string[]): client.Counter<string> {
     const counter = new client.Counter({
       name: `billiq_${name}`,
       help,
@@ -249,11 +235,7 @@ export class MetricsService implements OnModuleInit, OnModuleDestroy {
     return counter;
   }
 
-  createGauge(
-    name: string,
-    help: string,
-    labelNames?: string[],
-  ): client.Gauge<string> {
+  createGauge(name: string, help: string, labelNames?: string[]): client.Gauge<string> {
     const gauge = new client.Gauge({
       name: `billiq_${name}`,
       help,
@@ -283,11 +265,7 @@ export class MetricsService implements OnModuleInit, OnModuleDestroy {
 
   getCustomMetric(
     name: string,
-  ):
-    | client.Counter<string>
-    | client.Gauge<string>
-    | client.Histogram<string>
-    | undefined {
+  ): client.Counter<string> | client.Gauge<string> | client.Histogram<string> | undefined {
     return this.customMetrics.get(name);
   }
 
@@ -310,11 +288,7 @@ export class MetricsService implements OnModuleInit, OnModuleDestroy {
       const lag = Number(process.hrtime.bigint() - start) / 1e6; // Convert to milliseconds
       const eventLoopLag =
         (this.customMetrics.get('event_loop_lag') as client.Gauge<string>) ||
-        this.createGauge(
-          'event_loop_lag',
-          'Event loop lag in milliseconds',
-          [],
-        );
+        this.createGauge('event_loop_lag', 'Event loop lag in milliseconds', []);
       eventLoopLag.set(lag);
     });
   }
@@ -325,11 +299,7 @@ export class MetricsService implements OnModuleInit, OnModuleDestroy {
   }
 
   // Record custom metric (generic method)
-  recordCustomMetric(
-    name: string,
-    value: number,
-    labels?: Record<string, string>,
-  ): void {
+  recordCustomMetric(name: string, value: number, labels?: Record<string, string>): void {
     const metric = this.customMetrics.get(name);
     if (metric) {
       if (metric instanceof client.Counter) {

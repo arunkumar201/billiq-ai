@@ -22,8 +22,7 @@ export const JOB_TYPES = {
 /**
  * Email job types for type safety
  */
-export type EmailJobType =
-  (typeof JOB_TYPES.EMAIL)[keyof typeof JOB_TYPES.EMAIL];
+export type EmailJobType = (typeof JOB_TYPES.EMAIL)[keyof typeof JOB_TYPES.EMAIL];
 
 /**
  * Job priority levels
