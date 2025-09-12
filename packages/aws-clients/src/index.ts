@@ -20,6 +20,8 @@ export type {
   BulkEmailRecipient,
   BulkTemplatedEmailOptions,EmailOptions,EmailTemplate,TemplatedEmailOptions
 } from './clients/ses-client';
+export type { SendEmailCommandOutput, SendEmailCommandInput } from '@aws-sdk/client-ses';
+export { SendEmailCommand } from '@aws-sdk/client-ses';
 
 // Initialize function for easy setup
 export function initializeAWSClients(environment: 'dev' | 'prod' | 'staging' = 'dev') {

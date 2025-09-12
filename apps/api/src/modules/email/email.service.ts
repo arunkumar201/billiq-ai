@@ -1,4 +1,5 @@
-import { SendEmailCommand } from '@aws-sdk/client-ses';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { SendEmailCommand } from '@billiq-ai/aws-clients';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { AwsService } from '../aws/aws.service';
