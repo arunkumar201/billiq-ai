@@ -94,7 +94,7 @@ export class EmailService {
 
     try {
        
-      const result = (await this.awsService.sesClient.send(command));
+      const result = await this.awsService.sesClient.send(command);
       this.logger.log(`Email sent successfully. MessageId: ${result.MessageId}`);
 
       return {

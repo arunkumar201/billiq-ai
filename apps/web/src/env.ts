@@ -17,7 +17,7 @@ const server = {
   RESEND_CLIENT_EMAIL: z.email(),
   JWT_SECRET: z.string().min(1),
   JWT_EXPIRES_IN: z.string().default("2min"),
-  EMAIL_API_TOKEN: z.string().min(1),
+  EMAIL_API_TOKEN: z.string().optional(),
   USE_EMAIL_API: z.coerce.boolean().default(false),
 } as const;
 
