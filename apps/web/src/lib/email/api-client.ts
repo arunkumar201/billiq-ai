@@ -21,7 +21,7 @@ class EmailApiClient {
   private readonly bearerToken: string;
 
   constructor() {
-    this.baseUrl = env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+    this.baseUrl = env.NEXT_PUBLIC_API_URL || "http://localhost:3001/api/v1";
     this.bearerToken = env.EMAIL_API_TOKEN || "your-bearer-token";
   }
 

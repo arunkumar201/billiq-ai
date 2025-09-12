@@ -6,6 +6,7 @@ import { NestFactory } from '@nestjs/core';
 import compression from 'compression';
 import { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
+import responseTime from 'response-time';
 import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
 import { RequestLoggingInterceptor } from './common/interceptors/request-logging.interceptor';
@@ -13,7 +14,6 @@ import { TransformInterceptor } from './common/interceptors/transform.intercepto
 import { CustomLoggerService } from './common/services/logger.service';
 import { MetricsService } from './common/services/metrics.service';
 import { EnvVars } from './config/env';
-import responseTime from 'response-time';
 
 interface TimeoutResponse {
   statusCode: number;
@@ -40,20 +40,19 @@ async function bootstrap(): Promise<INestApplication> {
   // Enable compression
   app.use(compression());
 
-  // Add response time middleware for metrics
   app.use(
     responseTime((req: Request, res: Response, time: number) => {
       const route = req.route?.path || req.url || '/';
       metricsService.recordHttpRequest(req.method, route, res.statusCode, time);
     }),
   );
+
   // Security middleware
   const helmetEnabled = configService.get('HELMET_ENABLED');
 
   if (helmetEnabled === 'true' || helmetEnabled === true) {
     const webUrl = configService.get('WEB_URL');
     const webDomain = webUrl ? new URL(webUrl as string).origin : '';
-    console.log('----', webDomain);
 
     app.use(
       helmet({

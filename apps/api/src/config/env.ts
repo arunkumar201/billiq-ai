@@ -5,7 +5,8 @@ export const envSchema = z.object({
   PORT: z.coerce.number().default(3001),
   DATABASE_URL: z.url(),
   ALLOWED_ORIGINS: z.string().optional(),
-  WEB_URL: z.url().optional().default('http:localhost:3000'),
+  WEB_URL: z.url().optional().default('http://localhost:3000'),
+  API_URL: z.url().optional().default('http://localhost:3001'),
 
   // AWS Configuration
   APP_NAME: z.string().default('billiq-ai'),
