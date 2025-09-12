@@ -43,6 +43,7 @@
       "cache": false
     },
     "check-types": {
+      "dependsOn": ["^build"],
       "outputs": [],
       "cache": false
     },
