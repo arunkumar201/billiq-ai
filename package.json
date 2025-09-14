@@ -63,7 +63,7 @@
     "aws:typecheck": "turbo run typecheck --filter=@billiq-ai/aws-clients"
   },
   "devDependencies": {
-    "@biomejs/biome": "1.9.4",
+    "@biomejs/biome": "2.2.4",
     "@commitlint/cli": "^18.4.3",
     "@commitlint/config-conventional": "^19.8.0",
     "@types/node": "^22.14.1",
