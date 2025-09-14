@@ -24,7 +24,7 @@
     "@billiq/typescript-config": "workspace:*",
     "prisma": "^6.8.0",
     "tsup": "^8.5.0",
-    "typescript": "5.8.2"
+    "typescript": "5.9.2"
   },
   "files": ["dist", "prisma", "generated", "package.json"],
   "dependencies": {
