@@ -29,7 +29,7 @@
   "files": ["dist", "prisma", "generated", "package.json"],
   "dependencies": {
     "@prisma/client": "^6.8.0",
-    "uuid": "^11.1.0"
+    "uuid": "^13.0.0"
   },
   "prisma": {
     "schema": "prisma/schema.prisma"
