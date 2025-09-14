@@ -271,8 +271,8 @@ importers:
   apps/web:
     dependencies:
       '@arcjet/inspect':
-        specifier: 1.0.0-beta.9
-        version: 1.0.0-beta.9
+        specifier: 1.0.0-beta.11
+        version: 1.0.0-beta.11
       '@arcjet/ip':
         specifier: 1.0.0-beta.9
         version: 1.0.0-beta.9
@@ -710,6 +710,10 @@ packages:
     resolution: {integrity: sha512-9Gp0Xbw90aTyzOjtceFo8d8tMnHWiY34cuKuQ3Pzu4QKYwkH4z0SLlwa97xRJEA8H260+Q2lF0sgiEdzDCRy2w==}
     engines: {node: '>=18'}
 
+  '@arcjet/cache@1.0.0-beta.11':
+    resolution: {integrity: sha512-rTonYNEO39WeCuip+pPEFow2Yhh8wFuO2f2+hrLzJrPjYGVUefMsC6Ztiw1QnpNFhtgRo8/5Y6PUCX8TkzI28w==}
+    engines: {node: '>=18'}
+
   '@arcjet/cache@1.0.0-beta.9':
     resolution: {integrity: sha512-Ft6FP+NaO7XCpSPGyasgh9mw95BKRe8iD7e2uVZ83AlqxWrvpVkEBN0URdNT+em1xIpIJD36ta02TL3H6cJKYQ==}
     engines: {node: '>=18'}
@@ -726,8 +730,8 @@ packages:
     resolution: {integrity: sha512-7VsCquNM4xmBVrKjXt8a57+kvQr5sokPPaHTv78FbVwERvhtKH4JqkZAQXCwErauQU+Az6fwBVI+I24+XrkJyA==}
     engines: {node: '>=18'}
 
-  '@arcjet/inspect@1.0.0-beta.9':
-    resolution: {integrity: sha512-+vdwH8ZP0XKRN/IuLADdcAda/60BC/S6+1V0RmPssXb0OoVkW/xTdUaFq50bupM17MpyBXQTkTOrkAE5f5eDEw==}
+  '@arcjet/inspect@1.0.0-beta.11':
+    resolution: {integrity: sha512-uSlE9SsnC6akkhvKpFHQIkKRpDI/e+nd62hZWMbpC5nOa2E2bIWwWyg8ow301Vd1Ii5IRyouOQv1aoyZ5qeuVw==}
     engines: {node: '>=18'}
 
   '@arcjet/ip@1.0.0-beta.9':
@@ -743,6 +747,10 @@ packages:
     engines: {node: '>=18'}
     peerDependencies:
       next: '>=13'
+
+  '@arcjet/protocol@1.0.0-beta.11':
+    resolution: {integrity: sha512-3iM95zO0+3jD9oZxl09XOGALNs7SQu7jInhGxYaBmYxcFCYHMQYumMmSbTl1sKkIKiLVX4KrpVVgDarTm2Chtw==}
+    engines: {node: '>=18'}
 
   '@arcjet/protocol@1.0.0-beta.9':
     resolution: {integrity: sha512-0XJ82RbSG7jwB518csGjreNixqH8ZBYlyDTqUfv07TLa2l0lt7+zKeLyOdwecpGgiXdCP60Jaz9gP2zmgxII/g==}
@@ -8420,6 +8428,8 @@ snapshots:
       '@arcjet/analyze-wasm': 1.0.0-beta.9
       '@arcjet/protocol': 1.0.0-beta.9
 
+  '@arcjet/cache@1.0.0-beta.11': {}
+
   '@arcjet/cache@1.0.0-beta.9': {}
 
   '@arcjet/duration@1.0.0-beta.9': {}
@@ -8428,9 +8438,9 @@ snapshots:
 
   '@arcjet/headers@1.0.0-beta.9': {}
 
-  '@arcjet/inspect@1.0.0-beta.9':
+  '@arcjet/inspect@1.0.0-beta.11':
     dependencies:
-      '@arcjet/protocol': 1.0.0-beta.9
+      '@arcjet/protocol': 1.0.0-beta.11
 
   '@arcjet/ip@1.0.0-beta.9': {}
 
@@ -8448,6 +8458,13 @@ snapshots:
       '@arcjet/transport': 1.0.0-beta.9
       arcjet: 1.0.0-beta.9
       next: 15.5.2(@opentelemetry/api@1.9.0)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
+
+  '@arcjet/protocol@1.0.0-beta.11':
+    dependencies:
+      '@arcjet/cache': 1.0.0-beta.11
+      '@bufbuild/protobuf': 1.10.1
+      '@connectrpc/connect': 1.6.1(@bufbuild/protobuf@1.10.1)
+      typeid-js: 1.2.0
 
   '@arcjet/protocol@1.0.0-beta.9':
     dependencies:
