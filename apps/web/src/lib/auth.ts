@@ -26,7 +26,7 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user, ctx) => {
+        before: async (user, _ctx) => {
           return {
             data: {
               ...user,

@@ -226,7 +226,7 @@ export default function SupportPage() {
               <span className="text-sm font-medium">Status Updates:</span>
             </div>
             <div className="flex-1 flex flex-col sm:flex-row gap-6">
-              {statusUpdates.map((update, index) => (
+              {statusUpdates.map((update, _index) => (
                 <Link
                   key={update.link}
                   href={update.link}
@@ -252,7 +252,7 @@ export default function SupportPage() {
           </p>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {selfHelpResources.map((resource, index) => (
+            {selfHelpResources.map((resource, _index) => (
               <Link
                 key={resource.link}
                 href={resource.link}
@@ -276,7 +276,7 @@ export default function SupportPage() {
           </p>
 
           <div className="space-y-4">
-            {faqs.map((faq, index) => (
+            {faqs.map((faq, _index) => (
               <div
                 key={faq.question}
                 className="border border-border/50 rounded-xl overflow-hidden"

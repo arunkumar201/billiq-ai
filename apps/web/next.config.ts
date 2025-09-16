@@ -1,23 +1,46 @@
+import path from "node:path";
 // @ts-ignore
 import { PrismaPlugin } from "@prisma/nextjs-monorepo-workaround-plugin";
 import type { NextConfig } from "next";
 const prismaPlugin = new PrismaPlugin();
 
 const nextConfig: NextConfig = {
+  outputFileTracingRoot: path.join(__dirname, "../../"),
   reactStrictMode: true,
-  transpilePackages: ["@billiq/ui", "@billiq/ai", "@billiq/database"],
+  transpilePackages: ["@billiq/ui", "@billiq/ai"],
   images: {
     domains: ["images.unsplash.com", "randomuser.me"],
+    formats: ["image/webp", "image/avif"],
   },
   experimental: {
-    // typedRoutes: true,
+    typedRoutes: true,
   },
-  webpack: (config, { isServer }) => {
-    if (isServer) config.plugins.push(prismaPlugin);
-    return config;
-  },
+  compress: true,
+  poweredByHeader: false,
+  generateEtags: true,
   async headers() {
     return [
+      {
+        source: "/(.*)",
+        headers: [
+          {
+            key: "X-Frame-Options",
+            value: "DENY",
+          },
+          {
+            key: "X-Content-Type-Options",
+            value: "nosniff",
+          },
+          {
+            key: "Referrer-Policy",
+            value: "strict-origin-when-cross-origin",
+          },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
+        ],
+      },
       {
         source: "/api/:path*",
         headers: [
@@ -38,6 +61,30 @@ const nextConfig: NextConfig = {
         ],
       },
     ];
+  },
+  // Redirects for SEO
+  async redirects() {
+    return [
+      {
+        source: "/signup",
+        destination: "/auth/sign-up",
+        permanent: true,
+      },
+      {
+        source: "/signin",
+        destination: "/auth/sign-in",
+        permanent: true,
+      },
+      {
+        source: "/login",
+        destination: "/auth/sign-in",
+        permanent: true,
+      },
+    ];
+  },
+  webpack: (config, { isServer }) => {
+    if (isServer) config.plugins.push(prismaPlugin);
+    return config;
   },
 };
 

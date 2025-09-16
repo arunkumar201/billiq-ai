@@ -1,6 +1,6 @@
 {
   "extends": ["./packages/biome-config/biome.json"],
-  
+
   "formatter": {
     "enabled": true,
     "formatWithErrors": true,
@@ -9,6 +9,13 @@
     "lineWidth": 100
   },
   "files": {
-    "ignore": ["node_modules", "dist", ".turbo", "public/assets", "apps/api/*"]
+    "ignore": [
+      "node_modules",
+      "dist",
+      ".turbo",
+      "public/assets",
+      "apps/api/*",
+      "packages/database/generated/**"
+    ]
   }
 }

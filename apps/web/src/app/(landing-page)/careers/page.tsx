@@ -291,7 +291,7 @@ export default function CareersPage() {
                     "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=60&h=60",
                     "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=60&h=60",
                     "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=60&h=60",
-                  ].map((img, i) => (
+                  ].map((img, _i) => (
                     <div
                       key={img}
                       className="relative w-10 h-10 rounded-full border-2 border-background overflow-hidden"
@@ -337,7 +337,7 @@ export default function CareersPage() {
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {values.map((value, index) => (
+            {values.map((value, _index) => (
               <div
                 key={value.title}
                 className="p-6 rounded-xl border border-border/50 hover:border-border hover:shadow-md transition-all bg-card"
@@ -373,7 +373,7 @@ export default function CareersPage() {
                 you'll enjoy when you join Billiq.
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                {benefits.map((benefit, index) => (
+                {benefits.map((benefit, _index) => (
                   <div key={benefit.title} className="flex gap-3">
                     <div className="shrink-0 w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center">
                       {benefit.icon}

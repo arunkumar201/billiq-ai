@@ -7,82 +7,102 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Pricing | Billiq",
+  title: "Pricing - Save $300+ Monthly vs Separate AI Tools | BilliqAI",
   description:
-    "Flexible plans to meet your billing needs. Choose the perfect plan for your business with transparent pricing and no hidden fees.",
+    "Replace Midjourney ($60) + Runway ($95) + ElevenLabs ($99) + more with BilliqAI starting at $29/month. All AI studios included. 14-day free trial, no credit card required.",
+  keywords:
+    "AI tools pricing comparison, replace midjourney runway elevenlabs cost, AI subscription savings, unified AI platform pricing, content creation tools cost",
   openGraph: {
-    title: "Billiq Pricing | Find the Perfect Plan",
+    title: "BilliqAI Pricing - Save $300+ Monthly vs Separate AI Tools",
     description:
-      "From startups to enterprises, we have a plan for every business. Scale as you grow with transparent pricing.",
+      "Why pay $400+ for separate AI subscriptions? Get images, videos, voice & agents in one platform starting at $29/month. 14-day free trial.",
     images: [
       {
         url: "https://images.unsplash.com/photo-1567427017947-545c5f8d16ad?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: "Billiq Pricing",
+        alt: "BilliqAI Pricing - AI Tools Cost Comparison",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BilliqAI Pricing - Save $300+ Monthly vs Separate AI Tools",
+    description:
+      "Replace multiple AI subscriptions with one platform. Save money, get better integration.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
 export default function PricingPage() {
   const plans = [
     {
-      name: "Starter",
-      description: "Perfect for freelancers and small businesses just getting started.",
+      name: "Creator",
+      description:
+        "Perfect for individual creators and freelancers. Replaces 3-4 AI subscriptions.",
       features: [
-        "Up to 20 clients",
-        "Unlimited invoices",
-        "Basic reports",
+        "1,000 AI generations/month",
+        "All 4 studios: Image, Video, Voice, Agents",
+        "HD quality (1080p videos, high-res images)",
+        "Basic voice cloning (3 voices)",
+        "Commercial usage rights",
         "Email support",
-        "1 user account",
-        "Standard integrations",
       ],
-      limitedFeatures: ["Basic automation", "30-day transaction history"],
-      priceMonthly: "$19",
-      priceAnnual: "$190",
+      limitedFeatures: ["Watermark on videos", "Basic templates only"],
+      priceMonthly: "$29",
+      priceAnnual: "$290",
       cta: "Start Free Trial",
       popular: false,
     },
     {
       name: "Professional",
-      description: "Ideal for growing businesses looking to scale their billing process.",
+      description:
+        "For businesses and teams. Replaces 5+ AI subscriptions with better integration.",
       features: [
-        "Up to 100 clients",
-        "Unlimited invoices",
-        "Advanced reports and analytics",
-        "Priority email support",
-        "5 user accounts",
-        "All integrations",
-        "Custom branding",
-        "Invoice automation",
-        "1-year transaction history",
+        "5,000 AI generations/month",
+        "4K video & advanced editing tools",
+        "Unlimited voice cloning",
+        "Advanced AI agents & workflows",
+        "Team collaboration (10 users)",
+        "Priority support & training",
+        "Full API access & webhooks",
+        "Custom branding & templates",
+        "Analytics & usage tracking",
       ],
       limitedFeatures: [],
-      priceMonthly: "$49",
-      priceAnnual: "$490",
+      priceMonthly: "$79",
+      priceAnnual: "$790",
       cta: "Start Free Trial",
       popular: true,
     },
     {
       name: "Enterprise",
-      description: "For established businesses with complex billing needs and multiple teams.",
+      description:
+        "For large organizations. Complete replacement for all AI content creation tools.",
       features: [
-        "Unlimited clients",
-        "Unlimited invoices",
-        "Custom reports and dashboards",
-        "24/7 dedicated support",
-        "Unlimited user accounts",
-        "All integrations",
-        "Custom branding",
-        "Advanced automation",
-        "API access",
-        "Dedicated account manager",
-        "Unlimited transaction history",
+        "Unlimited AI generations",
+        "Custom model fine-tuning",
+        "White-label & on-premise deployment",
+        "Advanced security & compliance (SOC 2)",
+        "Unlimited users & workspaces",
+        "24/7 dedicated success manager",
+        "Custom integrations & SLA",
+        "Advanced analytics & reporting",
+        "Custom training & onboarding",
       ],
       limitedFeatures: [],
-      priceMonthly: "Custom",
-      priceAnnual: "Custom",
+      priceMonthly: "$299",
+      priceAnnual: "$2990",
       cta: "Contact Sales",
       popular: false,
     },
@@ -111,11 +131,11 @@ export default function PricingPage() {
             </div>
           </div>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-500 to-blue-500 dark:from-primary dark:via-purple-400 dark:to-blue-400 mb-6">
-            Choose the Perfect Plan for Your Business
+            Save $300+ Monthly vs Separate AI Tools
           </h1>
           <p className="max-w-2xl mx-auto text-xl text-muted-foreground mb-12">
-            No hidden fees or surprise charges. All plans come with a 14-day free trial. Scale as
-            you grow with flexible billing options.
+            Why pay $400+ for Midjourney Pro + Runway + ElevenLabs + ChatGPT Plus? Get everything in
+            one platform starting at $29/month. 14-day free trial, no credit card required.
           </p>
 
           {/* Billing Toggle */}
@@ -241,7 +261,7 @@ export default function PricingPage() {
                 answer:
                   "Yes, we offer special pricing for non-profit organizations. Please contact our sales team for details.",
               },
-            ].map((faq, index) => (
+            ].map((faq, _index) => (
               <div
                 key={faq.question}
                 className="p-6 rounded-xl bg-muted/50 hover:bg-muted/70 transition-colors"

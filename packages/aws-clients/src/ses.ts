@@ -1,1 +1,1 @@
-export * from '@aws-sdk/client-ses';
+export * from "@aws-sdk/client-ses";

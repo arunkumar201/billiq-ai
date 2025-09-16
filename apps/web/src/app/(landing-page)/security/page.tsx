@@ -142,7 +142,7 @@ export default function SecurityPage() {
         <div className="mb-24">
           <h2 className="text-3xl font-bold text-center mb-16">Comprehensive Security Measures</h2>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {securityFeatures.map((feature, index) => (
+            {securityFeatures.map((feature, _index) => (
               <Card
                 key={feature.title}
                 className="overflow-hidden backdrop-blur-sm border border-border/10 hover:shadow-md hover:border-border/20 transition-all"

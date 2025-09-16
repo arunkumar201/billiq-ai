@@ -7,15 +7,15 @@ import { configFactory } from "./config/config-factory";
 export { configFactory, ConfigFactory } from "./config/config-factory";
 export * from "./types/config";
 
-export { s3ClientFactory, type S3ClientFactory } from './clients/s3-client';
+export { s3ClientFactory, type S3ClientFactory } from "./clients/s3-client";
 export type {
   S3DownloadOptions,
   S3ListOptions,
   S3SignedUrlOptions,
   S3UploadOptions,
-} from './clients/s3-client';
+} from "./clients/s3-client";
 
-export { sesClientFactory, type SESClientFactory } from './clients/ses-client';
+export { sesClientFactory, type SESClientFactory } from "./clients/ses-client";
 export type {
   BulkEmailRecipient,
   BulkTemplatedEmailOptions,
@@ -24,14 +24,12 @@ export type {
   TemplatedEmailOptions,
 } from "./clients/ses-client";
 
-export function initializeAWSClients(
-	environment: "dev" | "prod" | "staging" = "dev"
-) {
-	const config = configFactory.createConfig(environment);
+export function initializeAWSClients(environment: "dev" | "prod" | "staging" = "dev") {
+  const config = configFactory.createConfig(environment);
 
-	return {
-		config,
-		s3: s3ClientFactory,
-		ses: sesClientFactory,
-	};
+  return {
+    config,
+    s3: s3ClientFactory,
+    ses: sesClientFactory,
+  };
 }

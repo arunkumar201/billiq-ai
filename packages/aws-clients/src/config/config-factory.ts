@@ -1,4 +1,4 @@
-import { ClientConfig, Environment, ResourceNaming } from '../types/config';
+import { ClientConfig, Environment, ResourceNaming } from "../types/config";
 
 export class ConfigFactory {
   private static instance: ConfigFactory;
@@ -13,28 +13,26 @@ export class ConfigFactory {
     return ConfigFactory.instance;
   }
 
-  createConfig(environment: Environment = 'dev'): ClientConfig {
+  createConfig(environment: Environment = "dev"): ClientConfig {
     if (this.config) {
       return this.config;
     }
 
-    const region = process.env.AWS_REGION || 'us-east-1';
-    const appName = process.env.APP_NAME || 'billiq-ai';
+    const region = process.env.AWS_REGION || "us-east-1";
+    const appName = process.env.APP_NAME || "billiq-ai";
 
     const naming: ResourceNaming = {
-      getS3BucketName: (baseName: string) => 
-        `${appName}-${environment}-${baseName}`.toLowerCase(),
-      
-      getSESConfigSetName: (baseName: string) =>
-        `${appName}-${environment}-${baseName}`,
-      
+      getS3BucketName: (baseName: string) => `${appName}-${environment}-${baseName}`.toLowerCase(),
+
+      getSESConfigSetName: (baseName: string) => `${appName}-${environment}-${baseName}`,
+
       getSESIdentityName: (email: string) =>
-        environment === 'prod' ? email : `${environment}.${email}`,
-      
+        environment === "prod" ? email : `${environment}.${email}`,
+
       getResourceArn: (service: string, resource: string) => {
-        const accountId = process.env.AWS_ACCOUNT_ID || '000000000000';
+        const accountId = process.env.AWS_ACCOUNT_ID || "000000000000";
         return `arn:aws:${service}:${region}:${accountId}:${resource}`;
-      }
+      },
     };
 
     this.config = {
@@ -45,15 +43,15 @@ export class ConfigFactory {
       },
       s3: {
         bucketPrefix: `${appName}-${environment}`,
-        publicAccessBlock: environment === 'prod',
-        versioning: environment === 'prod',
-        encryption: environment === 'prod' ? 'aws:kms' : 'AES256',
+        publicAccessBlock: environment === "prod",
+        versioning: environment === "prod",
+        encryption: environment === "prod" ? "aws:kms" : "AES256",
         kmsKeyId: process.env.AWS_KMS_KEY_ID,
       },
       ses: {
         configurationSetPrefix: `${appName}-${environment}`,
         identityPrefix: `${appName}-${environment}`,
-        sandboxMode: environment !== 'prod',
+        sandboxMode: environment !== "prod",
         defaultFromEmail: process.env.DEFAULT_FROM_EMAIL,
       },
       naming,
@@ -76,7 +74,7 @@ export class ConfigFactory {
 
   getConfig(): ClientConfig {
     if (!this.config) {
-      throw new Error('Configuration not initialized. Call createConfig first.');
+      throw new Error("Configuration not initialized. Call createConfig first.");
     }
     return this.config;
   }

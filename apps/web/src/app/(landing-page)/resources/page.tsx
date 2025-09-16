@@ -253,7 +253,7 @@ export default function ResourcesPage() {
 
         {/* Resource Categories Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {resourceCategories.map((category, index) => (
+          {resourceCategories.map((category, _index) => (
             <Card
               key={category.title}
               className="border border-border/50 hover:border-border hover:shadow-md transition-all rounded-xl overflow-hidden"
@@ -268,7 +268,7 @@ export default function ResourcesPage() {
                 <p className="text-muted-foreground mb-4">{category.description}</p>
 
                 <ul className="space-y-3 mb-6">
-                  {category.resources.map((resource, idx) => (
+                  {category.resources.map((resource, _idx) => (
                     <li key={resource.link}>
                       <Link
                         href={resource.link}

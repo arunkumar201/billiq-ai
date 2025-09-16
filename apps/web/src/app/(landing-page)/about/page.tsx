@@ -176,7 +176,7 @@ export default function AboutPage() {
                   "We value diverse perspectives and create products that are accessible and useful for businesses of all sizes and backgrounds.",
                 icon: "🌍",
               },
-            ].map((value, i) => (
+            ].map((value, _i) => (
               <div
                 key={value.title}
                 className="bg-card/50 backdrop-blur-sm border border-border/50 rounded-xl p-6 transition-all hover:shadow-lg hover:-translate-y-1"
@@ -201,7 +201,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamMembers.map((member, i) => (
+            {teamMembers.map((member, _i) => (
               <div key={member.name} className="group">
                 <div className="relative mb-5 overflow-hidden rounded-xl bg-muted">
                   <div className="aspect-w-1 aspect-h-1 group-hover:scale-105 transition duration-500">

@@ -1,3 +1,4 @@
+import { Readable } from "node:stream";
 import {
   CreateBucketCommand,
   DeleteObjectCommand,
@@ -13,10 +14,9 @@ import {
   PutPublicAccessBlockCommand,
   S3Client,
   S3ClientConfig,
-} from '@aws-sdk/client-s3';
-import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
-import { Readable } from 'node:stream';
-import { configFactory } from '../config/config-factory';
+} from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+import { configFactory } from "../config/config-factory";
 
 export interface S3UploadOptions {
   bucket?: string;
@@ -24,8 +24,8 @@ export interface S3UploadOptions {
   body: string | Buffer | Uint8Array | Readable;
   contentType?: string;
   metadata?: Record<string, string>;
-  acl?: 'private' | 'public-read' | 'public-read-write';
-  serverSideEncryption?: 'AES256' | 'aws:kms';
+  acl?: "private" | "public-read" | "public-read-write";
+  serverSideEncryption?: "AES256" | "aws:kms";
   sseKMSKeyId?: string;
   tagging?: string;
 }
@@ -48,7 +48,7 @@ export interface S3SignedUrlOptions {
   bucket?: string;
   key: string;
   expiresIn?: number; // seconds
-  operation?: 'getObject' | 'putObject';
+  operation?: "getObject" | "putObject";
 }
 
 export class S3ClientFactory {
@@ -82,7 +82,7 @@ export class S3ClientFactory {
 
   async upload(options: S3UploadOptions): Promise<{ etag?: string; versionId?: string }> {
     const config = configFactory.getConfig();
-    const bucket = options.bucket || config.naming.getS3BucketName('uploads');
+    const bucket = options.bucket || config.naming.getS3BucketName("uploads");
 
     const input: PutObjectCommandInput = {
       Bucket: bucket,
@@ -114,7 +114,7 @@ export class S3ClientFactory {
     metadata?: Record<string, string>;
   }> {
     const config = configFactory.getConfig();
-    const bucket = options.bucket || config.naming.getS3BucketName('uploads');
+    const bucket = options.bucket || config.naming.getS3BucketName("uploads");
 
     const input: GetObjectCommandInput = {
       Bucket: bucket,
@@ -156,7 +156,7 @@ export class S3ClientFactory {
     nextContinuationToken?: string;
   }> {
     const config = configFactory.getConfig();
-    const bucket = options.bucket || config.naming.getS3BucketName('uploads');
+    const bucket = options.bucket || config.naming.getS3BucketName("uploads");
 
     const input: ListObjectsV2CommandInput = {
       Bucket: bucket,
@@ -170,7 +170,7 @@ export class S3ClientFactory {
     const response = await this.getClient().send(command);
 
     return {
-      objects: (response.Contents || []).map(obj => ({
+      objects: (response.Contents || []).map((obj) => ({
         key: obj.Key!,
         size: obj.Size!,
         lastModified: obj.LastModified!,
@@ -184,10 +184,10 @@ export class S3ClientFactory {
 
   async getSignedUrl(options: S3SignedUrlOptions): Promise<string> {
     const config = configFactory.getConfig();
-    const bucket = options.bucket || config.naming.getS3BucketName('uploads');
+    const bucket = options.bucket || config.naming.getS3BucketName("uploads");
 
     let command: PutObjectCommand | GetObjectCommand;
-    if (options.operation === 'putObject') {
+    if (options.operation === "putObject") {
       command = new PutObjectCommand({
         Bucket: bucket,
         Key: options.key,
@@ -217,47 +217,57 @@ export class S3ClientFactory {
     }
 
     // Create bucket
-    await this.getClient().send(new CreateBucketCommand({ 
-      Bucket: bucketName,
-      ACL: 'private',
-    }));
+    await this.getClient().send(
+      new CreateBucketCommand({
+        Bucket: bucketName,
+        ACL: "private",
+      }),
+    );
 
     // Apply versioning if configured
     if (config.s3.versioning) {
-      await this.getClient().send(new PutBucketVersioningCommand({
-        Bucket: bucketName,
-        VersioningConfiguration: {
-          Status: 'Enabled',
-        },
-      }));
+      await this.getClient().send(
+        new PutBucketVersioningCommand({
+          Bucket: bucketName,
+          VersioningConfiguration: {
+            Status: "Enabled",
+          },
+        }),
+      );
     }
 
     // Apply encryption
     if (config.s3.encryption) {
-      await this.getClient().send(new PutBucketEncryptionCommand({
-        Bucket: bucketName,
-        ServerSideEncryptionConfiguration: {
-          Rules: [{
-            ApplyServerSideEncryptionByDefault: {
-              SSEAlgorithm: config.s3.encryption,
-              KMSMasterKeyID: config.s3.kmsKeyId,
-            },
-          }],
-        },
-      }));
+      await this.getClient().send(
+        new PutBucketEncryptionCommand({
+          Bucket: bucketName,
+          ServerSideEncryptionConfiguration: {
+            Rules: [
+              {
+                ApplyServerSideEncryptionByDefault: {
+                  SSEAlgorithm: config.s3.encryption,
+                  KMSMasterKeyID: config.s3.kmsKeyId,
+                },
+              },
+            ],
+          },
+        }),
+      );
     }
 
     // Apply public access block
     if (config.s3.publicAccessBlock) {
-      await this.getClient().send(new PutPublicAccessBlockCommand({
-        Bucket: bucketName,
-        PublicAccessBlockConfiguration: {
-          BlockPublicAcls: true,
-          BlockPublicPolicy: true,
-          IgnorePublicAcls: true,
-          RestrictPublicBuckets: true,
-        },
-      }));
+      await this.getClient().send(
+        new PutPublicAccessBlockCommand({
+          Bucket: bucketName,
+          PublicAccessBlockConfiguration: {
+            BlockPublicAcls: true,
+            BlockPublicPolicy: true,
+            IgnorePublicAcls: true,
+            RestrictPublicBuckets: true,
+          },
+        }),
+      );
     }
   }
 

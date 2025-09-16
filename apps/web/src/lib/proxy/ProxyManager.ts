@@ -105,7 +105,7 @@ export class ProxyManager {
       });
 
       return response.ok;
-    } catch (error) {
+    } catch (_error) {
       clearTimeout(timeoutId);
       return false;
     }

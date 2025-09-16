@@ -1,4 +1,4 @@
-import type { BulkEmailDestinationStatus } from '@aws-sdk/client-ses';
+import type { BulkEmailDestinationStatus } from "@aws-sdk/client-ses";
 import {
   CreateConfigurationSetCommand,
   CreateTemplateCommand,
@@ -19,8 +19,8 @@ import {
   UpdateTemplateCommand,
   VerifyDomainIdentityCommand,
   VerifyEmailIdentityCommand,
-} from '@aws-sdk/client-ses';
-import { configFactory } from '../config/config-factory';
+} from "@aws-sdk/client-ses";
+import { configFactory } from "../config/config-factory";
 
 export interface EmailOptions {
   to: string | string[];
@@ -109,7 +109,7 @@ export class SESClientFactory {
   private createDestination(
     to: string | string[],
     cc?: string | string[],
-    bcc?: string | string[]
+    bcc?: string | string[],
   ): Destination {
     return {
       ToAddresses: this.normalizeEmails(to),
@@ -120,7 +120,7 @@ export class SESClientFactory {
 
   private createTags(tags?: Array<{ name: string; value: string }>): MessageTag[] | undefined {
     if (!tags || tags.length === 0) return undefined;
-    return tags.map(tag => ({
+    return tags.map((tag) => ({
       Name: tag.name,
       Value: tag.value,
     }));
@@ -129,13 +129,13 @@ export class SESClientFactory {
   async sendEmail(options: EmailOptions): Promise<{ messageId: string }> {
     const config = configFactory.getConfig();
     const fromEmail = options.from || config.ses.defaultFromEmail;
-    
+
     if (!fromEmail) {
-      throw new Error('From email is required');
+      throw new Error("From email is required");
     }
 
     if (!options.html && !options.text) {
-      throw new Error('Either HTML or text content is required');
+      throw new Error("Either HTML or text content is required");
     }
 
     const input: SendEmailCommandInput = {
@@ -144,22 +144,26 @@ export class SESClientFactory {
       Message: {
         Subject: {
           Data: options.subject,
-          Charset: 'UTF-8',
+          Charset: "UTF-8",
         },
         Body: {
-          Html: options.html ? {
-            Data: options.html,
-            Charset: 'UTF-8',
-          } : undefined,
-          Text: options.text ? {
-            Data: options.text,
-            Charset: 'UTF-8',
-          } : undefined,
+          Html: options.html
+            ? {
+                Data: options.html,
+                Charset: "UTF-8",
+              }
+            : undefined,
+          Text: options.text
+            ? {
+                Data: options.text,
+                Charset: "UTF-8",
+              }
+            : undefined,
         },
       },
       ReplyToAddresses: options.replyTo ? this.normalizeEmails(options.replyTo) : undefined,
-      ConfigurationSetName: options.configurationSet || 
-        config.naming.getSESConfigSetName('default'),
+      ConfigurationSetName:
+        options.configurationSet || config.naming.getSESConfigSetName("default"),
       Tags: this.createTags(options.tags),
     };
 
@@ -174,9 +178,9 @@ export class SESClientFactory {
   async sendTemplatedEmail(options: TemplatedEmailOptions): Promise<{ messageId: string }> {
     const config = configFactory.getConfig();
     const fromEmail = options.from || config.ses.defaultFromEmail;
-    
+
     if (!fromEmail) {
-      throw new Error('From email is required');
+      throw new Error("From email is required");
     }
 
     const input: SendTemplatedEmailCommandInput = {
@@ -185,8 +189,8 @@ export class SESClientFactory {
       Template: options.template,
       TemplateData: JSON.stringify(options.templateData),
       ReplyToAddresses: options.replyTo ? this.normalizeEmails(options.replyTo) : undefined,
-      ConfigurationSetName: options.configurationSet || 
-        config.naming.getSESConfigSetName('default'),
+      ConfigurationSetName:
+        options.configurationSet || config.naming.getSESConfigSetName("default"),
       Tags: this.createTags(options.tags),
     };
 
@@ -198,35 +202,35 @@ export class SESClientFactory {
     };
   }
 
-  async sendBulkTemplatedEmail(
-    options: BulkTemplatedEmailOptions
-  ): Promise<{ 
+  async sendBulkTemplatedEmail(options: BulkTemplatedEmailOptions): Promise<{
     successful: Array<{ email: string; messageId: string }>;
     failed: Array<{ email: string; error: string }>;
   }> {
     const config = configFactory.getConfig();
     const fromEmail = options.from || config.ses.defaultFromEmail;
-    
+
     if (!fromEmail) {
-      throw new Error('From email is required');
+      throw new Error("From email is required");
     }
 
     const input: SendBulkTemplatedEmailCommandInput = {
       Source: fromEmail,
       Template: options.template,
-      DefaultTemplateData: options.defaultTemplateData ? 
-        JSON.stringify(options.defaultTemplateData) : undefined,
-      Destinations: options.recipients.map(recipient => ({
+      DefaultTemplateData: options.defaultTemplateData
+        ? JSON.stringify(options.defaultTemplateData)
+        : undefined,
+      Destinations: options.recipients.map((recipient) => ({
         Destination: {
           ToAddresses: [recipient.email],
         },
-        ReplacementTemplateData: recipient.templateData ? 
-          JSON.stringify(recipient.templateData) : undefined,
+        ReplacementTemplateData: recipient.templateData
+          ? JSON.stringify(recipient.templateData)
+          : undefined,
         ReplacementTags: this.createTags(recipient.replacementTags),
       })),
       ReplyToAddresses: options.replyTo ? this.normalizeEmails(options.replyTo) : undefined,
-      ConfigurationSetName: options.configurationSet || 
-        config.naming.getSESConfigSetName('default'),
+      ConfigurationSetName:
+        options.configurationSet || config.naming.getSESConfigSetName("default"),
       DefaultTags: this.createTags(options.defaultTags),
     };
 
@@ -238,10 +242,10 @@ export class SESClientFactory {
 
     response.Status?.forEach((status: BulkEmailDestinationStatus, index: number) => {
       const email = options.recipients[index].email;
-      if (status.Status === 'Success' && status.MessageId) {
+      if (status.Status === "Success" && status.MessageId) {
         successful.push({ email, messageId: status.MessageId });
       } else {
-        failed.push({ email, error: status.Error || 'Unknown error' });
+        failed.push({ email, error: status.Error || "Unknown error" });
       }
     });
 
@@ -278,7 +282,7 @@ export class SESClientFactory {
         TemplateName: templateName,
       });
       const response = await this.getClient().send(command);
-      
+
       const tpl = response.Template;
       if (!tpl) {
         return null;
@@ -286,7 +290,7 @@ export class SESClientFactory {
 
       return {
         name: tpl.TemplateName || templateName,
-        subject: tpl.SubjectPart || '',
+        subject: tpl.SubjectPart || "",
         html: tpl.HtmlPart,
         text: tpl.TextPart,
       };
@@ -320,7 +324,7 @@ export class SESClientFactory {
     };
   }
 
-  async listIdentities(type?: 'EmailAddress' | 'Domain'): Promise<string[]> {
+  async listIdentities(type?: "EmailAddress" | "Domain"): Promise<string[]> {
     const command = new ListIdentitiesCommand({
       IdentityType: type,
       MaxItems: 1000,
@@ -330,15 +334,18 @@ export class SESClientFactory {
   }
 
   async getVerificationStatus(
-    identities: string[]
-  ): Promise<Map<string, 'Pending' | 'Success' | 'Failed' | 'TemporaryFailure' | 'NotStarted'>> {
+    identities: string[],
+  ): Promise<Map<string, "Pending" | "Success" | "Failed" | "TemporaryFailure" | "NotStarted">> {
     const command = new GetIdentityVerificationAttributesCommand({
       Identities: identities,
     });
     const response = await this.getClient().send(command);
-    
-    const statusMap = new Map<string, 'Pending' | 'Success' | 'Failed' | 'TemporaryFailure' | 'NotStarted'>();
-    
+
+    const statusMap = new Map<
+      string,
+      "Pending" | "Success" | "Failed" | "TemporaryFailure" | "NotStarted"
+    >();
+
     if (response.VerificationAttributes) {
       // biome-ignore lint/complexity/noForEach: <explanation>
       Object.entries(response.VerificationAttributes).forEach(([identity, attributes]) => {
@@ -346,7 +353,7 @@ export class SESClientFactory {
         statusMap.set(identity, attributes.VerificationStatus as any);
       });
     }
-    
+
     return statusMap;
   }
 

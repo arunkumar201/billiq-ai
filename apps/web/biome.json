@@ -8,7 +8,8 @@
     "rules": {
       "style": {
         "noDefaultExport": "off",
-        "noNonNullAssertion": "off"
+        "noNonNullAssertion": "off",
+        "useNumberNamespace": "off"
       },
       "suspicious": {
         "noImplicitAnyLet": "off",
@@ -19,7 +20,11 @@
         "noSvgWithoutTitle": "off"
       },
       "security": {
-        "noDangerouslySetInnerHtml": "warn"
+        "noDangerouslySetInnerHtml": "off"
+      },
+      "nursery": {
+        "recommended": false,
+        "useConsistentMemberAccessibility": "off"
       }
     }
   }

@@ -2,8 +2,16 @@
   "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
   "extends": ["../../biome.json"],
   "files": {
-    "ignore": ["node_modules", "dist", ".turbo", "prisma/migrations", "generated"]
+    "ignore": [
+      "node_modules",
+      "dist",
+      ".turbo",
+      "prisma/migrations",
+      "generated/**",
+      "prisma/schema.prisma"
+    ]
   },
+
   "linter": {
     "rules": {
       "style": {
@@ -11,6 +19,9 @@
       },
       "correctness": {
         "noUnusedVariables": "warn"
+      },
+      "suspicious": {
+        "useGetterReturn": "off"
       }
     }
   }
