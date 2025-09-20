@@ -1,11 +1,10 @@
 import {
   configFactory,
   s3ClientFactory,
+  S3ClientFactory,
   sesClientFactory,
-  type S3ClientFactory,
-  type SESClientFactory,
-} from '@billiq-ai/aws-clients';
-
+  SESClientFactory,
+} from '@/aws';
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { EnvVars } from '../../config/env';

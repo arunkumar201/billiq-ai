@@ -7,7 +7,7 @@ const prismaPlugin = new PrismaPlugin();
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname, "../../"),
   reactStrictMode: true,
-  transpilePackages: ["@billiq/ui", "@billiq/ai"],
+  transpilePackages: ["@billiq/ui", "@billiq/ai", "@billiq/database"],
   images: {
     domains: ["images.unsplash.com", "randomuser.me"],
     formats: ["image/webp", "image/avif"],

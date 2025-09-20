@@ -1,4 +1,4 @@
-export type Environment = "dev" | "prod" | "staging";
+export type Environment = 'dev' | 'prod' | 'staging';
 
 export interface AWSConfig {
   region: string;
@@ -15,7 +15,7 @@ export interface S3Config {
   defaultBucket?: string;
   publicAccessBlock?: boolean;
   versioning?: boolean;
-  encryption?: "AES256" | "aws:kms";
+  encryption?: 'AES256' | 'aws:kms';
   kmsKeyId?: string;
 }
 

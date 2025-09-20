@@ -18,8 +18,7 @@
   },
   "dependencies": {
     "aws-cdk-lib": "^2.150.0",
-    "constructs": "^10.3.0",
-    "@billiq-ai/aws-clients": "workspace:*"
+    "constructs": "^10.3.0"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",

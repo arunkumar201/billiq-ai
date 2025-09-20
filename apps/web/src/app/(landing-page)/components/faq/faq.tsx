@@ -39,6 +39,7 @@ export function FAQ({
         <div className="space-y-4">
           {faqs.map((faq, index) => (
             <div
+              // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
               key={index}
               className="border border-border rounded-lg bg-card/50 backdrop-blur-sm"
             >

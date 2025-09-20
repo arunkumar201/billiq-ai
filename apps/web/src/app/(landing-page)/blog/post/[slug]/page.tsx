@@ -410,6 +410,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           {/* Article body */}
           <div className="col-span-12 lg:col-span-8">
             <article className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-bold prose-blockquote:border-primary prose-blockquote:not-italic prose-blockquote:font-normal prose-blockquote:text-muted-foreground">
+              {/* biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation> */}
               <div dangerouslySetInnerHTML={{ __html: post.content }} />
             </article>
 

@@ -65,9 +65,7 @@
     "infra:deploy:prod": "turbo run deploy:prod --filter=@billiq-ai/infra",
     "infra:diff": "turbo run diff --filter=@billiq-ai/infra",
     "infra:destroy": "turbo run destroy --filter=@billiq-ai/infra",
-    "infra:bootstrap": "turbo run bootstrap --filter=@billiq-ai/infra",
-    "aws:build": "turbo run build --filter=@billiq-ai/aws-clients",
-    "aws:typecheck": "turbo run typecheck --filter=@billiq-ai/aws-clients"
+    "infra:bootstrap": "turbo run bootstrap --filter=@billiq-ai/infra"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
