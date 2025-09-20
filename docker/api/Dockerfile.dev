@@ -1,7 +1,6 @@
 # ---------- Base Stage for Dependencies ----------
 FROM node:20-alpine AS deps
 
-# Install dumb-init for proper signal handling
 RUN apk add --no-cache dumb-init
 
 # Enable pnpm and configure store
