@@ -7,10 +7,10 @@ export default defineConfig({
   sourcemap: false,
   dts: false, // Disable built-in DTS generation to avoid Prisma issues
   clean: true,
-  external: [],
   treeshake: true,
   splitting: false,
   minify: true,
+  external: ["@prisma/client", "prisma", "../generated/client"],
   bundle: true, // Bundle everything including generated client
   skipNodeModulesBundle: true,
   outDir: "dist",

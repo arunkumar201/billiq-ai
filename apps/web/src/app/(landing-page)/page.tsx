@@ -2,11 +2,13 @@ import { Sparkles } from "@billiq/ui/components/ui/colorful-theme";
 import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { FAQ } from "./components/faq/faq";
-import { type Feature, Features } from "./components/features/features";
+import type { Feature } from "./components/features/features";
 import { BackgroundMaze } from "./components/hero/background-maze";
 import { Hero } from "./components/hero/hero";
 import { Pricing, type PricingTier } from "./components/pricing/pricing";
+import { SocialProof } from "./components/social-proof/social-proof";
 import { type Testimonial, Testimonials } from "./components/testimonials/testimonials";
+import { ToolsComparison } from "./components/tools-comparison/tools-comparison";
 
 const LazyIntegrations = dynamic(
   () => import("./components/integrations").then((mod) => mod.Integrations),
@@ -211,7 +213,7 @@ const stats = [
   { id: "creators", label: "Active Creators", value: "25,000+" },
   { id: "savings", label: "Average Monthly Savings", value: "$327" },
   { id: "content", label: "Content Pieces Created", value: "1.2M+" },
-  { id: "efficiency", label: "Time Saved Daily", value: "3.2 hrs" },
+  { id: "efficiency", label: "Time Saved Daily", value: "3.2hrs" },
 ];
 
 // FAQ data for SEO
@@ -340,6 +342,7 @@ export default function LandingPage() {
               secondaryCta={{
                 text: "Watch 2-Min Demo",
                 href: "/demo",
+                loomUrl: "https://www.loom.com/share/0281766fa2d04bb788eaf19e65135184",
               }}
             />
           </div>
@@ -353,12 +356,14 @@ export default function LandingPage() {
             </div>
           </section>
 
-          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Features
-              title="Replace 5+ AI Subscriptions with One Platform"
-              subtitle="Stop paying for Midjourney, Runway, ElevenLabs, and other tools separately. Get everything you need for professional content creation in one unified studio."
-              features={features}
-            />
+          {/* Social Proof Section */}
+          <div className="w-full">
+            <SocialProof />
+          </div>
+
+          {/* Tools Comparison Section */}
+          <div className="w-full">
+            <ToolsComparison />
           </div>
 
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

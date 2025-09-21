@@ -1,9 +1,12 @@
 "use client";
+import { motion } from "framer-motion";
 import {
   ChartBarStackedIcon,
   MessageSquareDiff,
   MoveDiagonal2Icon,
   SparklesIcon,
+  TrendingUp,
+  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,206 +24,504 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
   const pathname = usePathname();
   const isAuthFormPage = pathname === "/auth/sign-in" || pathname === "/auth/sign-up";
 
+  const getPageContent = () => {
+    if (pathname === "/auth/sign-in") {
+      return {
+        title: "Welcome back",
+        description: "Sign in to your account to continue creating amazing AI content",
+        badge: "Returning Creator",
+      };
+      // biome-ignore lint/style/noUselessElse: <explanation>
+    } else if (pathname === "/auth/sign-up") {
+      return {
+        title: "Join 25,000+ creators",
+        description: "Start creating professional AI content and save $300+ monthly",
+        badge: "New Creator",
+      };
+      // biome-ignore lint/style/noUselessElse: <explanation>
+    } else if (pathname === "/auth/forgot-password") {
+      return {
+        title: "Reset your password",
+        description: "We'll send you a link to reset your password",
+        badge: "Account Recovery",
+      };
+      // biome-ignore lint/style/noUselessElse: <explanation>
+    } else if (pathname === "/auth/verify-email") {
+      return {
+        title: "Verify your email",
+        description: "Check your email for a verification link",
+        badge: "Email Verification",
+      };
+    }
+    return {
+      title: title || "Welcome to BilliqAI",
+      description: description || "Sign in or create an account to get started",
+      badge: "AI Platform",
+    };
+  };
+
+  const pageContent = getPageContent();
+
   const features = [
     {
-      icon: <MessageSquareDiff />,
-      title: "AI-Powered Chatbots",
-      description: "Create conversational agents for documents, web, and custom logic.",
+      icon: <SparklesIcon />,
+      title: "Professional Image Studio",
+      description:
+        "Replace Midjourney & DALL-E subscriptions with high-quality AI image generation.",
     },
     {
       icon: <MoveDiagonal2Icon />,
-      title: "Multi-Source Data Integration",
-      description: "Connect databases, APIs, files, and SaaS apps—no code required.",
+      title: "Video Creation Suite",
+      description: "Skip expensive tools like Runway. Create engaging videos with AI avatars.",
     },
     {
-      icon: <SparklesIcon />,
-      title: "Automated Task Orchestration",
-      description: "Trigger actions, schedule jobs, and automate repetitive tasks.",
+      icon: <MessageSquareDiff />,
+      title: "Voice & Audio Studio",
+      description: "Ditch ElevenLabs. Clone voices and generate speech in 50+ languages.",
     },
     {
       icon: <ChartBarStackedIcon />,
-      title: "Real-Time Analytics",
-      description: "Monitor workflows and chatbots with live dashboards and insights.",
+      title: "Smart Agent Builder",
+      description: "Build custom AI assistants without coding. Automate your workflows.",
     },
   ];
 
   return (
-    <div className="relative min-h-screen flex overflow-hidden bg-gradient-to-br from-gray-50 to-white dark:from-gray-950 dark:to-gray-900">
-      {/* Stylized background */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        {/* Mesh gradient */}
-        <div aria-hidden="true" className="absolute inset-0 dark:opacity-50">
-          <div className="absolute h-[800px] w-[800px] rounded-full bg-gradient-to-br from-indigo-500/20 via-purple-500/5 to-pink-500/10 blur-[120px] -top-60 -left-60 opacity-70 dark:from-indigo-900/40 dark:via-purple-900/20 dark:to-pink-900/30" />
-          <div className="absolute h-[800px] w-[800px] rounded-full bg-gradient-to-br from-blue-500/10 via-sky-500/5 to-cyan-500/15 blur-[120px] top-1/3 -right-60 opacity-70 dark:from-blue-900/30 dark:via-sky-900/20 dark:to-cyan-900/30" />
-          <div className="absolute h-[600px] w-[600px] rounded-full bg-gradient-to-br from-rose-500/5 via-fuchsia-500/10 to-violet-500/20 blur-[120px] bottom-1/4 left-1/4 opacity-70 dark:from-rose-900/20 dark:via-fuchsia-900/30 dark:to-violet-900/40" />
-        </div>
-
-        {/* Subtle patterns for texture */}
-        <div className="absolute inset-0 bg-[url('/topography.svg')] bg-repeat opacity-[0.015] dark:opacity-[0.03]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:80px_80px] opacity-30 dark:opacity-20" />
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 dark:from-slate-950 dark:via-black dark:to-blue-950/20 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 w-full h-full">
+        <motion.div
+          className="absolute top-20 left-0 w-96 h-96 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.1, 1],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{
+            duration: 8,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: "easeInOut",
+          }}
+        />
+        <motion.div
+          className="absolute bottom-10 right-10 w-80 h-80 bg-gradient-to-l from-green-500/10 to-blue-500/10 rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.2, 0.4, 0.2],
+          }}
+          transition={{
+            duration: 6,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: "easeInOut",
+            delay: 2,
+          }}
+        />
+        <motion.div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-r from-purple-500/5 to-pink-500/5 rounded-full blur-3xl"
+          animate={{
+            rotate: [0, 360],
+          }}
+          transition={{
+            duration: 20,
+            repeat: Number.POSITIVE_INFINITY,
+            ease: "linear",
+          }}
+        />
       </div>
 
-      {/* Top navigation */}
-      <header className="absolute top-0 left-0 w-full px-6 py-4 flex items-center justify-between z-50">
-        <>
-          <Link href={"/"}>
-            <BilliqAILogo />
-          </Link>
-          <ThemeToggle />
-        </>
+      <header className="absolute top-0 left-0 right-0 z-50 border-b border-white/20 dark:border-neutral-800/50 bg-white/90 dark:bg-black/90 backdrop-blur-xl shadow-sm">
+        <div className="flex h-20 items-center justify-between px-8">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-8"
+          >
+            <Link href="/" className="flex items-center">
+              <BilliqAILogo />
+            </Link>
+
+            <motion.div
+              className="hidden md:flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <Link
+                href="/"
+                className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
+              >
+                Home
+              </Link>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+              <span className="text-slate-700 dark:text-slate-300 font-medium">
+                {pathname === "/auth/sign-in"
+                  ? "Sign In"
+                  : pathname === "/auth/sign-up"
+                    ? "Sign Up"
+                    : pathname === "/auth/forgot-password"
+                      ? "Reset Password"
+                      : pathname === "/auth/verify-email"
+                        ? "Verify Email"
+                        : "Authentication"}
+              </span>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="flex items-center gap-4"
+          >
+            <ThemeToggle />
+
+            {/* Help button */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <Link
+                href="/support"
+                className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100/50 dark:hover:bg-slate-800/50 rounded-lg transition-all duration-200"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                  />
+                </svg>
+                <span className="hidden sm:inline">Help</span>
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
       </header>
 
-      <div className="flex max-w-full w-[100%] min-h-screen">
-        {/* Left column - Features showcase (responsive) */}
-        <div className="hidden md:flex md:w-[350px] lg:w-[500px] xl:w-[720px] max-w-full bg-gradient-to-br from-gray-50 to-white dark:from-gray-950 dark:to-gray-900 p-8 lg:p-10 flex-col justify-center relative border-r border-gray-100 dark:border-gray-800">
-          <div className="max-w-2xl mx-auto space-y-10">
-            {/* Hero section with enhanced typography */}
-            <div className="space-y-4 mt-5">
-              <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl lg:text-4xl text-gray-900 dark:text-white">
-                AI Workflows & Chatbots{" "}
-                <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 dark:from-blue-400 dark:via-purple-400 dark:to-indigo-400">
-                  reimagined
-                </span>
-              </h1>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100/80 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium mb-6 backdrop-blur-sm border border-blue-200/50 dark:border-blue-800/50">
-                <SparklesIcon className="w-4 h-4" />
-                Unified Automation & AI Platform
-              </div>
-              <p className="text-lg md:text-lg text-gray-700 dark:text-gray-200 max-w-md leading-relaxed">
-                Automate business processes, build intelligent chatbots, and connect your data—all
-                in one scalable platform.
-              </p>
-            </div>
-
-            {/* Enhanced feature cards */}
-            <div className="space-y-4">
-              {features.map((feature) => (
-                <div
-                  key={feature.title}
-                  className="group rounded-xl bg-white dark:bg-gray-900 p-6 hover:shadow-[0_0_30px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.04)] transition-all duration-300 border border-gray-100/80 dark:border-gray-800/80"
-                >
-                  <div className="flex gap-5 items-start">
-                    <div className="rounded-lg p-3 text-white w-12 h-12 flex-shrink-0 flex items-center justify-center bg-gradient-to-br from-blue-500 to-indigo-600 group-hover:scale-110 transition-all duration-300 shadow-md">
-                      {feature.icon}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-gray-900 dark:text-white text-lg">
-                        {feature.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-                        {feature.description}
-                      </p>
-                    </div>
-                  </div>
+      <div className="flex min-h-screen pt-10 relative z-10">
+        <motion.div
+          className="hidden w-3/6 flex-col justify-between bg-gradient-to-br from-slate-50/50 via-white/30 to-blue-50/50 dark:from-slate-950/50 dark:via-black/30 dark:to-blue-950/50 backdrop-blur-sm p-16 lg:flex border-r border-white/20 dark:border-neutral-800/50"
+          initial={{ opacity: 0, x: -50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <div className="flex flex-col justify-center flex-1 -mt-4">
+            <div className="max-w-lg">
+              <motion.div
+                className="mb-0 -mt-5"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+              >
+                <div className="inline-flex items-center rounded-full border border-blue-200/50 dark:border-blue-800/50 bg-gradient-to-r from-blue-50/80 to-purple-50/80 dark:from-blue-950/50 dark:to-purple-950/50 backdrop-blur-sm px-4 py-2 text-sm font-medium shadow-lg">
+                  <motion.div
+                    className="mr-2 h-2 w-2 rounded-full bg-green-500"
+                    animate={{ scale: [1, 1.2, 1] }}
+                    transition={{
+                      duration: 2,
+                      repeat: Number.POSITIVE_INFINITY,
+                    }}
+                  />
+                  <SparklesIcon className="mr-2 h-3 w-3 text-blue-600 dark:text-blue-400" />
+                  {pageContent.badge}
                 </div>
-              ))}
+              </motion.div>
 
-              {/* Enhanced bonus feature card */}
-              <div className="group rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-950/40 dark:to-indigo-950/30 p-6 hover:shadow-[0_0_30px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-300 border border-blue-100/80 dark:border-blue-900/20">
-                <div className="flex gap-5 items-start">
-                  <div className="rounded-lg p-3 text-white w-12 h-12 flex-shrink-0 flex items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-600 group-hover:scale-110 transition-all duration-300 shadow-md">
-                    <SparklesIcon />
+              {/* Hero content with staggered animation */}
+              <motion.h1
+                className="mb-8 text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+              >
+                Create powerful
+                <br />
+                <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-800 bg-clip-text text-transparent">
+                  AI content
+                </span>
+                <br />
+                in one platform
+              </motion.h1>
+
+              <motion.p
+                className="mb-10 text-xl leading-relaxed text-slate-600 dark:text-slate-300"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.5 }}
+              >
+                Replace multiple AI subscriptions with one unified platform. Create images, videos,
+                voice content, and intelligent agents with professional quality.
+              </motion.p>
+
+              {/* Key benefits section */}
+              <motion.div
+                className="mb-10 grid grid-cols-2 gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+              >
+                <div className="flex items-center gap-3 p-3 bg-white/40 dark:bg-black/20 rounded-xl border border-white/30 dark:border-slate-700/30">
+                  <div className="w-8 h-8 bg-green-500 rounded-lg flex items-center justify-center">
+                    <span className="text-white font-bold text-sm">$</span>
                   </div>
                   <div>
-                    <h3 className="font-bold text-gray-900 dark:text-white text-lg">
-                      AI-Powered Analysis
-                    </h3>
-                    <p className="mt-2 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-                      Get powerful insights from your conversations with advanced analytics and
-                      trend detection.
-                    </p>
+                    <div className="font-semibold text-slate-900 dark:text-white text-sm">
+                      Save $300+
+                    </div>
+                    <div className="text-xs text-slate-600 dark:text-slate-400">per month</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-white/40 dark:bg-black/20 rounded-xl border border-white/30 dark:border-slate-700/30">
+                  <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                    <Zap className="h-4 w-4 text-white" />
+                  </div>
+                  <div>
+                    <div className="font-semibold text-slate-900 dark:text-white text-sm">
+                      3x Faster
+                    </div>
+                    <div className="text-xs text-slate-600 dark:text-slate-400">creation</div>
+                  </div>
+                </div>
+              </motion.div>
+
+              <motion.div
+                className="space-y-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.7 }}
+              >
+                {features.slice(0, 3).map((feature, index) => (
+                  <motion.div
+                    key={feature.title}
+                    className="flex items-center gap-3 group cursor-pointer"
+                    whileHover={{ x: 5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950/50 dark:to-blue-900/50 border border-blue-200/50 dark:border-blue-800/50 group-hover:shadow-lg transition-all duration-300">
+                      <div className="h-5 w-5 text-blue-600 dark:text-blue-400">{feature.icon}</div>
+                    </div>
+                    <span className="font-medium text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                      {feature.title}
+                    </span>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </div>
+          </div>
+
+          {/* Enhanced bottom stats */}
+          <motion.div
+            className="border-t border-white/20 dark:border-neutral-800/50 pt-8"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 1.1 }}
+          >
+            <div className="flex items-center gap-4">
+              <div className="flex -space-x-2">
+                <motion.div
+                  className="h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 border-2 border-white dark:border-black"
+                  whileHover={{ scale: 1.1, zIndex: 10 }}
+                />
+                <motion.div
+                  className="h-8 w-8 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 border-2 border-white dark:border-black"
+                  whileHover={{ scale: 1.1, zIndex: 10 }}
+                />
+                <motion.div
+                  className="h-8 w-8 rounded-full bg-gradient-to-br from-green-500 to-teal-600 border-2 border-white dark:border-black"
+                  whileHover={{ scale: 1.1, zIndex: 10 }}
+                />
+              </div>
+              <div className="text-sm text-slate-600 dark:text-slate-400">
+                <div className="flex items-center gap-2">
+                  <span>Trusted by 25,000+ creators</span>
+                  <div className="flex items-center gap-1">
+                    <TrendingUp className="h-3 w-3 text-green-500" />
+                    <span className="text-green-600 dark:text-green-400 font-semibold text-xs">
+                      +127% growth
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        {/* Right column - Auth forms (wider) */}
-        <div className="flex-1 md:w-3/5 lg:w-2/3 flex flex-col items-center justify-center p-4 sm:p-8 md:p-10 lg:p-16">
-          <div className="w-full max-w-xl mx-auto pt-16 md:pt-0">
-            {/* Auth Tabs or Title based on page */}
-            {isAuthFormPage ? (
-              <div className="mb-8">
-                <h2 className="text-3xl font-bold tracking-tight text-center text-gray-900 dark:text-white mb-2">
-                  {title}
-                </h2>
-                {description && (
-                  <p className="text-center text-gray-600 dark:text-gray-400 text-lg">
-                    {description}
-                  </p>
+        <motion.div
+          className="flex w-full flex-col justify-center px-8 py-16 lg:w-2/5 lg:px-16 bg-white/50 dark:bg-black/30 backdrop-blur-sm min-h-screen lg:min-h-0"
+          initial={{ opacity: 0, x: 50 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+        >
+          <div className="mx-auto w-full max-w-md">
+            {/* Mobile brand badge - only visible on mobile */}
+            <motion.div
+              className="mb-8 lg:hidden"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div className="inline-flex items-center rounded-full border border-blue-200/50 dark:border-blue-800/50 bg-gradient-to-r from-blue-50/80 to-purple-50/80 dark:from-blue-950/50 dark:to-purple-950/50 backdrop-blur-sm px-4 py-2 text-sm font-medium shadow-lg">
+                <motion.div
+                  className="mr-2 h-2 w-2 rounded-full bg-green-500"
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
+                />
+                <SparklesIcon className="mr-2 h-3 w-3 text-blue-600 dark:text-blue-400" />
+                {pageContent.badge}
+              </div>
+            </motion.div>
+
+            {/* Form header with enhanced typography */}
+            <motion.div
+              className="mb-10"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
+              <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
+                {pageContent.title}
+              </h1>
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                {pageContent.description}
+              </p>
+
+              {/* Mobile feature highlights - only visible on mobile */}
+              <div className="lg:hidden flex flex-wrap gap-2 mb-6">
+                <div className="flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20 rounded-full border border-green-200/50 dark:border-green-800/50">
+                  <div className="w-4 h-4 bg-green-500 rounded-full flex items-center justify-center">
+                    <span className="text-white font-bold text-xs">$</span>
+                  </div>
+                  <span className="text-green-700 dark:text-green-300 font-medium text-xs">
+                    Save $300+/month
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-1.5 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-full border border-blue-200/50 dark:border-blue-800/50">
+                  <Zap className="h-3 w-3 text-blue-600 dark:text-blue-400" />
+                  <span className="text-blue-700 dark:text-blue-300 font-medium text-xs">
+                    3x faster
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Form with animation */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
+              {children}
+            </motion.div>
+
+            {/* Account links with enhanced styling */}
+            <motion.div
+              className="mt-8 text-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              {pathname === "/auth/sign-in" && (
+                <div className="text-slate-600 dark:text-slate-400">
+                  <span>Don't have an account? </span>
+                  <Link
+                    href="/auth/sign-up"
+                    className="font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors underline underline-offset-4 decoration-blue-600/30 hover:decoration-blue-600/60"
+                  >
+                    Sign up
+                  </Link>
+                </div>
+              )}
+
+              {pathname === "/auth/sign-up" && (
+                <div className="text-slate-600 dark:text-slate-400">
+                  <span>Already have an account? </span>
+                  <Link
+                    href="/auth/sign-in"
+                    className="font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors underline underline-offset-4 decoration-blue-600/30 hover:decoration-blue-600/60"
+                  >
+                    Sign in
+                  </Link>
+                </div>
+              )}
+            </motion.div>
+
+            {/* Enhanced navigation section */}
+            <motion.div
+              className="mt-8 space-y-4"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 1.0 }}
+            >
+              {/* Navigation links based on current page */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-sm">
+                {pathname === "/auth/forgot-password" && (
+                  <Link
+                    href="/auth/sign-in"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100/50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors font-medium"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                    Back to sign in
+                  </Link>
                 )}
-                {/* <div className="mt-2">
-									<AuthTabs />
-								</div> */}
-              </div>
-            ) : (
-              <div className="mb-3 text-center">
-                <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">
-                  {title}
-                </h2>
-                {description && (
-                  <p className="text-gray-600 dark:text-gray-400 mt-2 text-lg">{description}</p>
+
+                {pathname === "/auth/verify-email" && (
+                  <Link
+                    href="/auth/sign-in"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-100/50 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors font-medium"
+                  >
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M15 19l-7-7 7-7"
+                      />
+                    </svg>
+                    Back to sign in
+                  </Link>
                 )}
               </div>
-            )}
 
-            {/* Auth form container - wider and more prominent */}
-            <div className="relative rounded-xl overflow-hidden backdrop-blur-lg">
-              {/* Enhanced glass morphism effect */}
-              <div className="absolute inset-0 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border border-gray-100/70 dark:border-gray-800/70 shadow-[0_15px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_15px_50px_rgba(0,0,0,0.25)]" />
-
-              {/* Content with more padding */}
-              <div className="relative p-8 sm:p-10">
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-50/10 via-transparent to-indigo-50/10 dark:from-blue-900/5 dark:via-transparent dark:to-indigo-900/5 pointer-events-none" />
-                <div className="relative">{children}</div>
-              </div>
-            </div>
-
-            {/* Account links */}
-            {pathname === "/auth/sign-in" && (
-              <div className="mt-2 text-center">
-                <span className="text-gray-600 dark:text-gray-400">Don't have an account? </span>
+              {/* Additional footer links */}
+              <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-200/50 dark:border-slate-700/50">
                 <Link
-                  href="/auth/sign-up"
-                  className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
+                  href="/privacy"
+                  className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
                 >
-                  Create an account
+                  Privacy Policy
+                </Link>
+                <Link
+                  href="/terms"
+                  className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
+                >
+                  Terms of Service
+                </Link>
+                <Link
+                  href="/security"
+                  className="hover:text-slate-700 dark:hover:text-slate-300 transition-colors"
+                >
+                  Security
                 </Link>
               </div>
-            )}
-
-            {pathname === "/auth/sign-up" && (
-              <div className="mt-2 text-center">
-                <span className="text-gray-600 dark:text-gray-400">Already have an account? </span>
-                <Link
-                  href="/auth/sign-in"
-                  className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
-                >
-                  Sign in
-                </Link>
-              </div>
-            )}
-
-            {/* Help/support */}
-            <div className="mt-10 text-center">
-              <div className="inline-flex items-center justify-center gap-2 py-2 px-4 rounded-full text-sm bg-white/80 dark:bg-gray-800/60 text-gray-700 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-800/80 transition-all duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.04)] dark:shadow-[0_2px_8px_rgba(0,0,0,0.3)] backdrop-blur-sm border border-gray-100/90 dark:border-gray-800/60">
-                <span>Need help?</span>
-                <Link
-                  href="/support"
-                  className="font-medium text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 transition-colors"
-                >
-                  Contact support
-                </Link>
-              </div>
-            </div>
+            </motion.div>
           </div>
-
-          {/* Footer */}
-          <div className="absolute bottom-4 text-center w-full text-xs text-gray-500 dark:text-gray-500">
-            © {new Date().getFullYear()} BilliqAI. All rights reserved.
-          </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

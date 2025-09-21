@@ -133,10 +133,19 @@ export function SignInForm() {
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       {serverError && (
-        <div className="rounded-md bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
-          {serverError}
+        <div className="rounded-xl bg-red-50/80 backdrop-blur-sm border border-red-200/60 p-4 text-sm text-red-700 dark:bg-red-950/50 dark:border-red-800/60 dark:text-red-400">
+          <div className="flex items-center gap-2">
+            <svg className="h-4 w-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fillRule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                clipRule="evenodd"
+              />
+            </svg>
+            <span>{serverError}</span>
+          </div>
         </div>
       )}
       <AuthProviders
@@ -145,7 +154,7 @@ export function SignInForm() {
         }}
         disabled={isLoading}
       />
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-300">
             Email

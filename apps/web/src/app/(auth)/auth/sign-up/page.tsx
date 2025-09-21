@@ -1,4 +1,3 @@
-import { AuthHeader } from "@/components/auth/auth-header";
 import { SignUpForm } from "@/components/auth/sign-up-form";
 import { auth } from "@/lib/auth";
 import type { Metadata } from "next";
@@ -23,13 +22,5 @@ export default async function SignUp() {
   if (session) {
     redirect("/dashboard");
   }
-  return (
-    <>
-      <AuthHeader
-        title="Create an account"
-        description="Sign up to start building AI-powered chatbots"
-      />
-      <SignUpForm />
-    </>
-  );
+  return <SignUpForm />;
 }

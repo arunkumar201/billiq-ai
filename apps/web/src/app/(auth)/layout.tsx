@@ -20,10 +20,7 @@ export default async function AuthRootLayout({ children }: AuthRootLayoutProps) 
     redirect("/dashboard");
   }
   return (
-    <AuthLayout
-      title="Welcome to BillIQ AI"
-      description="Sign in or create an account to get started"
-    >
+    <AuthLayout title="" description="">
       {children}
     </AuthLayout>
   );

@@ -134,57 +134,84 @@ export function ForgotPasswordForm() {
 
   if (isSuccess || searchParams.get("emailSent") === "true") {
     return (
-      <div className="space-y-4">
-        <div className="rounded-md bg-green-50 p-4 text-sm text-green-600 dark:bg-green-950/50 dark:text-green-400">
-          <p>Password reset link has been sent to your email address.</p>
-          <p className="mt-2">
-            Please check your inbox and follow the instructions to reset your password.
-          </p>
+      <div className="space-y-6">
+        <div className="rounded-xl bg-green-50/80 backdrop-blur-sm border border-green-200/60 p-6 text-green-700 dark:bg-green-950/50 dark:border-green-800/60 dark:text-green-400">
+          <div className="flex items-start gap-4">
+            <div className="flex-shrink-0">
+              <svg
+                className="h-6 w-6 text-green-600 dark:text-green-400"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-semibold text-base">Reset link sent!</h3>
+              <p className="text-sm">Password reset link has been sent to your email address.</p>
+              <p className="text-sm">
+                Please check your inbox and follow the instructions to reset your password.
+              </p>
+            </div>
+          </div>
         </div>
-        <Link
-          href="/auth/sign-in"
-          className="mt-4 inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to sign in
-        </Link>
       </div>
     );
   }
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-semibold text-gray-900 dark:text-white">Forgot password?</h1>
-        <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          Enter your email address and we'll send you a link to reset your password.
-        </p>
-      </div>
-
       {serverError && (
-        <div className="rounded-md bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/50 dark:text-red-400">
-          {serverError}
+        <div className="rounded-xl bg-red-50/80 backdrop-blur-sm border border-red-200/60 p-4 text-sm text-red-700 dark:bg-red-950/50 dark:border-red-800/60 dark:text-red-400">
+          <div className="flex items-center gap-3">
+            <svg className="h-5 w-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                fillRule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                clipRule="evenodd"
+              />
+            </svg>
+            <span>{serverError}</span>
+          </div>
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-300">
-            Email
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <div className="space-y-3">
+          <Label
+            htmlFor="email"
+            className="text-sm font-semibold text-slate-700 dark:text-slate-300"
+          >
+            Email address
           </Label>
           <Input
             id="email"
             type="email"
-            placeholder="name@example.com"
+            placeholder="Enter your email address"
             autoComplete="email"
             disabled={isLoading || isMagicLinkLoading}
             {...register("email")}
-            className={`h-11 w-full rounded-lg border-gray-300 bg-white/50 backdrop-blur-sm dark:bg-gray-800/30 dark:border-gray-700 dark:text-white dark:placeholder:text-gray-500 ${
-              errors.email ? "border-red-500 ring-red-500 dark:border-red-800" : ""
+            className={`h-12 w-full rounded-xl border-slate-300 bg-white/70 backdrop-blur-sm dark:bg-slate-800/50 dark:border-slate-600 dark:text-white dark:placeholder:text-slate-400 text-base focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 ${
+              errors.email ? "border-red-500 ring-red-500 dark:border-red-400" : ""
             }`}
           />
           {errors.email && (
-            <p className="text-xs text-red-500 dark:text-red-400">{errors.email.message}</p>
+            <p className="text-sm text-red-500 dark:text-red-400 flex items-center gap-2">
+              <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path
+                  fillRule="evenodd"
+                  d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              {errors.email.message}
+            </p>
           )}
         </div>
 
@@ -206,24 +233,45 @@ export function ForgotPasswordForm() {
           />
         </div>
 
-        <div className="pt-2">
+        <div className="pt-4">
           <Button
             type="submit"
-            className="mt-2 w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2.5 text-base font-medium hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-70 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-200 shadow-md hover:shadow-lg"
+            className="w-full h-14 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-base font-semibold hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 dark:from-blue-600 dark:to-indigo-600 dark:hover:from-blue-700 dark:hover:to-indigo-700 dark:focus:ring-blue-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-[1.02] active:scale-[0.98]"
             disabled={isLoading || isMagicLinkLoading || !turnstileToken}
           >
-            {isLoading ? "Sending reset link..." : "Send reset link"}
+            {isLoading ? (
+              <div className="flex items-center justify-center gap-3">
+                <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                  <circle
+                    className="opacity-25"
+                    cx="12"
+                    cy="12"
+                    r="10"
+                    stroke="currentColor"
+                    strokeWidth="4"
+                  />
+                  <path
+                    className="opacity-75"
+                    fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  />
+                </svg>
+                Sending reset link...
+              </div>
+            ) : (
+              "Send reset link"
+            )}
           </Button>
         </div>
       </form>
       {/* Sign in With Magic Link */}
-      <div className="mt-5">
-        <div className="relative mb-4">
+      <div className="mt-8">
+        <div className="relative mb-6">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-300 dark:border-gray-700" />
+            <div className="w-full border-t border-slate-300 dark:border-slate-600" />
           </div>
           <div className="relative flex justify-center text-sm">
-            <span className="bg-white px-2 text-gray-500 dark:bg-gray-900 dark:text-gray-400">
+            <span className="bg-white/80 dark:bg-black/80 backdrop-blur-sm px-4 py-1 text-slate-500 dark:text-slate-400 rounded-full">
               Or continue with
             </span>
           </div>
@@ -232,22 +280,33 @@ export function ForgotPasswordForm() {
           onClick={handleMagicLink}
           variant="outline"
           disabled={isMagicLinkLoading || isLoading || !turnstileToken}
-          className="w-full h-12 rounded-lg border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800/30 dark:text-gray-300 dark:hover:bg-gray-800/50 transition-colors duration-200 flex items-center justify-center gap-2 disabled:opacity-70"
+          className="w-full h-14 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white/70 dark:bg-slate-800/50 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 hover:border-blue-300 dark:hover:border-blue-600 transition-all duration-300 flex items-center justify-center gap-3 disabled:opacity-50 backdrop-blur-sm shadow-sm hover:shadow-md transform hover:scale-[1.02] active:scale-[0.98]"
           aria-label="Sign in with magic link"
         >
           <MailIcon className="h-5 w-5" />
-          {isMagicLinkLoading ? "Sending magic link..." : "Sign in with magic link"}
+          {isMagicLinkLoading ? (
+            <div className="flex items-center gap-3">
+              <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
+              </svg>
+              Sending magic link...
+            </div>
+          ) : (
+            "Sign in with magic link"
+          )}
         </Button>
-      </div>
-
-      <div className="mt-5 text-center text-sm text-gray-600 dark:text-gray-400">
-        <Link
-          href="/auth/sign-in"
-          className="inline-flex items-center font-medium text-blue-600 hover:text-blue-500 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to sign in
-        </Link>
       </div>
     </div>
   );
