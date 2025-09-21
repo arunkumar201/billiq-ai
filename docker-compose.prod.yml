@@ -1,10 +1,28 @@
 version: '3.8'
 
 services:
-  billiq-api:
+  migrate:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: [
+        "sh", "-c", 
+        "corepack enable && corepack prepare pnpm@9.14.1 --activate && cd packages/database && npx prisma migrate deploy || npx prisma db push --skip-generate"
+      ]
+    env_file:
+      - .env.prod
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  billiq-api-prod:
     build:
       context: .
-      dockerfile: docker/api/Dockerfile.production
+      dockerfile: docker/api/Dockerfile.prod
       target: production
     image: billiq-api-prod:latest
     ports:
@@ -20,17 +38,20 @@ services:
       - LOG_FORMAT=json
       - METRICS_ENABLED=true
       - OBSERVABILITY_ENABLED=true
-      - DATABASE_URL=postgresql://user:password@postgres:5432/billiq
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
-      - REDIS_CLUSTER_ENABLED=false
-      - CORS_ENABLED=true
-      - HELMET_ENABLED=true
-      - WEB_URL=https://billiq.ai
-      - ALLOWED_ORIGINS=https://billiq.ai,https://www.billiq.ai
+      - DATABASE_URL=${DATABASE_URL}
+      - POSTGRES_HOST=${POSTGRES_HOST}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
+      - ENVIRONMENT=prod
+      - REDIS_CLUSTER_NODES=${REDIS_CLUSTER_NODES}
+      - REDIS_CLUSTER_RETRY_ATTEMPTS=${REDIS_CLUSTER_RETRY_ATTEMPTS}
+      - REDIS_CLUSTER_RETRY_DELAY=${REDIS_CLUSTER_RETRY_DELAY}
+      - REDIS_CLUSTER_MAX_REDIRECTIONS=${REDIS_CLUSTER_MAX_REDIRECTIONS}
+      - REDIS_CLUSTER_ENABLE_READY_CHECK=${REDIS_CLUSTER_ENABLE_READY_CHECK}
+      - REDIS_CLUSTER_SCALE_READS=${REDIS_CLUSTER_SCALE_READS}
     volumes:
-      - ./apps/api/logs:/app/logs
-      - ./apps/api/observability/logs:/app/observability/logs
+      - app_logs_prod:/var/log/app
+      - app_logs_prod:/app/logs
     restart: unless-stopped
     depends_on:
       postgres:
@@ -41,19 +62,24 @@ services:
       resources:
         limits:
           cpus: '2.0'
-          memory: 2G
+          memory: 4G
         reservations:
           cpus: '0.5'
-          memory: 512M
+          memory: 1G
 
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT}:6379"
+    env_file:
+      - .env.prod
+    environment:
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
     volumes:
-      - redis_data:/data
+      - redis_data_prod:/data
     restart: unless-stopped
-    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    command: redis-server --appendonly yes --maxmemory 256mb
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -71,18 +97,19 @@ services:
   postgres:
     image: postgres:15-alpine
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT}:5432"
+    env_file:
+      - .env.prod
     environment:
-      - POSTGRES_DB=billiq
-      - POSTGRES_USER=user
-      - POSTGRES_PASSWORD=password
-      - POSTGRES_INITDB_ARGS=--auth-host=scram-sha-256
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data_prod:/var/lib/postgresql/data
       - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user -d billiq"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -96,14 +123,14 @@ services:
           memory: 256M
 
   # Observability Stack
-  prometheus:
+  prometheus-prod:
     image: prom/prometheus:latest
     ports:
       - "9090:9090"
     volumes:
       - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./observability/prometheus/rules:/etc/prometheus/rules:ro
-      - prometheus_data:/prometheus
+      - prometheus_data_prod:/prometheus
     environment:
       - ENVIRONMENT=prod
     command:
@@ -125,8 +152,10 @@ services:
       - grafana_data:/var/lib/grafana
       - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    env_file:
+      - .env.prod
     environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD}
       - GF_USERS_ALLOW_SIGN_UP=false
       - GF_INSTALL_PLUGINS=grafana-piechart-panel
     restart: unless-stopped
@@ -147,19 +176,20 @@ services:
       - observability
 
 volumes:
-  redis_data:
+  redis_data_prod:
     driver: local
-  postgres_data:
+  postgres_data_prod:
     driver: local
-  prometheus_data:
+  prometheus_data_prod:
     driver: local
   grafana_data:
     driver: local
   jaeger_data:
     driver: local
-  app_logs:
+  app_logs_prod:
     driver: local
-
+  migrate_logs_prod:
+    driver: local
 networks:
   default:
     driver: bridge

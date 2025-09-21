@@ -358,7 +358,7 @@ export default function StatusPage() {
           <h2 className="text-2xl font-bold mb-6">System Components</h2>
 
           <div className="space-y-6">
-            {systemStatus.systems.map((system, idx) => (
+            {systemStatus.systems.map((system, _idx) => (
               <div key={system.name} className="border border-border rounded-xl overflow-hidden">
                 <div className="p-4 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-card">
                   <div className="flex items-center gap-3">
@@ -383,7 +383,7 @@ export default function StatusPage() {
                 </div>
 
                 <div className="divide-y divide-border">
-                  {system.components.map((component, compIdx) => (
+                  {system.components.map((component, _compIdx) => (
                     <div
                       key={`${system.name}-${component.name}`}
                       className="p-4 flex justify-between items-center bg-card/50"
@@ -420,7 +420,7 @@ export default function StatusPage() {
             <div className="space-y-4">
               {systemStatus.incidents
                 .filter((incident) => incident.status !== "resolved")
-                .map((incident, idx) => (
+                .map((incident, _idx) => (
                   <div
                     key={incident.id}
                     className="border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 rounded-xl overflow-hidden"
@@ -440,7 +440,7 @@ export default function StatusPage() {
                     <div className="p-4 md:p-6">
                       <h4 className="text-sm font-medium text-muted-foreground mb-4">Updates</h4>
                       <div className="space-y-4">
-                        {incident.updates.map((update, updateIdx) => (
+                        {incident.updates.map((update, _updateIdx) => (
                           <div key={`${incident.id}-${update.time}`} className="flex gap-3">
                             <div className="mt-0.5">{getIncidentStatusIcon(update.status)}</div>
                             <div>
@@ -464,7 +464,7 @@ export default function StatusPage() {
           <div className="space-y-4">
             {systemStatus.incidents
               .filter((incident) => incident.status === "resolved")
-              .map((incident, idx) => (
+              .map((incident, _idx) => (
                 <div
                   key={incident.id}
                   className="border border-border rounded-xl overflow-hidden bg-card"
@@ -497,7 +497,7 @@ export default function StatusPage() {
             <h2 className="text-2xl font-bold mb-6">Scheduled Maintenance</h2>
 
             <div className="space-y-4">
-              {systemStatus.maintenance.map((maintenance, idx) => (
+              {systemStatus.maintenance.map((maintenance, _idx) => (
                 <div
                   key={maintenance.id}
                   className="border border-blue-200 dark:border-blue-800 bg-blue-50 dark:bg-blue-900/20 rounded-xl overflow-hidden"

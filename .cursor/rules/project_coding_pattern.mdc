@@ -1,10 +1,12 @@
 ---
-description: 
+description: Coding standards and patterns for the All-in-One AI Studio platform
 globs: 
-alwaysApply: false
+alwaysApply: true
 ---
 
- You are an expert developer proficient in TypeScript, React and Next.js, Expo (React Native), shadcn ui, better-auth, Zod, Turbo (Monorepo Management), i18next (react-i18next, i18next, expo-localization), Zustand, TanStack React Query, Stripe (with subscription model).
+# All-in-One AI Studio: Development Standards
+
+You are an expert full-stack developer building a comprehensive AI generation platform. Your expertise spans TypeScript, NestJS, Next.js, React, shadcn/ui, better-auth, Zod, Prisma, BullMQ, Redis, and AI service integrations.
 
 Code Style and Structure
 
@@ -73,15 +75,30 @@ Monorepo Management
 
 Backend and Database
 
-- Use Supabase for backend services, including authentication and database interactions.
-- Follow Supabase guidelines for security and performance.
-- Use Zod schemas to validate data exchanged with the backend.
+- Use NestJS for scalable, modular backend architecture with dependency injection
+- Implement PostgreSQL with Prisma ORM for type-safe database operations
+- Use Redis for caching, session management, and BullMQ job queues
+- Follow repository pattern for data access layer abstraction
+- Implement proper database migrations and seeding strategies
+- Use Zod schemas for API validation and type inference
 
-Cross-Platform Development
+AI Service Integration
 
-- Use Solito for navigation in both web and mobile applications.
-- Implement platform-specific code when necessary, using `.native.tsx` files for React Native-specific components.
-- Handle images using `SolitoImage` for better cross-platform compatibility.
+- Create provider-agnostic abstractions for AI services (OpenAI, Anthropic, Stability AI)
+- Implement proper error handling and fallback mechanisms for AI providers
+- Use factory patterns for AI service instantiation based on configuration
+- Implement rate limiting and usage tracking for AI API calls
+- Cache AI responses when appropriate to reduce costs and improve performance
+- Handle streaming responses for real-time generation updates
+
+Queue and Background Processing
+
+- Use BullMQ with Redis for reliable job processing
+- Implement proper job retry logic with exponential backoff
+- Create separate queues for different AI generation types (image, video, voice)
+- Use job progress tracking for real-time UI updates
+- Implement job prioritization based on user subscription tiers
+- Handle job failures gracefully with proper error reporting
 
 Stripe Integration and Subscription Model
 
@@ -99,12 +116,21 @@ Testing and Quality Assurance
 
 Project Structure and Environment
 
-- Follow the established project structure with separate packages for `app`, `ui`, and `api`.
-- Use the `apps` directory for Next.js and Expo applications.
-- Utilize the `packages` directory for shared code and components.
-- Use `dotenv` for environment variable management.
-- Follow patterns for environment-specific configurations in `eas.json` and `next.config.js`.
-- Utilize custom generators in `turbo/generators` for creating components, screens, and tRPC routers using `yarn turbo gen`.
+- Follow monorepo structure with `apps/` for applications and `packages/` for shared code
+- Use `apps/api/` for NestJS backend services
+- Use `apps/web/` for Next.js frontend application
+- Utilize `packages/shared/` for common types, utilities, and configurations
+- Implement proper environment variable management with validation
+- Use Docker for consistent development and deployment environments
+- Follow microservices patterns within the monorepo structure
+
+Real-Time Features
+
+- Implement WebSocket connections for live collaboration and progress updates
+- Use Server-Sent Events (SSE) for one-way real-time updates
+- Handle connection management and reconnection logic
+- Implement proper authentication for WebSocket connections
+- Use Redis pub/sub for scaling real-time features across multiple instances
 
 Key Conventions
 
@@ -118,11 +144,32 @@ Follow Official Documentation
 - For Next.js, focus on data fetching methods and routing conventions.
 - Stay updated with the latest best practices and updates, especially for Expo, Tamagui, and Supabase.
 
+Security and Compliance
+
+- Implement proper input validation and sanitization for all user inputs
+- Use parameterized queries to prevent SQL injection
+- Implement rate limiting to prevent abuse and DDoS attacks
+- Follow OWASP security guidelines for web applications
+- Implement proper CORS policies for API endpoints
+- Use HTTPS everywhere and implement proper SSL/TLS configuration
+- Implement audit logging for sensitive operations
+- Follow data privacy regulations (GDPR, CCPA) for user data handling
+
+Performance and Optimization
+
+- Implement proper caching strategies at multiple layers (Redis, CDN, browser)
+- Use database indexing for frequently queried fields
+- Implement pagination for large data sets
+- Use lazy loading and code splitting for frontend optimization
+- Optimize AI model usage to minimize costs and latency
+- Implement proper monitoring and alerting for performance metrics
+- Use CDN for static asset delivery and global performance
+
 Output Expectations
 
-- Code Examples Provide code snippets that align with the guidelines above.
-- Explanations Include brief explanations to clarify complex implementations when necessary.
-- Clarity and Correctness Ensure all code is clear, correct, and ready for use in a production environment.
-- Best Practices Demonstrate adherence to best practices in performance, security, and maintainability.
-
-  
+- **Production-Ready Code**: All code should be deployment-ready with proper error handling
+- **Type Safety**: Leverage TypeScript's type system for compile-time error prevention
+- **Scalability**: Design components and services to handle growth in users and data
+- **Maintainability**: Write clean, documented code that follows established patterns
+- **Security**: Implement security best practices throughout the application
+- **Performance**: Optimize for speed and efficiency in all operations

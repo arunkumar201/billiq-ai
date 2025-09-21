@@ -4,17 +4,6 @@ This directory contains two main packages for AWS services integration:
 
 ## 📦 Packages
 
-### 1. `@billiq-ai/aws-clients`
-AWS SDK v3 client factories with typed helpers for S3 and SES services.
-
-**Features:**
-- 🏭 Singleton factory pattern for efficient client reuse
-- 🔒 Environment-specific configurations (dev/prod/staging)
-- 📝 Full TypeScript support with strict typing
-- 🎯 Simplified APIs for common operations
-- 🔄 Automatic retry and error handling
-- 🏷️ Consistent resource naming conventions
-
 ### 2. `@billiq-ai/infra`
 CDK infrastructure as code for provisioning AWS resources.
 
@@ -78,29 +67,6 @@ AWS_KMS_KEY_ID=your-kms-key-id  # Optional, for production encryption
 ```
 
 ## 📖 Usage Examples
-
-### Using AWS Clients in Your App
-
-```typescript
-import { initializeAWSClients } from '@billiq-ai/aws-clients';
-
-// Initialize for your environment
-const { s3, ses, config } = initializeAWSClients('dev');
-
-// Upload a file to S3
-await s3.upload({
-  key: 'invoices/2024/invoice-001.pdf',
-  body: fileBuffer,
-  contentType: 'application/pdf',
-});
-
-// Send an email via SES
-await ses.sendEmail({
-  to: 'customer@example.com',
-  subject: 'Your Invoice is Ready',
-  html: '<h1>Invoice Available</h1>',
-});
-```
 
 ### Deploying Infrastructure
 
@@ -241,10 +207,6 @@ Migration is handled internally, but if you're migrating existing code:
 const AWS = require('aws-sdk');
 const s3 = new AWS.S3();
 
-// New (Our package)
-import { initializeAWSClients } from '@billiq-ai/aws-clients';
-const { s3 } = initializeAWSClients('dev');
-```
 
 ## 📚 API Reference
 

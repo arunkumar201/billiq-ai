@@ -5,72 +5,90 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Features | Billiq",
+  title: "Features - Replace Midjourney, Runway & ElevenLabs | BilliqAI AI Studio",
   description:
-    "Explore the powerful features that make Billiq the leading AI-powered billing platform for modern businesses.",
+    "See how BilliqAI replaces 5+ AI subscriptions. Professional image generation, video creation, voice synthesis & AI agents in one platform. Save $300+ monthly with better integration.",
+  keywords:
+    "replace midjourney runway elevenlabs, AI content creation platform, unified AI studio, AI image video voice agents, content creation tools comparison, AI subscription alternative",
   openGraph: {
-    title: "Billiq Features | Streamline Your Billing Process",
+    title: "BilliqAI Features - Replace 5+ AI Subscriptions with One Platform",
     description:
-      "Discover how Billiq's AI-powered features can help you automate and optimize your billing workflow.",
+      "Professional AI content creation without juggling multiple subscriptions. Images, videos, voice & agents in one unified studio. Save $300+ monthly.",
     images: [
       {
-        url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80",
+        url: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80",
         width: 1200,
         height: 630,
-        alt: "Billiq Features",
+        alt: "BilliqAI Features - All-in-One AI Studio",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BilliqAI Features - Replace 5+ AI Subscriptions",
+    description:
+      "Professional AI content creation in one platform. Save $300+ monthly vs separate tools.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
 export default function FeaturesPage() {
   const features = [
     {
-      title: "AI-Powered Invoice Generation",
+      title: "AI Image Generation Studio",
       description:
-        "Generate accurate invoices in seconds using our advanced AI that learns from your business patterns.",
+        "Create stunning visuals with advanced AI models including DALL-E, Midjourney, and Stable Diffusion. Generate, edit, and batch process images with automatic brand consistency.",
       icon: "/icons/features/ai.svg",
       image:
-        "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80",
     },
     {
-      title: "Automated Payment Reminders",
+      title: "Professional Video Creation",
       description:
-        "Never chase late payments again. Schedule personalized payment reminders that get results.",
+        "Produce engaging videos with AI avatars, lip-sync technology, and multi-language dubbing. Create complete video campaigns in minutes with scene orchestration.",
       icon: "/icons/features/automation.svg",
       image:
-        "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&q=80",
     },
     {
-      title: "Multi-Currency Support",
+      title: "Natural Voice Synthesis",
       description:
-        "Bill clients globally with support for 135+ currencies and automatic exchange rate calculations.",
+        "Generate lifelike speech with emotion control and voice cloning. Create multi-speaker content with perfect pronunciation in 50+ languages.",
       icon: "/icons/features/globe.svg",
       image:
-        "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1589903308904-1010c2294adc?auto=format&fit=crop&q=80",
     },
     {
-      title: "Advanced Analytics Dashboard",
+      title: "Custom AI Agent Builder",
       description:
-        "Gain valuable insights into your cash flow, revenue trends, and client payment behaviors.",
+        "Build intelligent agents with visual workflow designer. Automate complex business processes and create specialized AI assistants for any use case.",
       icon: "/icons/features/analytics.svg",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&q=80",
     },
     {
-      title: "Seamless Integrations",
+      title: "Brand DNA System",
       description:
-        "Connect with your favorite tools including QuickBooks, Xero, Stripe, PayPal, and more.",
+        "Maintain perfect brand consistency across all AI-generated content. Upload your brand assets once and automatically apply them to all generations.",
       icon: "/icons/features/integration.svg",
       image:
-        "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80",
+        "https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&q=80",
     },
     {
-      title: "Client Portal",
+      title: "Enterprise Security & Compliance",
       description:
-        "Provide a professional experience for your clients with a dedicated portal for invoices and payments.",
+        "SOC 2 compliant platform with end-to-end encryption, audit logging, SSO integration, and comprehensive GDPR/HIPAA compliance.",
       icon: "/icons/features/portal.svg",
-      image:
-        "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&q=80",
+      image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80",
     },
   ];
 
@@ -97,11 +115,11 @@ export default function FeaturesPage() {
             </div>
           </div>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-500 to-blue-500 dark:from-primary dark:via-purple-400 dark:to-blue-400 mb-6">
-            Everything You Need to Streamline Billing
+            Stop Paying for 5+ AI Subscriptions
           </h1>
           <p className="max-w-2xl mx-auto text-xl text-muted-foreground">
-            Discover how Billiq can transform your billing process with powerful automation,
-            AI-enhanced capabilities, and intuitive workflows.
+            Get professional image generation, video creation, voice synthesis, and AI agents in one
+            platform. Same quality as separate tools, but integrated and 70% cheaper.
           </p>
         </div>
 
@@ -151,10 +169,12 @@ export default function FeaturesPage() {
           <div className="absolute bottom-0 left-0 -mb-12 -ml-12 h-64 w-64 rounded-full bg-primary/20 blur-3xl transform -rotate-45 opacity-70" />
 
           <div className="relative z-10">
-            <h2 className="text-3xl font-bold mb-6">Ready to transform your billing process?</h2>
+            <h2 className="text-3xl font-bold mb-6">
+              Ready to Cancel Your Other AI Subscriptions?
+            </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto text-muted-foreground">
-              Join thousands of businesses that use Billiq to streamline their billing and get paid
-              faster.
+              Join 25,000+ creators who replaced Midjourney, Runway, ElevenLabs, and more with
+              BilliqAI. Start your free trial and see why they made the switch.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

@@ -1,6 +1,6 @@
 module.exports = {
   '**/*.{js,jsx,ts,tsx}': (filenames) => {
-    const filenamesJoined = filenames.join(' ');
+    const _filenamesJoined = filenames.join(' ');
     return [
       'pnpm format',
       'pnpm lint',
@@ -10,11 +10,11 @@ module.exports = {
     ].filter(Boolean);
   },
 
-  '**/*.{json,md,css}': (filenames) => {
+  '**/*.{json,md,css}': (_filenames) => {
     return ['pnpm format'];
   },
 
-  '**/package.json': (filenames) => {
+  '**/package.json': (_filenames) => {
     return ['pnpm format'];
   },
 };

@@ -22,19 +22,17 @@ export class ConfigFactory {
     const appName = process.env.APP_NAME || 'billiq-ai';
 
     const naming: ResourceNaming = {
-      getS3BucketName: (baseName: string) => 
-        `${appName}-${environment}-${baseName}`.toLowerCase(),
-      
-      getSESConfigSetName: (baseName: string) =>
-        `${appName}-${environment}-${baseName}`,
-      
+      getS3BucketName: (baseName: string) => `${appName}-${environment}-${baseName}`.toLowerCase(),
+
+      getSESConfigSetName: (baseName: string) => `${appName}-${environment}-${baseName}`,
+
       getSESIdentityName: (email: string) =>
         environment === 'prod' ? email : `${environment}.${email}`,
-      
+
       getResourceArn: (service: string, resource: string) => {
         const accountId = process.env.AWS_ACCOUNT_ID || '000000000000';
         return `arn:aws:${service}:${region}:${accountId}:${resource}`;
-      }
+      },
     };
 
     this.config = {

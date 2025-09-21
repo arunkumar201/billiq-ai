@@ -1,7 +1,25 @@
 version: '3.8'
 
 services:
-  billiq-api:
+  migrate-dev:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: [
+        "sh", "-c", 
+        "corepack enable && corepack prepare pnpm@9.14.1 --activate && cd packages/database && npx prisma migrate deploy || npx prisma db push --skip-generate"
+      ]
+    env_file:
+      - .env.dev
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  billiq-api-dev:
     build:
       context: .
       dockerfile: docker/api/Dockerfile.dev
@@ -19,18 +37,18 @@ services:
       - LOG_LEVEL=info
       - LOG_FORMAT=json
       - METRICS_ENABLED=true
-      - DATABASE_URL=postgresql://user:password@postgres:5432/billiq
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
+      - DATABASE_URL=${DATABASE_URL}
+      - REDIS_HOST=${REDIS_HOST}
+      - REDIS_PORT=${REDIS_PORT}
       - ENVIRONMENT=dev
-      - REDIS_CLUSTER_ENABLED=false
+      - REDIS_CLUSTER_ENABLED=${REDIS_CLUSTER_ENABLED}
       - CORS_ENABLED=true
       - HELMET_ENABLED=false
-      - WEB_URL=http://localhost:3000
-      - ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001
+      - WEB_URL=${WEB_URL}
+      - ALLOWED_ORIGINS=${ALLOWED_ORIGINS}
     volumes:
       - ./observability/logs:/app/logs
-      - app_logs:/var/log/app
+      - dev_app_logs:/var/log/app
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "node", "-e", "require('http').get('http://localhost:3001/api/v1/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"]
@@ -47,7 +65,9 @@ services:
   redis:
     image: redis:7-alpine
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT}:6379"
+    env_file:
+      - .env.dev
     volumes:
       - redis_data:/data
     restart: unless-stopped
@@ -61,16 +81,18 @@ services:
   postgres:
     image: postgres:15-alpine
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT}:5432"
+    env_file:
+      - .env.dev
     environment:
-      - POSTGRES_DB=billiq
-      - POSTGRES_USER=user
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     restart: unless-stopped
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U user -d billiq"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -78,4 +100,4 @@ services:
 volumes:
   redis_data:
   postgres_data:
-  app_logs:
+  dev_app_logs:

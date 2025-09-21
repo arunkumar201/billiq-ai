@@ -38,7 +38,7 @@ export function Breadcrumbs() {
             Home
           </BreadcrumbLink>
         </BreadcrumbItem>
-        {breadcrumbs.map((breadcrumb, index) => (
+        {breadcrumbs.map((breadcrumb, _index) => (
           <Fragment key={breadcrumb.href}>
             <BreadcrumbSeparator />
             <BreadcrumbItem>

@@ -1,15 +1,17 @@
-# BilliqAI: chatDocs & Custom Chatbot Platform
+# BilliqAI: All-in-One AI Generation Studio
 
-A scalable platform for document-based AI chatbots and custom chatbot implementations.
+A comprehensive platform for AI-powered content creation, combining image generation, video production, voice synthesis, and custom AI agents in one unified studio environment.
 
 ## Overview
 
-BilliqAI provides a powerful, flexible architecture for building AI-powered chat applications:
+BilliqAI revolutionizes content creation by consolidating multiple AI generation capabilities into a single, powerful platform:
 
-- **chatDocs**: Create chat interfaces for your documents, allowing natural language interaction with PDFs, web pages, and other content
-- **Custom Chatbots**: Build specialized chatbots with custom logic using our MCP server framework
-- **Multi-Model Support**: Leverage different LLM providers based on your needs
-- **Modern API**: NestJS backend with comprehensive documentation and scalable architecture
+- **Image Studio**: Advanced AI image generation with brand consistency and batch processing
+- **Video Studio**: Professional video creation with AI avatars, lip-sync, and multi-language dubbing
+- **Voice Studio**: Natural voice synthesis with emotion control and voice cloning capabilities
+- **Agent Studio**: Custom AI agent builder with visual workflow designer and business integrations
+- **Enterprise Security**: SOC 2 compliant with comprehensive data protection and audit logging
+- **Unified Workflows**: Seamless integration between all AI generation types, saving 50% vs separate tools
 
 ## Repository Structure
 
@@ -66,7 +68,7 @@ BilliqAI provides a powerful, flexible architecture for building AI-powered chat
    ```bash
    # Using Docker (Recommended)
    pnpm run docker:dev
-   
+
    # Or start specific services
    pnpm run dev:web    # Start web frontend only
    pnpm run dev:api    # Start API backend only
@@ -152,7 +154,7 @@ We follow a standardized Git workflow to ensure code quality and consistent comm
 
 When you commit changes, the following automated steps happen:
 
-1. **Pre-commit Hook**: 
+1. **Pre-commit Hook**:
    - Stashes any unstaged changes temporarily
    - Formats staged files using Biome
    - Lints staged files using Biome
@@ -176,6 +178,7 @@ All commits must follow the [Conventional Commits](https://www.conventionalcommi
 ```
 
 Examples:
+
 - `feat: add user authentication`
 - `fix(api): resolve rate limiting issue`
 - `docs: update README with new instructions`
@@ -199,11 +202,13 @@ We use Biome for code formatting and linting across the codebase. Biome provides
 ### Available Scripts
 
 - Format code:
+
   ```bash
   pnpm format
   ```
 
 - Lint code:
+
   ```bash
   pnpm check
   ```
@@ -216,28 +221,31 @@ We use Biome for code formatting and linting across the codebase. Biome provides
 ### Pre-commit Hooks
 
 The repository is configured with Git hooks that automatically:
+
 - Format and lint staged files before committing
 - Validate commit message format to ensure consistency
 
 ### Editor Integration
 
 It's recommended to install the Biome extension for your editor:
+
 - [VS Code](https://marketplace.visualstudio.com/items?itemName=biomejs.biome)
 - [Other editors](https://biomejs.dev/guides/integrate-in-editor/)
 
 ## Technology Stack
 
-- **Frontend**: Next.js, React, Tailwind CSS
-- **Backend**: Node.js, Express
-- **Database**: PostgreSQL, MongoDB, Prisma ORM
-- **Vector Database**: Pinecone
-- **Message Queue**: BullMQ (Redis-based)
-- **AI**: OpenAI API (with abstractions for other providers)
-- **Infrastructure**: AWS (S3, EC2), Docker
-- **Analytics**: Kafka
-- **Authentication**: Better-auth
-- **Payments**: Stripe
+- **Frontend**: Next.js 15, React 19, Tailwind CSS 4
+- **Backend**: NestJS, TypeScript, Express
+- **Database**: PostgreSQL, Prisma ORM
+- **Vector Database**: Pinecone (for AI agent knowledge)
+- **Message Queue**: BullMQ (Redis-based task processing)
+- **AI Providers**: OpenAI, Stability AI, ElevenLabs, Runway (multi-provider support)
+- **Infrastructure**: AWS (S3, CloudFront, EC2), Docker, Kubernetes
+- **Analytics**: Kafka, Custom metrics
+- **Authentication**: Better-auth with enterprise SSO
+- **Payments**: Stripe with usage-based billing
 - **Code Quality**: Biome (formatting and linting)
+- **Monitoring**: Custom observability with AWS CloudWatch
 
 ## Contributing
 

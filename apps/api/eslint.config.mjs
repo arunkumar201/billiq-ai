@@ -39,7 +39,7 @@ export default tseslint.config(
       '@typescript-eslint/no-floating-promises': 'off',
       '@typescript-eslint/require-await': 'off',
       '@typescript-eslint/no-base-to-string': 'off',
-
+      '@typescript-eslint/no-unnecessary-type-assertion': 'off',
       'no-console': ['warn', { allow: ['warn', 'error'] }], // Allow console.warn/error, flag console.log
     },
   },

@@ -141,10 +141,12 @@ export const cacheConfig = {
 /**
  * BullMQ connection configuration
  */
+const connectionOptions = getRedisConnectionConfig().isCluster
+  ? createRedisClusterOptions()
+  : createRedisConnectionOptions();
+
 export const bullmqConnection = {
-  connection: getRedisConnectionConfig().isCluster
-    ? createRedisClusterOptions()
-    : createRedisConnectionOptions(),
+  connection: connectionOptions,
   prefix: env.BULLMQ_PREFIX,
   defaultJobOptions: bullmqJobOptions,
 } as const;

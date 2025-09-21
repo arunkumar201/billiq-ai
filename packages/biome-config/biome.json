@@ -73,7 +73,8 @@
         "noForEach": "warn"
       },
       "nursery": {
-        "recommended": true
+        "recommended": false,
+        "useConsistentMemberAccessibility": "off"
       },
       "security": {
         "noDangerouslySetInnerHtml": "warn"

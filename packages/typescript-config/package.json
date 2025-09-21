@@ -5,9 +5,7 @@
   "private": true,
   "license": "MIT",
   "main": "index.js",
-  "files": [
-    "*.json"
-  ],
+  "files": ["*.json"],
   "publishConfig": {
     "access": "public"
   }

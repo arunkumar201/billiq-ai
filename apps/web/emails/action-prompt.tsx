@@ -150,7 +150,7 @@ export default function ActionPrompt({
                       You'll get access to:
                     </Text>
 
-                    {content.benefits.map((benefit, index) => (
+                    {content.benefits.map((benefit, _index) => (
                       <Row key={benefit} className="mb-3">
                         <Column width="24px" className="pr-0">
                           <Text className="text-[#7c3aed] text-base m-0">✓</Text>

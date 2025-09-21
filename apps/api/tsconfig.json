@@ -8,7 +8,8 @@
     "paths": {
       "@/*": ["src/*"],
       "@config/*": ["src/config/*"],
-      "@email/*": ["src/modules/email/*"]
+      "@email/*": ["src/modules/email/*"],
+      "@aws/types/*": ["src/aws/types/*"]
     }
   },
   "exclude": ["node_modules", "dist", "test"],

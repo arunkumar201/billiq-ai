@@ -1,4 +1,4 @@
-import { type Proxy as DbProxy, PrismaClient } from "@billiq/database";
+import { type Proxy as DbProxy, db } from "@billiq/database";
 import type { Redis as RedisClientType } from "ioredis";
 import { v4 as uuidv4 } from "uuid";
 import { connectRedis, getRedisClient } from "../redis";
@@ -30,7 +30,7 @@ export interface ProxyDetails {
 }
 
 export class ProxyManager {
-  private prisma: PrismaClient;
+  private prisma: typeof db;
   private redis: RedisClientType | undefined;
   private instanceId: string;
   private readonly MAX_FAILURE_COUNT = 3;
@@ -40,7 +40,7 @@ export class ProxyManager {
   private readonly HEALTH_CHECK_TIMEOUT = 10 * 1000; // 10 seconds
 
   private constructor() {
-    this.prisma = new PrismaClient();
+    this.prisma = db;
     this.instanceId = `proxy-manager-${uuidv4()}`;
   }
 
@@ -105,7 +105,7 @@ export class ProxyManager {
       });
 
       return response.ok;
-    } catch (error) {
+    } catch (_error) {
       clearTimeout(timeoutId);
       return false;
     }
