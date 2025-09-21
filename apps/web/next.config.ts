@@ -80,10 +80,41 @@ const nextConfig: NextConfig = {
         destination: "/auth/sign-in",
         permanent: true,
       },
+      {
+        source: "/((?!api/).*)/",
+        destination: "/$1",
+        permanent: true,
+      },
     ];
+  },
+  async rewrites() {
+    return [];
   },
   webpack: (config, { isServer }) => {
     if (isServer) config.plugins.push(prismaPlugin);
+
+    if (!isServer) {
+      config.optimization = {
+        ...config.optimization,
+        splitChunks: {
+          chunks: "all",
+          cacheGroups: {
+            default: {
+              minChunks: 2,
+              priority: -20,
+              reuseExistingChunk: true,
+            },
+            vendor: {
+              test: /[\/\\]node_modules[\/\\]/,
+              name: "vendors",
+              priority: -10,
+              chunks: "all",
+            },
+          },
+        },
+      };
+    }
+
     return config;
   },
 };
