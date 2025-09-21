@@ -323,7 +323,7 @@ importers:
         version: 0.13.8(typescript@5.8.2)(zod@4.1.3)
       '@tanstack/query-broadcast-client-experimental':
         specifier: ^5.80.7
-        version: 5.85.5
+        version: 5.89.0
       '@tanstack/react-query':
         specifier: ^5.75.1
         version: 5.85.5(react@19.1.0)
@@ -1078,8 +1078,8 @@ packages:
     resolution: {integrity: sha512-VtPOkrdPHZsKc/clNqyi9WUA8TINkZ4cGk63UUE3u4pmB2k+ZMQRDuIOagv8UVd6j7k0T3+RRIb7beKTebNbcw==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/runtime@7.28.3':
-    resolution: {integrity: sha512-9uIQ10o0WGdpP6GDhXcdOJPJuDgFtIDtN/9+ArJQ2NAfAmiuhTQdzkaTGR33v43GYS2UrSA0eX2pPPHoFVvpxA==}
+  '@babel/runtime@7.28.4':
+    resolution: {integrity: sha512-Q/N6JNWvIvPnLDvjlE1OUBLPQHH6l3CltCEsHIujp45zQUSSh8K+gHnaEX45yAT1nyngnINhvWtzN+Nb9D8RAQ==}
     engines: {node: '>=6.9.0'}
 
   '@babel/template@7.27.2':
@@ -3809,11 +3809,14 @@ packages:
     peerDependencies:
       tailwindcss: '>=3.0.0 || insiders || >=4.0.0-alpha.20 || >=4.0.0-beta.1'
 
-  '@tanstack/query-broadcast-client-experimental@5.85.5':
-    resolution: {integrity: sha512-2p7MzcgNt/bOUMn3/Db8lgJkgQQj8iQs5jVIOE150eIJFj2R8bS1/NuaFcnTqhSfawuOvTCcyplKpM/QKsOtPA==}
+  '@tanstack/query-broadcast-client-experimental@5.89.0':
+    resolution: {integrity: sha512-oYbZsJ7/u02OYtu39CZgrLDxTnHOLNhw6N5FERqZorN9pk7MvPDxzvmJidSjbHe+Zx8eLymKBoNF2f8nJYFe9g==}
 
   '@tanstack/query-core@5.85.5':
     resolution: {integrity: sha512-KO0WTob4JEApv69iYp1eGvfMSUkgw//IpMnq+//cORBzXf0smyRwPLrUvEe5qtAEGjwZTXrjxg+oJNP/C00t6w==}
+
+  '@tanstack/query-core@5.89.0':
+    resolution: {integrity: sha512-joFV1MuPhSLsKfTzwjmPDrp8ENfZ9N23ymFu07nLfn3JCkSHy0CFgsyhHTJOmWaumC/WiNIKM0EJyduCF/Ih/Q==}
 
   '@tanstack/query-devtools@5.84.0':
     resolution: {integrity: sha512-fbF3n+z1rqhvd9EoGp5knHkv3p5B2Zml1yNRjh7sNXklngYI5RVIWUrUjZ1RIcEoscarUb0+bOvIs5x9dwzOXQ==}
@@ -9159,7 +9162,7 @@ snapshots:
     dependencies:
       regenerator-runtime: 0.14.1
 
-  '@babel/runtime@7.28.3': {}
+  '@babel/runtime@7.28.4': {}
 
   '@babel/template@7.27.2':
     dependencies:
@@ -11906,12 +11909,14 @@ snapshots:
       postcss-selector-parser: 6.0.10
       tailwindcss: 4.1.12
 
-  '@tanstack/query-broadcast-client-experimental@5.85.5':
+  '@tanstack/query-broadcast-client-experimental@5.89.0':
     dependencies:
-      '@tanstack/query-core': 5.85.5
+      '@tanstack/query-core': 5.89.0
       broadcast-channel: 7.1.0
 
   '@tanstack/query-core@5.85.5': {}
+
+  '@tanstack/query-core@5.89.0': {}
 
   '@tanstack/query-devtools@5.84.0': {}
 
@@ -13322,7 +13327,7 @@ snapshots:
 
   dom-helpers@5.2.1:
     dependencies:
-      '@babel/runtime': 7.28.3
+      '@babel/runtime': 7.28.4
       csstype: 3.1.3
 
   dom-serializer@2.0.0:
@@ -15764,7 +15769,7 @@ snapshots:
 
   react-transition-group@4.4.5(react-dom@19.1.0(react@19.1.0))(react@19.1.0):
     dependencies:
-      '@babel/runtime': 7.28.3
+      '@babel/runtime': 7.28.4
       dom-helpers: 5.2.1
       loose-envify: 1.4.0
       prop-types: 15.8.1
