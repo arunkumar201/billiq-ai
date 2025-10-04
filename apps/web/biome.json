@@ -17,7 +17,8 @@
         "noExplicitAny": "warn"
       },
       "a11y": {
-        "noSvgWithoutTitle": "off"
+        "noSvgWithoutTitle": "off",
+        "useSemanticElements": "warn"
       },
       "security": {
         "noDangerouslySetInnerHtml": "off"

@@ -2,19 +2,26 @@
 
 import {
   BarChart2,
+  Bot,
   CreditCard,
   FilePlus2,
   FileSpreadsheet,
   FileText,
+  Image,
   Key,
   LayoutDashboard,
   LayoutGrid,
   LineChart,
+  Mic,
   Settings2,
+  Shield,
+  Sparkles,
   UserPlus,
   Users,
   Users2,
+  Video,
   Wallet,
+  Zap,
 } from "lucide-react";
 import type * as React from "react";
 
@@ -36,81 +43,127 @@ import { TeamSwitcher } from "./team-switcher";
 const data = {
   teams: [
     {
-      name: "Acme Inc",
+      name: "BilliqAI Studio",
       logo: LayoutGrid,
-      plan: "Enterprise",
+      plan: "Professional",
     },
     {
-      name: "Acme Corp.",
+      name: "Personal Workspace",
       logo: BarChart2,
-      plan: "Startup",
+      plan: "Creator",
     },
   ],
   navMain: [
     {
-      title: "Workflows",
-      url: "/dashboard/workflows",
+      title: "Dashboard",
+      url: "/dashboard",
       icon: LayoutDashboard,
-      isActive: true,
+    },
+    {
+      title: "Image Studio",
+      url: "/dashboard/images",
+      icon: Image,
       items: [
         {
-          title: "All Workflows",
-          url: "/dashboard/workflows",
-          icon: FileText,
+          title: "Generate Images",
+          url: "/dashboard/images/generate",
+          icon: Sparkles,
         },
         {
-          title: "Create New",
-          url: "/dashboard/workflows/new",
-          icon: FilePlus2,
+          title: "Gallery",
+          url: "/dashboard/images/gallery",
+          icon: Image,
         },
         {
           title: "Templates",
-          url: "/dashboard/workflows/templates",
+          url: "/dashboard/images/templates",
+          icon: LayoutGrid,
+        },
+        {
+          title: "Batch Process",
+          url: "/dashboard/images/batch",
+          icon: Zap,
+        },
+      ],
+    },
+    {
+      title: "Video Suite",
+      url: "/dashboard/videos",
+      icon: Video,
+      items: [
+        {
+          title: "Generate Video",
+          url: "/dashboard/videos/generate",
+          icon: Sparkles,
+        },
+        {
+          title: "My Videos",
+          url: "/dashboard/videos/library",
+          icon: Video,
+        },
+        {
+          title: "AI Avatars",
+          url: "/dashboard/videos/avatars",
+          icon: Users,
+        },
+        {
+          title: "Templates",
+          url: "/dashboard/videos/templates",
+          icon: LayoutGrid,
+        },
+      ],
+    },
+    {
+      title: "Voice Studio",
+      url: "/dashboard/voice",
+      icon: Mic,
+      items: [
+        {
+          title: "Text to Speech",
+          url: "/dashboard/voice/tts",
+          icon: Mic,
+        },
+        {
+          title: "Voice Cloning",
+          url: "/dashboard/voice/clone",
+          icon: Users,
+        },
+        {
+          title: "My Voices",
+          url: "/dashboard/voice/library",
+          icon: Mic,
+        },
+        {
+          title: "Audio Projects",
+          url: "/dashboard/voice/projects",
           icon: FileText,
         },
       ],
     },
     {
-      title: "Chatbots",
-      url: "/dashboard/chatbots",
-      icon: Users,
+      title: "AI Agents",
+      url: "/dashboard/agents",
+      icon: Bot,
       items: [
         {
-          title: "All Chatbots",
-          url: "/dashboard/chatbots",
-          icon: Users2,
+          title: "Build Agent",
+          url: "/dashboard/agents/create",
+          icon: Sparkles,
         },
         {
-          title: "Create New",
-          url: "/dashboard/chatbots/new",
-          icon: UserPlus,
+          title: "My Agents",
+          url: "/dashboard/agents/list",
+          icon: Bot,
         },
         {
-          title: "MCP Servers",
-          url: "/dashboard/chatbots/mcp",
+          title: "Workflows",
+          url: "/dashboard/agents/workflows",
+          icon: Zap,
+        },
+        {
+          title: "Integrations",
+          url: "/dashboard/agents/integrations",
           icon: Settings2,
-        },
-      ],
-    },
-    {
-      title: "Documents",
-      url: "/dashboard/documents",
-      icon: FileText,
-      items: [
-        {
-          title: "All Documents",
-          url: "/dashboard/documents",
-          icon: FileSpreadsheet,
-        },
-        {
-          title: "Upload New",
-          url: "/dashboard/documents/new",
-          icon: FilePlus2,
-        },
-        {
-          title: "Vector Store",
-          url: "/dashboard/documents/vectors",
-          icon: FileText,
         },
       ],
     },
@@ -120,18 +173,18 @@ const data = {
       icon: LineChart,
       items: [
         {
-          title: "Usage",
+          title: "Usage Overview",
           url: "/dashboard/analytics/usage",
           icon: LineChart,
         },
         {
-          title: "Performance",
-          url: "/dashboard/analytics/performance",
+          title: "Generation Stats",
+          url: "/dashboard/analytics/generations",
           icon: BarChart2,
         },
         {
-          title: "Cost Analysis",
-          url: "/dashboard/analytics/cost",
+          title: "Cost Breakdown",
+          url: "/dashboard/analytics/costs",
           icon: Wallet,
         },
       ],
@@ -147,14 +200,19 @@ const data = {
           icon: Key,
         },
         {
-          title: "Billing",
+          title: "Billing & Plans",
           url: "/dashboard/settings/billing",
           icon: CreditCard,
         },
         {
-          title: "Team",
+          title: "Team Members",
           url: "/dashboard/settings/team",
           icon: Users,
+        },
+        {
+          title: "Security",
+          url: "/dashboard/settings/security",
+          icon: Shield,
         },
       ],
     },
@@ -237,14 +295,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   }, []);
 
   return (
-    <Sidebar collapsible="icon" {...props}>
-      <SidebarHeader>
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border/50" {...props}>
+      <SidebarHeader className="border-b border-sidebar-border/50 p-3">
         <TeamSwitcher teams={data.teams} />
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="px-2 py-2">
         <NavMain items={data.navMain} />
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="border-t border-sidebar-border/50 p-3">
         <NavUser />
       </SidebarFooter>
       <SidebarRail />

@@ -100,7 +100,7 @@ const billiqFeatures = [
 
 export function ToolsComparison() {
   const totalOldPrice = toolsToReplace.reduce(
-    (sum, tool) => sum + parseInt(tool.price.replace(/[^\d]/g, "")),
+    (sum, tool) => sum + Number.parseInt(tool.price.replace(/[^\d]/g, "")),
     0,
   );
 
@@ -117,7 +117,7 @@ export function ToolsComparison() {
           }}
           transition={{
             duration: 15,
-            repeat: Infinity,
+            repeat: Number.POSITIVE_INFINITY,
             ease: "easeInOut",
           }}
         />
@@ -130,7 +130,7 @@ export function ToolsComparison() {
           }}
           transition={{
             duration: 12,
-            repeat: Infinity,
+            repeat: Number.POSITIVE_INFINITY,
             ease: "easeInOut",
             delay: 3,
           }}

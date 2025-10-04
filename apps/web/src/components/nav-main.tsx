@@ -1,19 +1,26 @@
 "use client";
 
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { ChevronRight, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
 
-import { Button } from "@billiq/ui/components/ui/button";
 import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@billiq/ui/components/ui/tooltip";
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@billiq/ui/components/ui/collapsible";
+import {
+  SidebarGroup,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  useSidebar,
+} from "@billiq/ui/components/ui/sidebar";
 import { cn } from "@billiq/ui/lib/utils";
-import { useSidebar } from "@billiq/ui/sidebar";
 
 export interface NavItem {
   title: string;
@@ -27,88 +34,202 @@ interface NavMainProps {
   level?: number;
 }
 
-export function NavMain({ items, level = 0 }: NavMainProps) {
-  const { state } = useSidebar();
+export function NavMain({ items }: NavMainProps) {
   const pathname = usePathname();
-  const [openItems, setOpenItems] = React.useState<Record<string, boolean>>({});
-
-  const toggleItem = (url: string) => {
-    setOpenItems((prev) => ({
-      ...prev,
-      [url]: !prev[url],
-    }));
-  };
 
   return (
-    <div className="flex flex-col gap-1 px-2 py-2">
-      {items.map((item) => {
-        const isActive = pathname === item.url || pathname.startsWith(`${item.url}/`);
-        const hasChildren = item.items && item.items.length > 0;
-        const isOpen = openItems[item.url] ?? isActive;
+    <SidebarGroup>
+      <SidebarMenu className="gap-1" role="navigation" aria-label="Main navigation">
+        {items.map((item) => {
+          const isActive = pathname === item.url || pathname.startsWith(`${item.url}/`);
+          const hasChildren = item.items && item.items.length > 0;
+          const isChildActive =
+            hasChildren &&
+            item.items?.some(
+              (child) => pathname === child.url || pathname.startsWith(`${child.url}/`),
+            );
 
-        return (
-          <div key={item.url} className="space-y-1">
-            <div className="relative">
-              <TooltipProvider>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      asChild={!hasChildren}
-                      variant="ghost"
+          if (!hasChildren) {
+            return (
+              <SidebarMenuItem key={item.url}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={isActive}
+                  tooltip={item.title}
+                  className={cn(
+                    "relative h-11 px-3 rounded-xl transition-all duration-300 group",
+                    "hover:bg-gradient-to-r hover:from-sidebar-accent/80 hover:to-sidebar-accent/60",
+                    "hover:shadow-sm hover:scale-[1.02] hover:border-sidebar-accent/20",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                    isActive
+                      ? [
+                          "bg-gradient-to-r from-primary/15 via-primary/10 to-primary/5",
+                          "text-primary shadow-md border border-primary/20 font-semibold",
+                          "shadow-primary/10",
+                        ]
+                      : "border border-transparent",
+                  )}
+                >
+                  <Link
+                    href={item.url}
+                    className="flex items-center gap-3 w-full"
+                    aria-current={isActive ? "page" : undefined}
+                    aria-label={`Navigate to ${item.title}`}
+                  >
+                    <div
                       className={cn(
-                        "group relative flex w-full items-center justify-start gap-2 overflow-hidden rounded-md px-2 py-1.5 text-sm font-medium transition-colors",
-                        isActive
-                          ? "bg-accent text-accent-foreground"
-                          : "text-muted-foreground hover:bg-accent/50 hover:text-accent-foreground",
-                        level > 0 && "pl-8",
-                        state === "collapsed" && "justify-center px-0",
+                        "relative p-1.5 rounded-lg transition-all duration-300",
+                        isActive ? "bg-primary/15 shadow-sm" : "group-hover:bg-sidebar-accent/30",
                       )}
-                      onClick={hasChildren ? () => toggleItem(item.url) : undefined}
                     >
-                      {!hasChildren ? (
-                        <Link href={item.url} className="flex items-center gap-2">
-                          <TooltipTrigger asChild>
-                            <item.icon className="h-4 w-4 shrink-0" />
-                          </TooltipTrigger>
-                          {state === "expanded" && <span>{item.title}</span>}
-                        </Link>
-                      ) : (
-                        <>
-                          <TooltipTrigger asChild>
-                            <item.icon className="h-4 w-4 shrink-0" />
-                          </TooltipTrigger>
-                          {state === "expanded" && (
-                            <>
-                              <span className="flex-1 truncate text-left">{item.title}</span>
-                              {hasChildren && (
-                                <ChevronDown
-                                  className={cn(
-                                    "ml-auto h-4 w-4 transition-transform",
-                                    isOpen ? "rotate-180" : "",
-                                  )}
+                      <item.icon
+                        className={cn(
+                          "h-4 w-4 shrink-0 transition-all duration-300",
+                          isActive
+                            ? "text-primary drop-shadow-sm"
+                            : "text-sidebar-foreground/70 group-hover:text-sidebar-accent-foreground",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <span
+                      className={cn(
+                        "flex-1 truncate transition-colors duration-300",
+                        isActive ? "text-primary" : "group-hover:text-sidebar-accent-foreground",
+                      )}
+                    >
+                      {item.title}
+                    </span>
+                    {isActive && (
+                      <div
+                        className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-primary via-primary/80 to-primary rounded-r-full shadow-sm"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            );
+          }
+
+          return (
+            <Collapsible
+              key={item.url}
+              defaultOpen={isActive || isChildActive}
+              className="group/collapsible"
+            >
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton
+                    tooltip={item.title}
+                    className={cn(
+                      "relative h-11 px-3 rounded-xl transition-all duration-300 group",
+                      "hover:bg-gradient-to-r hover:from-sidebar-accent/80 hover:to-sidebar-accent/60",
+                      "hover:shadow-sm hover:scale-[1.02] hover:border-sidebar-accent/20",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                      isActive || isChildActive
+                        ? [
+                            "bg-gradient-to-r from-primary/15 via-primary/10 to-primary/5",
+                            "text-primary shadow-md border border-primary/20 font-semibold",
+                            "shadow-primary/10",
+                          ]
+                        : "border border-transparent",
+                    )}
+                    aria-expanded={isActive || isChildActive ? "true" : "false"}
+                    aria-label={`Toggle ${item.title} submenu`}
+                    role="button"
+                  >
+                    <div
+                      className={cn(
+                        "relative p-1.5 rounded-lg transition-all duration-300",
+                        isActive || isChildActive
+                          ? "bg-primary/15 shadow-sm"
+                          : "group-hover:bg-sidebar-accent/30",
+                      )}
+                    >
+                      <item.icon
+                        className={cn(
+                          "h-4 w-4 shrink-0 transition-all duration-300",
+                          isActive || isChildActive
+                            ? "text-primary drop-shadow-sm"
+                            : "text-sidebar-foreground/70 group-hover:text-sidebar-accent-foreground",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <span
+                      className={cn(
+                        "flex-1 truncate transition-colors duration-300",
+                        isActive || isChildActive
+                          ? "text-primary"
+                          : "group-hover:text-sidebar-accent-foreground",
+                      )}
+                    >
+                      {item.title}
+                    </span>
+                    <ChevronRight
+                      className={cn(
+                        "ml-auto h-4 w-4 shrink-0 transition-all duration-300",
+                        "group-data-[state=open]/collapsible:rotate-90",
+                        isActive || isChildActive
+                          ? "text-primary/70"
+                          : "text-sidebar-foreground/50 group-hover:text-sidebar-accent-foreground/70",
+                      )}
+                      aria-hidden="true"
+                    />
+                    {(isActive || isChildActive) && (
+                      <div
+                        className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-primary via-primary/80 to-primary rounded-r-full shadow-sm"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+                <CollapsibleContent>
+                  <SidebarMenuSub role="menu" aria-label={`${item.title} submenu`}>
+                    {item.items?.map((subItem) => {
+                      const isSubActive =
+                        pathname === subItem.url || pathname.startsWith(`${subItem.url}/`);
+                      return (
+                        <SidebarMenuSubItem key={subItem.url}>
+                          <SidebarMenuSubButton
+                            asChild
+                            isActive={isSubActive}
+                            className={cn(
+                              "h-9 px-3 rounded-md transition-all duration-200",
+                              "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+                              isSubActive &&
+                                "bg-sidebar-accent text-sidebar-accent-foreground font-medium",
+                            )}
+                          >
+                            <Link
+                              href={subItem.url}
+                              className="flex items-center gap-3 w-full"
+                              role="menuitem"
+                              aria-current={isSubActive ? "page" : undefined}
+                              aria-label={`Navigate to ${subItem.title}`}
+                            >
+                              <subItem.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                              <span className="flex-1 truncate">{subItem.title}</span>
+                              {isSubActive && (
+                                <div
+                                  className="h-1.5 w-1.5 bg-sidebar-accent-foreground rounded-full"
+                                  aria-hidden="true"
                                 />
                               )}
-                            </>
-                          )}
-                        </>
-                      )}
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>{item.title}</p>
-                  </TooltipContent>
-                </Tooltip>
-              </TooltipProvider>
-            </div>
-
-            {hasChildren && state === "expanded" && isOpen && (
-              <div className="ml-2 border-l pl-2">
-                <NavMain items={item.items ?? []} level={level + 1} />
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </div>
+                            </Link>
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      );
+                    })}
+                  </SidebarMenuSub>
+                </CollapsibleContent>
+              </SidebarMenuItem>
+            </Collapsible>
+          );
+        })}
+      </SidebarMenu>
+    </SidebarGroup>
   );
 }

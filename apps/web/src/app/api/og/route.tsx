@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
     const title = searchParams.get("title") || "BilliqAI - All-in-One AI Generation Studio";
     const description =
       searchParams.get("description") || "Create stunning AI content with our unified platform";
-    const type = searchParams.get("type") || "default";
+    const _type = searchParams.get("type") || "default";
 
     return new ImageResponse(
       <div
