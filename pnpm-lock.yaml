@@ -302,7 +302,7 @@ importers:
         version: link:../../packages/ui
       '@hookform/resolvers':
         specifier: ^5.2.0
-        version: 5.2.1(react-hook-form@7.62.0(react@19.1.0))
+        version: 5.2.1(react-hook-form@7.64.0(react@19.1.0))
       '@loomhq/loom-embed':
         specifier: ^1.7.0
         version: 1.7.0
@@ -362,7 +362,7 @@ importers:
         version: 19.1.0(react@19.1.0)
       react-hook-form:
         specifier: ^7.61.1
-        version: 7.62.0(react@19.1.0)
+        version: 7.64.0(react@19.1.0)
       react-hot-toast:
         specifier: ^2.5.2
         version: 2.6.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -481,7 +481,7 @@ importers:
     dependencies:
       '@hookform/resolvers':
         specifier: ^5.0.1
-        version: 5.2.1(react-hook-form@7.62.0(react@19.1.0))
+        version: 5.2.1(react-hook-form@7.64.0(react@19.1.0))
       '@radix-ui/react-accordion':
         specifier: ^1.2.4
         version: 1.2.12(@types/react-dom@19.1.8(@types/react@19.1.11))(@types/react@19.1.11)(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -601,7 +601,7 @@ importers:
         version: 8.10.1(date-fns@4.1.0)(react@19.1.0)
       react-hook-form:
         specifier: ^7.55.0
-        version: 7.62.0(react@19.1.0)
+        version: 7.64.0(react@19.1.0)
       react-hot-toast:
         specifier: ^2.5.2
         version: 2.6.0(react-dom@19.1.0(react@19.1.0))(react@19.1.0)
@@ -7178,8 +7178,8 @@ packages:
     engines: {node: '>=18.0.0'}
     hasBin: true
 
-  react-hook-form@7.62.0:
-    resolution: {integrity: sha512-7KWFejc98xqG/F4bAxpL41NB3o1nnvQO1RWZT3TqRZYL8RryQETGfEdVnJN2fy1crCiBLLjkRBVK05j24FxJGA==}
+  react-hook-form@7.64.0:
+    resolution: {integrity: sha512-fnN+vvTiMLnRqKNTVhDysdrUay0kUUAymQnFIznmgDvapjveUWOOPqMNzPg+A+0yf9DuE2h6xzBjN1s+Qx8wcg==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       react: 19.1.0
@@ -9570,10 +9570,10 @@ snapshots:
 
   '@hexagon/base64@1.1.28': {}
 
-  '@hookform/resolvers@5.2.1(react-hook-form@7.62.0(react@19.1.0))':
+  '@hookform/resolvers@5.2.1(react-hook-form@7.64.0(react@19.1.0))':
     dependencies:
       '@standard-schema/utils': 0.3.0
-      react-hook-form: 7.62.0(react@19.1.0)
+      react-hook-form: 7.64.0(react@19.1.0)
 
   '@humanfs/core@0.19.1': {}
 
@@ -15679,7 +15679,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  react-hook-form@7.62.0(react@19.1.0):
+  react-hook-form@7.64.0(react@19.1.0):
     dependencies:
       react: 19.1.0
 
