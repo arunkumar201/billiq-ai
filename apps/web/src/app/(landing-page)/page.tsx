@@ -70,7 +70,7 @@ export const metadata = {
   },
 };
 
-const features: Feature[] = [
+const _features: Feature[] = [
   {
     title: "Professional Image Studio",
     description:

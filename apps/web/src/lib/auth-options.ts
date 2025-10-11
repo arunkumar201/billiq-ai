@@ -22,17 +22,6 @@ export const authOptions = {
       maxAge: 60 * 0.3, //30 seconds
     },
   },
-
-  user: {
-    additionalFields: {
-      termsAccepted: {
-        type: "boolean",
-        required: false,
-        input: true,
-        defaultValue: false,
-      },
-    },
-  },
   emailAndPassword: {
     enabled: true,
     autoSignIn: false,

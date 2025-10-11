@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@billiq/ui/globals.css";
+@import "../styles/sidebar.css";
 
 /* Custom animations for hero section */
 @keyframes blob {

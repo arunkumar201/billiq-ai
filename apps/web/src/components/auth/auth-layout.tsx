@@ -22,7 +22,7 @@ interface AuthLayoutProps {
 
 export function AuthLayout({ children, title, description }: AuthLayoutProps) {
   const pathname = usePathname();
-  const isAuthFormPage = pathname === "/auth/sign-in" || pathname === "/auth/sign-up";
+  const _isAuthFormPage = pathname === "/auth/sign-in" || pathname === "/auth/sign-up";
 
   const getPageContent = () => {
     if (pathname === "/auth/sign-in") {
@@ -299,7 +299,7 @@ export function AuthLayout({ children, title, description }: AuthLayoutProps) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.7 }}
               >
-                {features.slice(0, 3).map((feature, index) => (
+                {features.slice(0, 3).map((feature, _index) => (
                   <motion.div
                     key={feature.title}
                     className="flex items-center gap-3 group cursor-pointer"

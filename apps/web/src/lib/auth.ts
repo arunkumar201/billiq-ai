@@ -1,23 +1,21 @@
-import type { BetterAuthOptions } from "better-auth/types";
-
-import { betterAuth } from "better-auth";
+import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { authOptions } from "./auth-options";
 
 export const CookiesExpiresIn = 60 * 60 * 24 * 30; // 30 days
 
-export const auth = betterAuth({
+const authConfig: BetterAuthOptions = {
   ...authOptions,
-  appName: "Billiq",
-  session: {
+  user: {
     additionalFields: {
       termsAccepted: {
         type: "boolean",
-        required: true,
+        required: false,
         input: true,
         defaultValue: false,
       },
     },
   },
+  appName: "Billiq",
   account: {
     accountLinking: {
       enabled: true,
@@ -26,10 +24,12 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user, _ctx) => {
+        before: async (user, ctx) => {
+          const termsAccepted = ctx!.body?.termsAccepted ?? false;
           return {
             data: {
               ...user,
+              termsAccepted,
             },
           };
         },
@@ -63,7 +63,9 @@ export const auth = betterAuth({
     },
   },
   plugins: [...(authOptions.plugins ?? [])],
-} satisfies BetterAuthOptions);
+};
+
+export const auth = betterAuth(authConfig);
 
 export type AuthUser = typeof auth.$Infer.Session.user;
 export type AuthSession = typeof auth.$Infer.Session;
