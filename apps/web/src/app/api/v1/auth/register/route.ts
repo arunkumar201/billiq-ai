@@ -25,10 +25,10 @@ export async function POST(req: NextRequest) {
       body: {
         email: result.data.email,
         password: result.data.password,
-        termsAccepted: Boolean(result.data.termsAccepted),
         name: `${result.data.firstName} ${result.data.lastName}`,
-      },
-    } as any);
+        termsAccepted: Boolean(result.data.termsAccepted),
+      } as any,
+    });
 
     return NextResponse.json(
       {

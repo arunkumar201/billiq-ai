@@ -24,21 +24,7 @@ import {
 } from "@billiq/ui/components/ui/select";
 import { Switch } from "@billiq/ui/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@billiq/ui/components/ui/tabs";
-import {
-  Activity,
-  AlertCircle,
-  ArrowLeft,
-  CheckCircle2,
-  Gamepad2,
-  Hash,
-  Link,
-  MessageSquare,
-  Plus,
-  Server,
-  Settings,
-  Shield,
-  Zap,
-} from "lucide-react";
+import { ArrowLeft, Gamepad2, Hash, Link, MessageSquare, Plus, Server, Shield } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
@@ -283,11 +269,12 @@ export default function MCPServersPage() {
                           <span className="text-muted-foreground">Status</span>
                           <div className="flex items-center gap-2">
                             <div
-                              className={cn("h-2 w-2 rounded-full", {
-                                "bg-green-500": server.status === "connected",
-                                "bg-gray-500": server.status === "disconnected",
-                                "bg-red-500": server.status === "error",
-                              })}
+                              className={cn(
+                                "h-2 w-2 rounded-full",
+                                server.status === "connected" && "bg-green-500",
+                                server.status === "disconnected" && "bg-gray-500",
+                                server.status === "error" && "bg-red-500",
+                              )}
                             />
                             <span className={getStatusColor(server.status)}>{server.status}</span>
                           </div>

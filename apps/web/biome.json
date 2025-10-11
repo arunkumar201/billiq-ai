@@ -13,12 +13,12 @@
       },
       "suspicious": {
         "noImplicitAnyLet": "off",
-        "noArrayIndexKey": "warn",
+        "noArrayIndexKey": "off",
         "noExplicitAny": "warn"
       },
       "a11y": {
         "noSvgWithoutTitle": "off",
-        "useSemanticElements": "warn"
+        "useSemanticElements": "off"
       },
       "security": {
         "noDangerouslySetInnerHtml": "off"

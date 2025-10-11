@@ -111,12 +111,8 @@ export default function RootLayout({
       <head>
         {structuredDataScripts.map((jsonLd, index) => (
           <script
-            key={`jsonld-${
-              // biome-ignore lint/suspicious/noArrayIndexKey: <explanation>
-              index
-            }`}
+            key={`jsonld-${index}`}
             type="application/ld+json"
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: Required for JSON-LD
             dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
           />
         ))}

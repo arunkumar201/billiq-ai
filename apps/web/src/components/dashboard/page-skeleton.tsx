@@ -22,7 +22,7 @@ export function PageSkeleton({ cards = 4, showHeader = true, className }: PageSk
       )}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {Array.from({ length: cards }).map((_, i) => (
-          <Card key={i}>
+          <Card key={`card-${i}-skeleton`}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <Skeleton className="h-4 w-[100px]" />
               <Skeleton className="h-8 w-8 rounded-lg" />

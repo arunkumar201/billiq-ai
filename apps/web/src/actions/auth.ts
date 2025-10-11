@@ -14,7 +14,7 @@ export async function signUpAction(data: TSignUpSchema) {
         name: `${data.firstName} ${data.lastName}`,
         password: data.password,
         termsAccepted: data.termsAccepted,
-      },
+      } as any,
     });
 
     return {

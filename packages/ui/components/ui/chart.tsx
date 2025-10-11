@@ -91,7 +91,6 @@ ${colorConfig
   // Note: This is safe as the CSS content is generated from controlled config values
   // and does not contain user input
   return (
-    // biome-ignore lint/security/noDangerouslySetInnerHtml: CSS content is generated from controlled config values and doesn't contain user input
     <style
       // biome-ignore lint/security/noDangerouslySetInnerHtml: CSS content is generated from controlled config values and doesn't contain user input
       dangerouslySetInnerHTML={{
