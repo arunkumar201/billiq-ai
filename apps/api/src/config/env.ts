@@ -47,9 +47,10 @@ export const envSchema = z.object({
   THROTTLE_TTL: z.coerce.number().default(60),
   THROTTLE_LIMIT: z.coerce.number().default(100),
 
-  // Logging
-  LOG_LEVEL: z.enum(['error', 'warn', 'info', 'debug', 'verbose']).default('info'),
+  // Logging (Pino)
+  LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
   LOG_FORMAT: z.enum(['json', 'pretty']).default('json'),
+  LOG_OUTPUT: z.enum(['console', 'file', 'both']).default('console'),
 
   // Health Check
   HEALTH_CHECK_ENABLED: z.coerce.boolean().default(true),

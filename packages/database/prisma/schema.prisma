@@ -22,10 +22,35 @@ model User {
   termsAccepted Boolean? @default(false)
   sessions      Session[]
   accounts      Account[]
+  workflows     Workflow[]
+  integrations  Integration[]
+  connectors    Connector[]
 
   @@unique([email])
   @@map("user")
 }
+
+// ... existing models ...
+
+model Connector {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  type        String   // SOURCE, ACTION, TRANSFORM
+  icon        String?  // Lucide icon name or URL
+  params      Json     // Definition of inputs (JSON Schema or custom format)
+  outputSchema Json?   // JSON Schema for output
+  apiConfig   Json?    // API endpoint, method, auth config
+  isPublic    Boolean  @default(false)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([userId])
+  @@map("connector")
+}
+
 
 model Session {
   id            String   @id @default(uuid())
@@ -95,10 +120,54 @@ model Proxy {
   @@index([lockedUntil])
 }
 
+
 model Jwks {
   id         String   @id @default(uuid()) @db.Uuid
   publicKey  String
   privateKey String
   createdAt  DateTime @default(now()) 
   @@map("jwks")
+}
+
+model Workflow {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  definition  Json     // Stores the graph structure (nodes, edges)
+  enabled     Boolean  @default(true)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  executions  WorkflowExecution[]
+
+  @@index([userId])
+  @@map("workflow")
+}
+
+model WorkflowExecution {
+  id          String   @id @default(cuid())
+  workflowId  String
+  workflow    Workflow @relation(fields: [workflowId], references: [id], onDelete: Cascade)
+  status      String   // PENDING, RUNNING, COMPLETED, FAILED
+  startedAt   DateTime @default(now())
+  completedAt DateTime?
+  logs        Json?    // Execution logs/results
+  trigger     String?  // What triggered this execution
+
+  @@index([workflowId])
+  @@map("workflow_execution")
+}
+
+model Integration {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider    String   // e.g., "twitter", "reddit", "openai"
+  credentials Json     // Encrypted credentials/tokens
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, provider])
+  @@map("integration")
 }

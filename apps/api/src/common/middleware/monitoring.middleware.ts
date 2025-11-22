@@ -2,15 +2,19 @@
 import { Injectable, NestMiddleware } from '@nestjs/common';
 import { randomBytes, randomUUID } from 'crypto';
 import { NextFunction, Request, Response } from 'express';
-import { CustomLoggerService } from '../services/logger.service';
+import { PinoLogger } from 'nestjs-pino';
 import { MetricsService } from '../services/metrics.service';
+import { PinoLoggerService } from '../services/pino-logger.service';
 
 @Injectable()
 export class MonitoringMiddleware implements NestMiddleware {
+  private readonly logger: PinoLoggerService;
+
   constructor(
-    private readonly logger: CustomLoggerService,
+    private readonly pinoLogger: PinoLogger,
     private readonly metrics: MetricsService,
   ) {
+    this.logger = new PinoLoggerService(pinoLogger);
     this.logger.setContext('MonitoringMiddleware');
   }
 

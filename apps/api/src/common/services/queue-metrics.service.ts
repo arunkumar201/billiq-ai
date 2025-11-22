@@ -1,17 +1,20 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { Queue } from 'bullmq';
-import { CustomLoggerService } from './logger.service';
+import { PinoLogger } from 'nestjs-pino';
+import { PinoLoggerService } from './pino-logger.service';
 import { MetricsService } from './metrics.service';
 
 @Injectable()
 export class QueueMetricsService implements OnModuleInit {
   private queues: Map<string, Queue> = new Map();
   private metricsInterval: NodeJS.Timeout;
+  private readonly logger: PinoLoggerService;
 
   constructor(
-    private readonly logger: CustomLoggerService,
+    private readonly pinoLogger: PinoLogger,
     private readonly metrics: MetricsService,
   ) {
+    this.logger = new PinoLoggerService(pinoLogger);
     this.logger.setContext('QueueMetricsService');
   }
 

@@ -6,12 +6,11 @@ import { NestFactory } from '@nestjs/core';
 import compression from 'compression';
 import { NextFunction, Request, Response } from 'express';
 import helmet from 'helmet';
+import { Logger } from 'nestjs-pino';
 import responseTime from 'response-time';
 import { AppModule } from './app.module';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter';
-import { RequestLoggingInterceptor } from './common/interceptors/request-logging.interceptor';
 import { TransformInterceptor } from './common/interceptors/transform.interceptor';
-import { CustomLoggerService } from './common/services/logger.service';
 import { MetricsService } from './common/services/metrics.service';
 import { EnvVars } from './config/env';
 
@@ -30,11 +29,10 @@ async function bootstrap(): Promise<INestApplication> {
 
   // Get services
   const configService = app.get(ConfigService<EnvVars>);
-  const logger = app.get(CustomLoggerService);
   const metricsService = app.get(MetricsService);
 
-  // Set logger context and use it for the app
-  logger.setContext('Bootstrap');
+  // Get the Logger service and use it for the app
+  const logger = app.get(Logger);
   app.useLogger(logger);
 
   // Enable compression
@@ -115,8 +113,8 @@ async function bootstrap(): Promise<INestApplication> {
   // Global filters
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  // Global interceptors
-  app.useGlobalInterceptors(new TransformInterceptor(), app.get(RequestLoggingInterceptor));
+  // Global interceptors (removed RequestLoggingInterceptor - Pino handles HTTP logging)
+  app.useGlobalInterceptors(new TransformInterceptor());
 
   // Global validation pipe
   const nodeEnv = configService.get('NODE_ENV');
@@ -247,7 +245,7 @@ async function bootstrap(): Promise<INestApplication> {
 // Graceful shutdown handlers
 async function gracefulShutdown(
   app: INestApplication,
-  logger: CustomLoggerService,
+  logger: Logger,
   signal: string,
 ): Promise<void> {
   logger.log(`${signal} received, shutting down gracefully`);
@@ -265,8 +263,7 @@ async function gracefulShutdown(
 async function main(): Promise<void> {
   try {
     const app = await bootstrap();
-    const logger = app.get(CustomLoggerService);
-    logger.setContext('Main');
+    const logger = app.get(Logger);
 
     // Setup graceful shutdown handlers
     process.on('SIGTERM', () => {

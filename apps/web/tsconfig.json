@@ -1,28 +1,68 @@
 {
-  "extends": ["@billiq/typescript-config/nextjs.json"],
+  "extends": [
+    "@billiq/typescript-config/nextjs.json"
+  ],
   "compilerOptions": {
     "strict": true,
     "skipLibCheck": true,
-    "jsx": "react-jsx",
+    "jsx": "preserve",
     "exactOptionalPropertyTypes": false,
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"],
-      "@billiq/*": ["../../packages/*"],
-      "@/lib/*": ["./src/lib/*"],
-      "@/components/*": ["./src/components/*"],
-      "@/app/*": ["./src/app/*"],
-      "@/hooks/*": ["./src/hooks/*"],
-      "@/utils/*": ["./src/utils/*"],
-      "@/types/*": ["./src/types/*"],
-      "@/styles/*": ["./src/styles/*"],
-      "@/public/*": ["./public/*"],
-      "@/env": ["./src/env.ts"],
-      "@/contracts/*": ["./src/contracts/*"],
-      "@/auth/*": ["./src/auth/*"],
-      "@/emails/*": ["./emails/*"]
+      "@/*": [
+        "./src/*"
+      ],
+      "@billiq/*": [
+        "../../packages/*"
+      ],
+      "@/lib/*": [
+        "./src/lib/*"
+      ],
+      "@/components/*": [
+        "./src/components/*"
+      ],
+      "@/app/*": [
+        "./src/app/*"
+      ],
+      "@/hooks/*": [
+        "./src/hooks/*"
+      ],
+      "@/utils/*": [
+        "./src/utils/*"
+      ],
+      "@/types/*": [
+        "./src/types/*"
+      ],
+      "@/styles/*": [
+        "./src/styles/*"
+      ],
+      "@/public/*": [
+        "./public/*"
+      ],
+      "@/env": [
+        "./src/env.ts"
+      ],
+      "@/contracts/*": [
+        "./src/contracts/*"
+      ],
+      "@/auth/*": [
+        "./src/auth/*"
+      ],
+      "@/emails/*": [
+        "./emails/*"
+      ]
     }
   },
-  "include": ["next-env.d.ts", "next.config.mjs", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "dist", ".next"]
+  "include": [
+    "next-env.d.ts",
+    "next.config.mjs",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    ".next"
+  ]
 }

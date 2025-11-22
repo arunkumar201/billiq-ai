@@ -1,7 +1,8 @@
 import { Controller, Get } from '@nestjs/common';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
-import { CustomLoggerService } from '../common/services/logger.service';
+import { PinoLogger } from 'nestjs-pino';
 import { MetricsService } from '../common/services/metrics.service';
+import { PinoLoggerService } from '../common/services/pino-logger.service';
 import { CacheService } from '../modules/cache/cache.service';
 import { PrismaService } from '../modules/prisma/prisma.service';
 import { RedisService } from '../modules/redis';
@@ -9,13 +10,16 @@ import { RedisService } from '../modules/redis';
 @ApiTags('Health')
 @Controller('health')
 export class HealthController {
+  private readonly logger: PinoLoggerService;
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
     private readonly cache: CacheService,
-    private readonly logger: CustomLoggerService,
+    private readonly pinoLogger: PinoLogger,
     private readonly metrics: MetricsService,
   ) {
+    this.logger = new PinoLoggerService(pinoLogger);
     this.logger.setContext('HealthController');
   }
 

@@ -1,37 +1,33 @@
 "use client";
 
 import {
-  BarChart2,
-  Bot,
-  CreditCard,
-  FilePlus2,
-  FileSpreadsheet,
-  FileText,
-  Image,
-  Key,
-  LayoutDashboard,
-  LayoutGrid,
-  LineChart,
-  Mic,
-  Settings2,
-  Shield,
-  Sparkles,
-  UserPlus,
-  Users,
-  Users2,
-  Video,
-  Wallet,
-  Zap,
+    BarChart2,
+    Bot,
+    CreditCard,
+    FileText,
+    Image,
+    Key,
+    LayoutDashboard,
+    LayoutGrid,
+    LineChart,
+    Mic,
+    Settings2,
+    Shield,
+    Sparkles,
+    Users,
+    Video,
+    Wallet,
+    Zap
 } from "lucide-react";
 import type * as React from "react";
 
 import { useSessionQuery } from "@/hooks/query/useSessionQuery";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarHeader,
-  SidebarRail,
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarRail,
 } from "@billiq/ui/components/ui/sidebar";
 import { RedirectType, redirect } from "next/navigation";
 import { useCallback, useEffect, useRef } from "react";
@@ -157,12 +153,12 @@ const data = {
         },
         {
           title: "Workflows",
-          url: "/dashboard/agents/workflows",
+          url: "/dashboard/workflows",
           icon: Zap,
         },
         {
-          title: "Integrations",
-          url: "/dashboard/agents/integrations",
+          title: "Connectors",
+          url: "/dashboard/connectors/new",
           icon: Settings2,
         },
       ],
