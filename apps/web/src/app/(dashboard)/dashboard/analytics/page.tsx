@@ -1,6 +1,6 @@
 "use client";
 
-import { DashboardCard } from "@/components/dashboard/dashboard-card";
+import { DashboardCard, IconName } from "@/components/dashboard/dashboard-card";
 import { PageHeader } from "@/components/dashboard/page-header";
 import {
   Card,
@@ -33,25 +33,13 @@ export default function AnalyticsPage() {
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             <DashboardCard
               title="Total Requests"
-              icon={Activity}
+              icon="activity"
               value="0"
               change={{ value: 0, label: "from last month", trend: "neutral" }}
-            />
-            <DashboardCard
-              title="Active Users"
-              icon={Users}
-              value="0"
-              change={{ value: 0, label: "from last month", trend: "neutral" }}
-            />
-            <DashboardCard
-              title="Success Rate"
-              icon={TrendingUp}
-              value="0%"
-              change={{ value: 0, label: "from last week", trend: "neutral" }}
             />
             <DashboardCard
               title="Total Cost"
-              icon={DollarSign}
+              icon="dollar-sign"
               value="$0"
               change={{ value: 0, label: "from last month", trend: "neutral" }}
             />

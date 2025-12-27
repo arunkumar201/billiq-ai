@@ -190,3 +190,371 @@
   transform: translateY(-2px);
   box-shadow: 0 4px 12px hsl(var(--primary) / 0.15);
 }
+
+/* ===== MODERN GLASS MORPHISM SIDEBAR ===== */
+
+/* Glass sidebar background */
+.sidebar-glass {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--sidebar) / 0.8) 0%,
+    oklch(var(--sidebar) / 0.95) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+.dark .sidebar-glass {
+  background: linear-gradient(
+    135deg,
+    oklch(0.15 0.02 280 / 0.9) 0%,
+    oklch(0.12 0.015 290 / 0.95) 100%
+  );
+}
+
+/* Modern nav item styling */
+.nav-item-modern {
+  position: relative;
+  border-radius: 12px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-item-modern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: linear-gradient(
+    135deg,
+    oklch(var(--primary) / 0.1) 0%,
+    oklch(var(--primary) / 0.05) 100%
+  );
+  transition: opacity 0.2s ease;
+}
+
+.nav-item-modern:hover::before {
+  opacity: 1;
+}
+
+.nav-item-modern:hover {
+  transform: translateX(4px);
+}
+
+/* Active nav item with glow */
+.nav-item-active {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--primary) / 0.15) 0%,
+    oklch(var(--primary) / 0.08) 100%
+  );
+  box-shadow: 0 0 20px oklch(var(--primary) / 0.1), inset 0 1px 0 oklch(1 0 0 / 0.1);
+}
+
+.dark .nav-item-active {
+  box-shadow: 0 0 30px oklch(var(--primary) / 0.15), inset 0 1px 0 oklch(1 0 0 / 0.05);
+}
+
+/* Active indicator bar with gradient */
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, oklch(var(--primary)) 0%, oklch(var(--primary) / 0.7) 100%);
+  box-shadow: 0 0 12px oklch(var(--primary) / 0.5);
+}
+
+/* Section header with subtle styling */
+.nav-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: oklch(var(--muted-foreground) / 0.6);
+  transition: color 0.2s ease;
+}
+
+.nav-section-header:hover {
+  color: oklch(var(--muted-foreground));
+}
+
+/* Chevron animation */
+.nav-chevron {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-section-open .nav-chevron {
+  transform: rotate(180deg);
+}
+
+/* ===== HEADER ENHANCEMENTS ===== */
+
+.header-glass {
+  background: linear-gradient(
+    to bottom,
+    oklch(var(--background) / 0.7) 0%,
+    oklch(var(--background) / 0.6) 100%
+  );
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.05), 0 2px 8px oklch(0 0 0 / 0.03);
+}
+
+.dark .header-glass {
+  background: linear-gradient(
+    to bottom,
+    oklch(0.15 0.02 280 / 0.7) 0%,
+    oklch(0.14 0.02 280 / 0.65) 100%
+  );
+  backdrop-filter: blur(32px) saturate(200%);
+  -webkit-backdrop-filter: blur(32px) saturate(200%);
+  box-shadow: 0 1px 4px oklch(0 0 0 / 0.4), 0 2px 8px oklch(0 0 0 / 0.25);
+}
+
+/* Search trigger with modern styling */
+.search-trigger-modern {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background: oklch(var(--muted) / 0.5);
+  border: 1px solid oklch(var(--border) / 0.5);
+  transition: all 0.2s ease;
+}
+
+.search-trigger-modern:hover {
+  background: oklch(var(--muted) / 0.7);
+  border-color: oklch(var(--border));
+  box-shadow: 0 2px 8px oklch(0 0 0 / 0.05);
+}
+
+.search-trigger-modern::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 40%,
+    oklch(var(--primary) / 0.03) 50%,
+    transparent 60%
+  );
+  background-size: 200% 200%;
+  animation: shimmer-subtle 3s ease-in-out infinite;
+}
+
+@keyframes shimmer-subtle {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ===== USER DROPDOWN ENHANCEMENTS ===== */
+
+.user-avatar-ring {
+  position: relative;
+}
+
+.user-avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    oklch(var(--primary)) 0%,
+    oklch(var(--primary) / 0.5) 50%,
+    oklch(var(--primary)) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.user-avatar-ring:hover::before {
+  opacity: 1;
+}
+
+.user-avatar-ring > * {
+  position: relative;
+}
+
+/* Status indicator with pulse */
+.status-online {
+  position: relative;
+}
+
+.status-online::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: oklch(0.7 0.2 142);
+  opacity: 0;
+  animation: status-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes status-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ===== COMMAND PALETTE ENHANCEMENTS ===== */
+
+.command-palette-glass {
+  background: oklch(var(--popover) / 0.95);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid oklch(var(--border) / 0.5);
+  box-shadow: 0 24px 48px oklch(0 0 0 / 0.2), 0 0 0 1px oklch(1 0 0 / 0.05) inset;
+}
+
+.dark .command-palette-glass {
+  background: oklch(0.15 0.02 280 / 0.95);
+  box-shadow: 0 24px 48px oklch(0 0 0 / 0.4), 0 0 0 1px oklch(1 0 0 / 0.03) inset;
+}
+
+.command-item-modern {
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.command-item-modern:hover,
+.command-item-modern[data-selected="true"] {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--primary) / 0.1) 0%,
+    oklch(var(--primary) / 0.05) 100%
+  );
+}
+
+/* ===== CARD ENHANCEMENTS ===== */
+
+.card-modern {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: oklch(var(--card));
+  border: 1px solid oklch(var(--border) / 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-modern::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(var(--primary) / 0.3) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card-modern:hover {
+  transform: translateY(-2px);
+  border-color: oklch(var(--primary) / 0.3);
+  box-shadow: 0 8px 24px oklch(var(--primary) / 0.08), 0 0 0 1px oklch(var(--primary) / 0.1);
+}
+
+.card-modern:hover::before {
+  opacity: 1;
+}
+
+/* Gradient accent for cards */
+.card-gradient-accent {
+  position: relative;
+}
+
+.card-gradient-accent::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    oklch(var(--primary)) 0%,
+    oklch(var(--chart-2)) 50%,
+    oklch(var(--chart-1)) 100%
+  );
+  border-radius: 16px 16px 0 0;
+}
+
+/* ===== BUTTON ENHANCEMENTS ===== */
+
+.btn-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    135deg,
+    oklch(var(--primary)) 0%,
+    oklch(var(--primary) / 0.5) 50%,
+    oklch(var(--primary)) 100%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  filter: blur(8px);
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.btn-glow:hover::before {
+  opacity: 0.5;
+}
+
+/* ===== TOOLTIP ENHANCEMENTS ===== */
+
+.tooltip-modern {
+  background: oklch(var(--popover) / 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid oklch(var(--border) / 0.5);
+  box-shadow: 0 4px 12px oklch(0 0 0 / 0.1);
+}
+
+/* ===== FOCUS STATES ===== */
+
+.focus-ring-modern:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px oklch(var(--background)), 0 0 0 4px oklch(var(--primary));
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-item-modern,
+  .nav-item-modern::before,
+  .card-modern,
+  .search-trigger-modern::after,
+  .status-online::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

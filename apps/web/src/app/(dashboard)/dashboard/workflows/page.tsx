@@ -12,7 +12,7 @@ import {
   TableHeader,
   TableRow,
 } from "@billiq/ui/components/ui/table";
-import { Activity, FilePlus2, LayoutDashboard, PlayCircle, Users } from "lucide-react";
+import { FilePlus2, LayoutDashboard } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function WorkflowsPage() {
@@ -40,25 +40,25 @@ export default function WorkflowsPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
           title="Total Workflows"
-          icon={LayoutDashboard}
+          icon="layout-dashboard"
           value="0"
           change={{ value: 0, label: "from last month", trend: "neutral" }}
         />
         <DashboardCard
           title="Active Workflows"
-          icon={Activity}
+          icon="activity"
           value="0"
           change={{ value: 0, label: "from last month", trend: "neutral" }}
         />
         <DashboardCard
           title="Total Executions"
-          icon={PlayCircle}
+          icon="play-circle"
           value="0"
           change={{ value: 0, label: "from last week", trend: "neutral" }}
         />
         <DashboardCard
           title="Active Users"
-          icon={Users}
+          icon="users"
           value="0"
           change={{ value: 0, label: "from last month", trend: "neutral" }}
         />

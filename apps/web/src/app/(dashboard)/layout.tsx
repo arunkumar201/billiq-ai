@@ -1,9 +1,9 @@
-import { AppSidebar } from "@/components/app-sidebar";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { AppSidebarServer } from "@/components/app-sidebar-server";
+import { CommandPaletteProvider } from "@/components/command-palette";
+import { DashboardHeader } from "@/components/header/dashboard-header";
 import { auth } from "@/lib/auth";
-import { Separator } from "@billiq/ui/components/ui/separator";
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@billiq/ui/components/ui/sidebar";
+import { SidebarInset, SidebarProvider } from "@billiq/ui/components/ui/sidebar";
+import { TooltipProvider } from "@billiq/ui/components/ui/tooltip";
 import { headers } from "next/headers";
 import type React from "react";
 
@@ -27,21 +27,20 @@ export default async function DashboardLayout({
   });
 
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center justify-between gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-          <div className="flex items-center gap-2 px-4">
-            <SidebarTrigger className="-ml-1" />
-            <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-4" />
-            <Breadcrumbs />
-          </div>
-          <div className="flex items-center gap-2 m-4">
-            <ThemeToggle className="h-8 w-8 cursor-pointer" />
-          </div>
-        </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 pt-0">{children}</main>
-      </SidebarInset>
-    </SidebarProvider>
+    <TooltipProvider delayDuration={0}>
+      <CommandPaletteProvider>
+        <SidebarProvider>
+          <AppSidebarServer />
+          <SidebarInset className="flex flex-col overflow-hidden">
+            <DashboardHeader />
+            <div className="flex-1 overflow-auto">
+              <main className="flex flex-col gap-6 p-4 pt-6 md:gap-8 md:p-6 md:pt-8 lg:p-8">
+                {children}
+              </main>
+            </div>
+          </SidebarInset>
+        </SidebarProvider>
+      </CommandPaletteProvider>
+    </TooltipProvider>
   );
 }

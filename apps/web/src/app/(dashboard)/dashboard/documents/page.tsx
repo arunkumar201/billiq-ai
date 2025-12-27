@@ -26,25 +26,25 @@ export default function DocumentsPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
           title="Total Documents"
-          icon={FileText}
+          icon="file-text"
           value="0"
           change={{ value: 0, label: "from last month", trend: "neutral" }}
         />
         <DashboardCard
           title="Storage Used"
-          icon={HardDrive}
+          icon="database"
           value="0 MB"
           change={{ value: 0, label: "of 10 GB", trend: "neutral" }}
         />
         <DashboardCard
           title="Vector Embeddings"
-          icon={Database}
+          icon="database"
           value="0"
           change={{ value: 0, label: "from last week", trend: "neutral" }}
         />
         <DashboardCard
           title="Processing"
-          icon={FileText}
+          icon="file-text"
           value="0"
           change={{ value: 0, label: "queued", trend: "neutral" }}
         />

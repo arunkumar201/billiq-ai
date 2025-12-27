@@ -3,7 +3,7 @@
   "compilerOptions": {
     "strict": true,
     "skipLibCheck": true,
-    "jsx": "react-jsx",
+    "jsx": "preserve",
     "exactOptionalPropertyTypes": false,
     "baseUrl": ".",
     "paths": {

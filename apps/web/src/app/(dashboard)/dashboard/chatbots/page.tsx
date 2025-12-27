@@ -3,7 +3,7 @@
 import { DashboardCard } from "@/components/dashboard/dashboard-card";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { PageHeader } from "@/components/dashboard/page-header";
-import { Bot, MessageSquare, UserPlus, Users, Zap } from "lucide-react";
+import { Bot, UserPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function ChatbotsPage() {
@@ -30,25 +30,25 @@ export default function ChatbotsPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
           title="Total Chatbots"
-          icon={Bot}
+          icon="bot"
           value="0"
           change={{ value: 0, label: "from last month", trend: "neutral" }}
         />
         <DashboardCard
           title="Active Conversations"
-          icon={MessageSquare}
+          icon={"bot"}
           value="0"
           change={{ value: 0, label: "from last week", trend: "neutral" }}
         />
         <DashboardCard
           title="Total Users"
-          icon={Users}
+          icon="users"
           value="0"
           change={{ value: 0, label: "from last month", trend: "neutral" }}
         />
         <DashboardCard
           title="Avg Response Time"
-          icon={Zap}
+          icon="zap"
           value="0s"
           change={{ value: 0, label: "from last week", trend: "neutral" }}
         />

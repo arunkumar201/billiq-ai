@@ -21,7 +21,7 @@ export function EmptyState({ icon: Icon, title, description, action, className }
         "flex min-h-[400px] flex-col items-center justify-center rounded-lg border border-dashed p-8 text-center",
         className,
       )}
-      role="status"
+      role="alert"
       aria-live="polite"
     >
       {Icon && (

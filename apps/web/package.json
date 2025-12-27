@@ -21,7 +21,7 @@
     "start": "next start",
     "format": "biome format",
     "lint": "biome check . ",
-    "lint:fix": "biome lint --apply .",
+    "lint:fix": "biome lint --apply . && biome check --fix --unsafe",
     "lint:error": "biome lint --diagnostic-level=error .",
     "lint:write": "biome check --write .",
     "format:write": "biome format --write .",

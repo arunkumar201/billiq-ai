@@ -168,25 +168,25 @@ export default function VectorStorePage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <DashboardCard
           title="Total Vectors"
-          icon={Hash}
+          icon="hash"
           value={totalVectors.toLocaleString()}
           change={{ value: 12, label: "from last week", trend: "up" }}
         />
         <DashboardCard
           title="Index Size"
-          icon={HardDrive}
+          icon="hard-drive"
           value={indexSize}
           change={{ value: 8, label: "from last week", trend: "up" }}
         />
         <DashboardCard
           title="Dimensions"
-          icon={Activity}
+          icon="activity"
           value={totalDimensions.toLocaleString()}
           change={{ value: 0, label: "OpenAI standard", trend: "neutral" }}
         />
         <DashboardCard
           title="Avg Query Time"
-          icon={Clock}
+          icon="clock"
           value="45ms"
           change={{ value: -5, label: "improvement", trend: "up" }}
         />
