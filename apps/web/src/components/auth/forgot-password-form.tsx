@@ -4,8 +4,7 @@ import { type TForgotPasswordSchema, ZForgotPasswordSchema } from "@/contracts/a
 import { authClient } from "@/lib/auth-client";
 import { Button, Input, Label } from "@billiq/ui/components/index";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowLeft, MailIcon } from "lucide-react";
-import Link from "next/link";
+import { MailIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -96,7 +95,7 @@ export function ForgotPasswordForm() {
     }
 
     try {
-      const result = await authClient.forgetPassword({
+      const result = await authClient.requestPasswordReset({
         email: data.email,
         redirectTo: "/auth/reset-password",
         fetchOptions: {

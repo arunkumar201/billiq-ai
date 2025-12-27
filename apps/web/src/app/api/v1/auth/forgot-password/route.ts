@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const response = await auth.api.forgetPassword({
+    const response = await auth.api.requestPasswordReset({
       body: {
         email: result.data.email,
         redirectTo: "/auth/reset-password",
